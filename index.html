@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="media/icon.svg">
+<meta name="theme-color" content="#f2f5f8">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="فرزان بالکانی">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="درست | قلم بازخوانی فارسی">
+<meta property="og:description" content="چهار رنگ برای بازخوانی فارسی. متن خودتان را امتحان کنید و قلم درست را بگیرید.">
+<meta property="og:image" content="https://artlesshand.github.io/dorost-font/media/poster.jpg">
+<meta property="og:image:alt" content="درست، قلم بازخوانی فارسی">
+<link rel="canonical" href="https://artlesshand.github.io/dorost-font/">
+<meta property="og:url" content="https://artlesshand.github.io/dorost-font/">
+<title>درست | قلم بازخوانی فارسی</title>
+<meta name="description" content="با قلم درست، خطاهای رایج املایی، هکسره، نیم‌فاصله و نشانه‌گذاری را هنگام نوشتن ببینید.">
+
+<style>
+@font-face{font-family:DorostUnderline;src:url(dist/DorostUnderline.woff2) format('woff2');font-display:swap}
+:root{--bg:#f2f5f8;--ink:#0f172a;--muted:#475569;--line:rgba(15,23,42,.12);--accent:#1d4ed8;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;scroll-behavior:smooth;scroll-padding:32px}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1228px;padding:0 clamp(20px,4vw,44px);background:var(--bg);color:var(--ink);font:17px/1.9 DorostUnderline,Tahoma,sans-serif;font-feature-settings:"calt" 0}
+h1,h2,h3,p,figure{margin:0}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button,textarea,select{font:inherit;color:inherit;background:none;border:none;padding:0}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #6089f5;outline-offset:4px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row,nav,header,footer,.tools,.actions,.bar,.heading{display:flex;align-items:center;gap:16px}
+header,footer,.heading,.tools{justify-content:space-between}
+header{height:96px;border-bottom:1px solid var(--line)}
+.logo img{display:block;width:94px;height:auto}
+@media(max-width:530px){nav a[href="#story"]{display:none}}
+@media(max-width:390px){nav a[href="#type"]{display:none}}
+.version{font:14px var(--sans);color:var(--muted);}
+nav{gap:26px;font-size:16px}
+nav a:last-child{color:var(--accent);font-weight:bold}
+
+h1{font-size:clamp(42px,5.15vw,68px);line-height:1.6;margin:8px 0 16px}
+h1 span{color:var(--accent)}
+p{color:var(--muted)}
+
+.actions{margin-top:32px;gap:24px;flex-wrap:wrap}
+.actions a{gap:10px;min-height:52px;font-weight:bold}
+.primary{background:var(--accent);color:white;border-radius:12px;padding:10px 22px}
+.primary:hover{background:#1e40af;color:white}
+.film{position:relative;border-radius:16px;overflow:hidden;background:white;color:var(--muted);isolation:isolate}
+video{display:block;width:100%;aspect-ratio:16/11;cursor:pointer}
+.bar{direction:ltr;position:absolute;inset:auto 5% 4%;gap:12px;font:13px var(--sans);font-variant-numeric:tabular-nums}
+.bar[hidden]{display:none}
+.bar button,.tools button{display:grid;place-items:center;min-height:36px;min-width:32px}
+.bar button:hover{color:var(--accent)}
+.bar input{flex:1;min-width:0;width:0;accent-color:white;cursor:pointer;height:4px}
+.film:fullscreen{display:grid;place-items:center}
+.film:fullscreen video{max-height:100vh}
+section{padding:48px 0 72px}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.5}
+.heading{margin-bottom:24px}
+.switch{cursor:pointer;gap:10px;font-size:16px}
+.switch input{box-sizing:border-box;appearance:none;-webkit-appearance:none;flex:none;margin:0;width:44px;height:26px;background:#94a3b8;border-radius:22px;cursor:pointer;position:relative}
+.switch input:checked{background:var(--accent)}
+.switch input:before{content:"";position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:100%;background:white;transition:transform .22s}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 28px;margin:-8px 0 20px}
+.legend button{display:flex;align-items:center;gap:8px;font-size:16px}
+
+
+@media(max-width:640px){.legend{display:grid;grid-template-columns:auto auto;gap:6px 10px}.legend button{font-size:14px}.legend svg{width:22px}}
+.paper{border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden}
+.tools{border-bottom:1px solid var(--line);padding:12px 24px;font-size:15px}
+.tools .row{gap:10px}
+.tools button:disabled{opacity:.35;cursor:default}
+select{cursor:pointer;max-width:100%;padding:4px}
+#size{font:15px var(--sans);width:44px;text-align:center}
+.divider{border-left:1px solid var(--line);height:20px}
+textarea{width:100%;display:block;resize:vertical;min-height:210px;padding:20px 32px;font-size:30px;line-height:2.1;font-feature-settings:"calt" 1;caret-color:var(--accent)}
+textarea:focus-visible{outline-offset:-3px}
+#play:has(input:not(:checked)) textarea{font-feature-settings:"calt" 0}
+.hint{margin-top:12px;font-size:15px;color:var(--muted);justify-content:space-between}
+.hint button{color:var(--accent);gap:8px}
+
+article{padding:28px 0}
+h3{font-size:22px;margin-bottom:4px}
+.example{font-size:23px;gap:20px}
+.example{font-feature-settings:"calt" 0}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:15px}
+
+@media(max-width:900px){
+.film{width:100%}
+}
+@media(max-width:640px){
+header{height:76px}nav{gap:16px;font-size:14px}.version{display:none}.logo img{width:75px}nav a:last-child{font-size:14px}
+h1{font-size:clamp(34px,10vw,48px)}.actions{margin-top:22px;font-size:15px;gap:16px}.primary{padding:8px 16px}
+section{padding:32px 0 44px}.tools{padding:10px;gap:4px}.tools .row{gap:2px}.tools select{max-width:39vw}.bar{bottom:1%;gap:6px;font-size:11px}.bar svg{width:17px}
+.heading{gap:6px;margin-bottom:16px}.switch{font-size:14px;gap:6px}textarea{font-size:23px;padding:16px}.hint{font-size:13px;gap:8px}.hint button{flex:none}footer{font-size:13px}
+}
+@media(max-width:375px){
+nav{gap:10px;font-size:13px}nav a:last-child{gap:1px;font-size:13px}header{gap:6px}
+.heading h2{font-size:23px}.switch{font-size:12px}
+.tools{padding:8px;gap:0}.tools button{min-width:27px}.tools .row{gap:0}.tools select{font-size:13px;min-width:0;flex:1}
+.hint{align-items:start}.example{gap:10px;font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+.score-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--muted);font-size:16px}
+.score-link b,#accuracy a,summary{color:var(--accent)}
+.versions{display:flex;padding:4px;background:#e2e8f0;border-radius:12px}
+.versions label{position:relative;cursor:pointer}
+.versions input{opacity:0;position:absolute}
+.versions span{display:block;padding:4px 16px;border-radius:9px;font-size:15px}
+.versions input:focus-visible+span{outline:2px solid var(--accent)}
+.versions input:checked+span{color:var(--accent);background:white;box-shadow:0 1px 3px #0f172a15}
+.report{display:grid;grid-template-columns:26% 1fr;gap:20px 6%;align-items:center;margin:24px 0}
+#accuracy:has(input[value="7"]:checked) .r6,#accuracy:has(input[value="6"]:checked) .r7{display:none}
+.metric{color:var(--muted);margin-bottom:12px}
+.metric b{font-size:clamp(64px,7vw,92px);color:var(--accent);line-height:1.3}
+.overall p{font-size:16px;margin-top:8px}
+.report table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:right}
+.report th,.report td{padding:12px 0}
+.report thead{font-size:15px;color:var(--muted)}
+.report tbody tr{border-top:1px solid var(--line)}
+.report tbody th:before{content:'';display:inline-block;background:var(--tone);width:10px;height:10px;border-radius:50%;margin-left:8px}
+.report td{font-size:21px;line-height:1.55}
+.report small{display:block;font-size:14px;color:var(--muted)}
+.report i{display:block;background:linear-gradient(to left,var(--tone) var(--value),#dce2ea var(--value));height:5px;border-radius:6px;margin-top:10px}
+#accuracy .definitions,#accuracy .limits,#accuracy details{font-size:16px;margin-top:12px}
+.definitions b{color:var(--ink)}
+.limits{grid-column:1/-1;border-right:3px solid var(--line);padding-right:16px}
+summary{cursor:pointer;width:fit-content}
+details p{margin:12px 0;max-width:54em}
+@media(max-width:900px){
+ .report{display:block}.overall{margin-bottom:20px}.metric{margin:0}.overall p{margin:0}.report tbody th{font-size:15px}
+}
+@media(max-width:640px){
+ #accuracy .heading{align-items:start;flex-direction:column;gap:12px}
+ .report th,.report td{text-align:center}.report th:first-child{text-align:right}
+ .report th,.report tbody th{font-size:13px;line-height:1.7}.report small{font-size:12px}
+ .report td{font-size:17px}.report tbody th:before{width:7px;height:7px;margin-left:4px}
+ .versions span{padding:3px 14px}.report{margin:12px 0 24px}
+}
+
+
+.bar{inset:auto 0 0;padding:0 5% 1.5%}
+.bar input{accent-color:var(--accent)}
+
+.legend button{min-height:40px}
+.legend button[aria-pressed=true]{color:var(--accent)}
+
+.switch input:checked:before{left:4px;right:auto;transform:translateX(18px)}
+
+article h3{gap:10px}
+article p{font-size:16px}
+
+
+
+.example{font-size:21px;gap:12px}
+#type,.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+#type{align-items:center}
+#type p,#type details,.test p{margin-top:12px}
+#story a,#type a,.test a,.file,#cssCopy{color:var(--accent)}
+#story a,#type a,.test a{font-weight:550}
+.specimen{text-align:center;background:var(--accent);color:white;border-radius:16px;position:relative;padding:32px 0;overflow:hidden}
+.specimen div:first-child{font-size:clamp(86px,9vw,130px);line-height:1.5;color:white;background:linear-gradient(transparent 30%,#ffffff45 30% calc(30% + 1px),transparent calc(30% + 1px) 69%,#ffffff45 69% calc(69% + 1px),transparent calc(69% + 1px))}
+.digits{font-size:clamp(32px,4vw,54px);line-height:1.6;direction:ltr}
+figcaption{font-size:15px;color:var(--muted);margin-top:16px}
+.guides{margin-top:24px}
+.guides article{min-width:0}
+.file{display:flex;align-items:center;gap:12px;padding:16px 0;margin-bottom:16px;border-bottom:1px solid var(--line);font-weight:bold}
+.file small{margin-right:auto;color:var(--muted);font:14px var(--sans)}
+.file:hover{background:#e7eef8}
+ol{padding-right:22px;color:var(--muted)}
+li{padding-right:6px;margin-bottom:16px}
+li::marker{color:var(--accent);font-weight:bold}
+.snippet{background:white;border-radius:12px;margin-top:16px;padding:18px}
+pre{font:14px/1.6 ui-monospace,monospace;overflow:auto;margin:0}
+.guides details{margin-top:12px}.guides details pre{margin-top:8px}#cssCopy{font-size:15px;gap:8px;margin-right:auto}
+#cssCopy.done{color:#127045}
+
+.test{border-top:1px solid var(--line);padding-top:28px}
+.test p{max-width:52em}
+.test span{color:var(--ink)}
+
+
+@media(max-width:1020px){
+
+ #type,.guides{gap:32px}
+
+}
+@media(max-width:760px){
+ #type,.guides{grid-template-columns:100%;gap:24px}
+ .guides article{padding:18px 0}
+ .guides{gap:0}
+ nav{gap:14px;font-size:14px}
+ header .version{display:none}nav a{white-space:nowrap}
+
+}
+@media(max-width:530px){
+ nav a:nth-child(2),nav span{display:none}
+ .snippet{padding:12px}
+ pre{font-size:clamp(11px,3.3vw,14px)}
+ .file{font-size:15px;gap:6px}
+ .file small{font-size:12px}
+ .score-link{font-size:14px}
+ .actions{gap:12px}
+ .actions a{gap:6px}
+ .primary{padding:8px 12px}
+ .film:not(:fullscreen){padding-bottom:18px}.bar{padding:0 4%}.bar button{min-height:30px}
+ .legend button{gap:6px}
+}
+@media(max-width:375px){
+
+ nav{gap:10px;font-size:13px}
+ nav .external,nav span{display:none}
+
+}
+#story{display:grid;grid-template-columns:1fr 2fr;gap:32px}
+#story h2{text-wrap:balance}
+#story p{max-width:42em;line-height:2.1}
+#story p+p{margin-top:16px}
+#story span{color:var(--ink)}
+#story img{display:block;width:126px;margin-top:24px}
+#story bdi{overflow-wrap:anywhere}
+@media(max-width:900px){#story{display:block}#story h2{margin-bottom:16px}}
+/* Live specimen */
+header{height:80px;border:0}
+.hero{display:block;text-align:center;padding:clamp(34px,5vw,72px) 0 48px}
+.hero h1{font-size:clamp(36px,7.3vw,96px);line-height:1.44;margin:0 0 28px}
+.hero h1 span{position:relative}
+
+.hero p{font-size:clamp(17px,1.6vw,21px);line-height:1.95}
+.actions{justify-content:center;margin-top:26px;gap:32px}
+.actions .score-link{margin:0;font-weight:400;gap:8px}
+#play{border:0;padding:0 0 72px;scroll-margin-top:24px}
+.paper{box-shadow:0 20px 52px -24px #15295229;border-color:#0f172a18}
+.tools{padding:16px 26px}
+.tools>.row{gap:16px}
+.tools .switch{font-size:15px}
+textarea{font-size:clamp(27px,3.4vw,46px);text-align:center;line-height:2.12;min-height:264px;padding:34px 28px}
+textarea:focus-visible{outline:2px solid #1d4ed844}
+.legend{margin:0;padding:12px 20px;justify-content:center;gap:12px 40px;border-top:1px solid var(--line)}
+.hint{padding:0 6px;margin-top:16px}
+section{padding:76px 0}
+h2{font-size:clamp(29px,3vw,40px)}
+.showcase{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center;margin-top:36px}
+.movie-demo{justify-content:center;color:var(--accent);gap:8px;margin-top:16px}
+
+.features{display:block;list-style:none;margin:0;padding:0}
+.features li{padding:0;margin:0}
+
+.features a{display:grid;grid-template-columns:auto auto;align-items:center;padding:14px 0;gap:6px 10px}
+.features .row:first-child{font-weight:bold;gap:10px}
+
+.features small{grid-column:1/-1;color:var(--muted);font-size:15px}
+.features .example{justify-self:end;font-size:18px;gap:10px}
+
+.features a:hover .example{color:var(--ink)}
+#accuracy{background:white;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax);border:0}
+#accuracy .report{margin:36px 0}
+#type{border:0}
+
+
+.specimen figcaption{color:white}
+.guides h3{font-size:26px}
+.file{background:white;border-radius:12px;padding:16px 20px;border:none}
+#story{grid-template-columns:1fr 1.85fr}
+
+@media(max-width:1020px){
+ .showcase{grid-template-columns:1fr 1fr;gap:32px}
+ .features a{grid-template-columns:1fr}
+ .features .example{justify-self:start;grid-row:3}
+ .screen{position:sticky;top:20px;align-self:start}
+ .legend{gap:8px 20px}
+}
+@media(max-width:800px){
+ .showcase{display:block}.screen{position:static;margin-bottom:28px}
+ .features a{grid-template-columns:auto auto}.features .example{grid-row:auto;justify-self:end}
+ .tools>.row{gap:6px}.tools{padding:12px}
+ .hero{padding:36px 0}.legend{display:grid;grid-template-columns:auto auto}
+ section{padding:48px 0}#play{padding-bottom:44px}
+ .hint span{max-width:60%}
+}
+@media(max-width:620px){
+ .tools{flex-wrap:wrap;gap:8px}
+ .tools>.row:first-child{justify-content:space-between;width:100%;flex-direction:row-reverse}
+ .tools>.row:first-child .divider{display:none}
+ .tools>.row:last-child{width:100%;justify-content:center;gap:14px}
+ .tools select{max-width:44vw}
+ .tools .switch{font-size:13px;flex:none;gap:6px}.tools select{min-width:0;flex:1}
+ .hero h1{font-size:8.1vw;margin-bottom:16px}
+ .hero p{font-size:16px;text-wrap:balance}.hero br{display:none}
+ .actions{gap:10px 20px;margin-top:20px}.actions a{min-height:40px}
+
+ textarea{font-size:clamp(19px,6vw,29px);min-height:176px;padding:16px 12px;line-height:1.88}
+ .legend{padding:8px;gap:2px 16px}
+ .legend button{font-size:14px}
+ .showcase{margin-top:24px}
+ .features a{font-size:16px}
+ .features .example{font-size:16px;gap:5px}
+ .features .row:first-child{gap:6px}
+ .file{padding:14px 10px}
+ #accuracy .report{margin:18px 0}
+ header{height:68px}
+}
+@media(max-width:425px){
+ .features a{grid-template-columns:1fr}
+ .features .example{grid-row:3;justify-self:start;font-size:20px}
+ .actions{flex-direction:column;gap:6px}
+ .legend{gap:2px 8px}.legend button{font-size:13px}
+}
+.support{margin:12px 6px 0;font-size:15px}.bundle{margin-top:12px}.bundle a,#film-error a{color:var(--accent);font-weight:550}
+#font-error,#film-error{padding:12px;color:#991b1b}
+#film-text:not([hidden]){padding:20px}
+.skip{position:absolute;top:-120px}.skip:focus{top:8px;background:white;padding:8px;z-index:2}
+@media(max-width:375px){nav a[href="#story"]{display:none}}
+@font-face{font-family:DorostHighlight;src:url(dist/DorostHighlight.woff2) format("woff2");font-display:swap}
+textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
+.mode{display:flex;justify-content:center;gap:2px;margin:0 auto 14px;background:#e3e8ef;border-radius:12px;width:fit-content;padding:3px;font-size:15px}
+.mode button{padding:4px 18px;border-radius:9px}
+.mode button[aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 1px 3px #101a2d15}
+.screen .mode{margin:14px auto 0}
+.legend button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tone)}
+[data-sample="1"]{--tone:#008b93}
+[data-sample="2"]{--tone:#db2955}
+[data-sample="3"]{--tone:#c67800}
+[data-sample="4"]{--tone:#8152db}
+.legend button[aria-pressed=true]{color:var(--ink)}
+.legend button[aria-pressed=true]::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 15%,transparent)}
+.example span{color:var(--muted)}
+.example span::after{content:"←";display:inline-block;margin-right:10px;color:#8793a2;font-family:var(--sans)}
+.features a{border-radius:12px;padding-inline:8px;margin-inline:-8px}
+.features a:is(:hover,:focus-visible){background:#fff}
+#story a:hover,#type a:hover,.bundle a:hover,.test a:hover,summary:hover{color:#153383}
+@media(prefers-reduced-motion:no-preference){
+ @supports (interpolate-size:allow-keywords){
+  details{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}
+  details[open]::details-content{height:auto}
+ }
+ :root{--ease:cubic-bezier(.22,.75,.25,1)}
+ a,button,summary,.versions span,.switch input,.paper,.legend button::before{
+  transition:background-color .24s var(--ease),box-shadow .24s var(--ease),color .24s var(--ease),transform .24s var(--ease),opacity .24s var(--ease)}
+ .paper:focus-within{box-shadow:0 18px 48px -24px #15295244}
+ .primary:hover,.file:hover{transform:translateY(-2px)}
+ button:active,.primary:active{transform:scale(.98)}
+ .hero,.report,details[open]>:not(summary){animation:appear .36s var(--ease) both}
+ .report i{transform-origin:right;animation:fillScore .55s var(--ease) both}
+ @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @keyframes fillScore{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @supports (animation-timeline:view()){
+  main>section:not(#play){animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 16%}
+ }
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#accuracy .latest{margin-bottom:clamp(44px,6vw,76px);max-width:48em}
+.latest p{font-size:16px;line-height:2;margin:8px 0}
+.latest dl{display:flex;gap:clamp(22px,6vw,74px);margin:24px 0}
+.latest dt{font-size:clamp(13px,2vw,16px)}
+.latest dd{font-size:clamp(24px,5vw,42px);font-weight:700;color:#6941bd;margin:0;line-height:1.5}
+</style>
+<noscript><style>.mode,.tools,.legend,.hint,.switch,.bar,.snippet button{display:none!important}</style></noscript>
+<a class="skip" href="#play">رفتن به آزمایش قلم</a>
+<header>
+ <div class="row"><a class="logo" href="#"><img src="media/icon.svg" width="94" height="38" alt="درست"></a><span class="version" dir="ltr">v3.705</span></div>
+ <nav><a href="#features">ویژگی‌ها</a><a href="#type">استعداد</a><a href="#accuracy">آزمون</a><a href="#story">داستان<span> درست</span></a><a class="row" href="#download">دریافت قلم</a></nav>
+</header>
+<main>
+<div class="hero">
+ <h1>فارسی را <span>درست</span> بنویسید.</h1>
+ <p>«درست» هنگام تایپ، خطاهای املا، فاصله‌گذاری و هکسره را با زیرخط یا زمینهٔ رنگی نشان می‌دهد.<br> قلم روی دستگاه شما کار می‌کند و متن را تغییر نمی‌دهد.</p>
+ <div class="actions"><a class="primary row" href="#download">دریافت و نصب </a><a class="score-link" href="#accuracy">آزمون شش قابلیت در نسخهٔ ۳٫۷ <b><!-- headline -->۹۳٫۱<!-- /headline --> از ۱۰۰</b> </a></div>
+</div>
+<section id="play" aria-label="آزمایش قلم">
+ <p hidden id="font-error" role="alert">قلم بارگیری نشد و هشدارها در دسترس نیستند. متن خود را کپی کنید و صفحه را دوباره باز کنید.</p>
+ <div class="mode" role="group" aria-label="شیوهٔ نمایش هشدارها"><button aria-pressed="true" data-mode="line">زیرخط</button><button aria-pressed="false" data-mode="highlight">زمینهٔ رنگی</button></div>
+ <div class="paper">
+  <div class="tools">
+   <div class="row"><label class="switch row"><input type="checkbox" role="switch" checked>نمایش هشدارها</label><span class="divider"></span>
+   <select aria-label="انتخاب متن نمونه"><option>نمونهٔ چهاررنگ</option><option>نیم‌فاصله</option><option>غلط املایی</option><option>نشانه‌گذاری</option><option>هکسره</option><option>فاصله‌گذاری</option><option>حروف فارسی</option><option>جملهٔ فیلم</option><option>متن من</option></select></div>
+   <div class="row">
+    <button id="shrink" aria-label="کوچک‌تر"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="size" dir="ltr"></output>
+    <button id="grow" aria-label="بزرگ‌تر"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><span class="divider"></span>
+    <button id="reset" title="بازنشانی نمونه" aria-label="بازنشانی نمونه"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg></button>
+    <button id="copy" title="کپی متن" aria-label="کپی متن"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button>
+   </div>
+  </div>
+  <textarea autocomplete="off" aria-label="متن آزمایشی" rows="2" spellcheck="false" autocorrect="off" placeholder="متن خودتان را اینجا بنویسید…">سلام،امروز تلوزیون میبینم.
+این فیلم خیلی جالبِ!</textarea>
+ <div class="legend" role="group" aria-label="راهنمای رنگ‌ها و انتخاب نمونه">
+  <button data-sample="2" aria-pressed="false" aria-label="غلط املایی، قرمز" title="نمونهٔ غلط املایی">غلط املایی</button>
+  <button data-sample="1" aria-pressed="false" aria-label="فاصله و نیم‌فاصله، فیروزه‌ای" title="نمونهٔ فاصله و نیم‌فاصله">فاصله و نیم‌فاصله</button>
+  <button data-sample="3" aria-pressed="false" aria-label="نشانه‌گذاری، کهربایی" title="نمونهٔ نشانه‌گذاری">نشانه‌گذاری</button>
+  <button data-sample="4" aria-pressed="false" aria-label="هکسره، بنفش" title="نمونهٔ هکسره">هکسره</button>
+ </div>
+ </div>
+ <div class="hint row"><span role="status">متن شما در همین مرورگر می‌ماند.</span><button id="write" class="row">نوشتن متن خودم </button></div>
+ <details class="support"><summary>چرا بعضی خط‌ها را نمی‌بینم؟</summary>
+  <p>در بعضی برنامه‌ها و مرورگرهای مبتنی بر <bdi>WebKit</bdi>، مثل سافاری، ممکن است قلم دو طرف فاصله را جداگانه ببیند. در این حالت خطاهایی مثل «می خواهم» یا «پیرهن بزرگه من» گاهی بی‌هشدار می‌مانند. برای مقایسه همین صفحه را در کروم باز کنید. نتیجه‌های آزمون با موتور حروف‌چینی <bdi>HarfBuzz</bdi> به دست آمده‌اند.</p>
+ </details>
+</section>
+<section id="features">
+ <h2>یک قلم، چهار رنگ، شش کاربرد</h2>
+ <div class="showcase">
+  <div class="screen">
+ <figure class="film" aria-label="راهنمای شش قابلیت قلم درست">
+  <video preload="metadata" controls playsinline muted aria-describedby="film-text" poster="media/poster.jpg" src="media/dorost.mp4" aria-label="آشنایی با املا، فاصله، نیم‌فاصله، نشانه‌گذاری، هکسره و حروف فارسی"></video>
+  <p hidden id="film-error" role="status">فیلم بارگیری نشد. <a href="media/dorost.mp4" download>دریافت فیلم</a></p>
+  <figcaption hidden id="film-text">قلم درست خطاهای احتمالی را با زیرخط یا زمینهٔ رنگی نشان می‌دهد. در جملهٔ «سارا ، می خواهم فیلم جدیده تو را از تلوزیون ببینم.» چهار خطا دیده می‌شود. ویرگول باید به «سارا» بچسبد. پس از پیشوند «می» نیم‌فاصله می‌آید. «جدید» با کسرهٔ اضافه به «تو» وصل می‌شود و «ه» نمی‌خواهد. در «تلویزیون» پیش از «ز» یک «ی» جا افتاده است. جملهٔ ویرایش‌شده را می‌خوانیم. «سارا، می‌خواهم فیلم جدیدِ تو را از تلویزیون ببینم.» در دو نمونهٔ بعد، «یکساعت» به «یک ساعت» و «كتاب علي» با حروف عربی به «کتاب علی» با حروف فارسی تبدیل می‌شود.</figcaption>
+  <div class="bar" hidden>
+   <button id="toggle" aria-label="پخش"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l13-8Z"/></svg></button>
+   <input type="range" min="0" max="34" step=".1" value="0" aria-label="زمان فیلم">
+   <time>0:00 / 0:34</time>
+   <button id="full" aria-label="تمام‌صفحه"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </div>
+ </figure>
+ <div class="mode" role="group" aria-label="شیوهٔ نمایش هشدارها"><button aria-pressed="true" data-mode="line">زیرخط</button><button aria-pressed="false" data-mode="highlight">زمینهٔ رنگی</button></div>
+   <a class="row movie-demo" href="#play" data-demo="7">جملهٔ فیلم را امتحان کنید </a>
+  </div>
+  <ul class="features">
+   <li><a href="#play" data-demo="1"><span class="row">نیم‌فاصله</span><span class="example row"><span>می خواهم</span>می‌خواهم</span><small>برخی فاصله‌های اضافی پیش از پسوند یا پس از پیشوند را نشان می‌دهد.</small></a></li>
+   <li><a href="#play" data-demo="2"><span class="row">غلط‌های املایی</span><span class="example row"><span>تلوزیون</span>تلویزیون</span><small>برخی واژه‌های رایج را با حروف جاافتاده یا جابه‌جا تشخیص می‌دهد.</small></a></li>
+   <li><a href="#play" data-demo="3"><span class="row">نشانه‌گذاری</span><span class="example row"><span>سلام ، دنیا</span>سلام، دنیا</span><small>فاصله‌های نابجا کنار نشانه‌هایی مثل ویرگول را نشان می‌دهد.</small></a></li>
+   <li><a href="#play" data-demo="4"><span class="row">هکسره</span><span class="example row"><span>پیرهن بزرگه من</span>پیرهن بزرگِ من</span><small>در برخی عبارت‌ها، «ه» و کسره را که به‌جای هم آمده‌اند پیدا می‌کند.</small></a></li>
+   <li><a href="#play" data-demo="5"><span class="row">فاصله‌گذاری</span><span class="example row"><span>یکساعت</span>یک ساعت</span><small>بعضی واژه‌هایی را که به هم چسبیده‌اند پیدا می‌کند.</small></a></li>
+   <li><a href="#play" data-demo="6"><span class="row">حروف فارسی</span><span class="example row"><span>كتاب علي</span>کتاب علی</span><small>«ي» و «ك» عربی را در متن فارسی نشان می‌دهد.</small></a></li>
+  </ul>
+ </div>
+</section>
+<section id="accuracy" aria-label="نتایج آزمون‌ها">
+ <!-- fresh --><div class="latest"><h2>آزمون تازهٔ هکسره در نسخهٔ ۳٫۷۰۵</h2>
+<p>از ۵۰۶ خطا، «درست» ۴۴۶ مورد را پیدا کرد. نسخهٔ قبلی در همین متن‌ها ۳۷۴ مورد را پیدا کرده بود.</p>
+<dl><div><dt>پوشش خطا</dt><dd>۸۸٫۱٪</dd></div><div><dt>دقت هشدار</dt><dd>۸۳٫۷٪</dd></div><div><dt>امتیاز F1</dt><dd>۸۵٫۸</dd></div></dl>
+<p>قلم ۹۴٫۵٪ از موارد «کسره به‌جای ه» و ۶۹٫۳٪ از موارد «ه به‌جای کسره» را تشخیص داد.</p>
+<p>این آزمون روی توییت‌ها و جمله‌های برگرفته از توییتر انجام شد. امتیاز شش قابلیت مربوط به آزمون قبلی است. <a href="report.html#hekasre">جزئیات آزمون هکسره</a></p></div><!-- /fresh -->
+ <div class="heading">
+  <h2 id="rating">آزمون شش قابلیت</h2>
+  <div class="versions" role="group" aria-label="انتخاب نسخه">
+   <label><input type="radio" name="release" value="7" checked><span>نسخهٔ ۳٫۷</span></label>
+   <label><input type="radio" name="release" value="6"><span>نسخهٔ ۳٫۶</span></label>
+  </div>
+ </div>
+ <!-- reports --><div class="report r7">
+<div class="overall">
+ <div class="metric"><b>۹۳٫۱</b> از ۱۰۰</div>
+ <b>میانگین F1 شش قابلیت</b>
+ <p>نسخهٔ ۳٫۷ را روی ۶٬۵۶۱ خطای واقعی و ۷۰۳ هشدار داوری‌شده سنجیدیم.</p>
+</div>
+<table aria-label="نتایج نسخهٔ ۳٫۷"><thead><tr><th>نوع خطا</th><th>دقت هشدار</th><th>پوشش خطا</th><th>امتیاز F1</th></tr></thead>
+<tbody><tr style="--tone:#DB2955"><th scope="row">املا</th><td>۹۰٫۷٪<small>۱۰۷ از ۱۱۸</small></td><td>۹۶٫۸٪<small>۱۵۳۲ از ۱۵۸۳</small></td><td><strong>۹۳٫۶</strong><i style="--value:93.629%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#008B93"><th scope="row">فاصلهٔ واژه‌ها</th><td>۹۳٫۰٪<small>۱۰۷ از ۱۱۵</small></td><td>۹۶٫۰٪<small>۱۵۶۴ از ۱۶۲۹</small></td><td><strong>۹۴٫۵</strong><i style="--value:94.503%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#008B93"><th scope="row">نیم‌فاصله</th><td>۱۰۰٫۰٪<small>۱۲۰ از ۱۲۰</small></td><td>۹۹٫۶٪<small>۱۴۹۴ از ۱۵۰۰</small></td><td><strong>۹۹٫۸</strong><i style="--value:99.800%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#C67800"><th scope="row">نشانه‌گذاری</th><td>۹۵٫۰٪<small>۱۱۴ از ۱۲۰</small></td><td>۱۰۰٫۰٪<small>۸۳۸ از ۸۳۸</small></td><td><strong>۹۷٫۴</strong><i style="--value:97.436%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#8152DB"><th scope="row">هکسره</th><td>۹۱٫۸٪<small>۱۰۱ از ۱۱۰</small></td><td>۷۱٫۲٪<small>۷۹ از ۱۱۱</small></td><td><strong>۸۰٫۲</strong><i style="--value:80.187%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#DB2955"><th scope="row">حروف فارسی</th><td>۸۷٫۵٪<small>۱۰۵ از ۱۲۰</small></td><td>۱۰۰٫۰٪<small>۹۰۰ از ۹۰۰</small></td><td><strong>۹۳٫۳</strong><i style="--value:93.333%" aria-hidden="true"></i></td></tr>
+</tbody></table>
+<p class="limits">در نمونه‌های کم‌تکرار، قلم ۳۹ از ۸۳ (۴۷٫۰٪) غلط املایی و ۷۵ از ۱۲۹ (۵۸٫۱٪) فاصلهٔ جاافتاده را تشخیص داد.</p>
+</div>
+<div class="report r6">
+<div class="overall">
+ <div class="metric"><b>۸۹٫۳</b> از ۱۰۰</div>
+ <b>میانگین F1 شش قابلیت</b>
+ <p>نسخهٔ ۳٫۶ را روی ۶٬۵۶۱ خطای واقعی و ۷۰۰ هشدار داوری‌شده سنجیدیم.</p>
+</div>
+<table aria-label="نتایج نسخهٔ ۳٫۶"><thead><tr><th>نوع خطا</th><th>دقت هشدار</th><th>پوشش خطا</th><th>امتیاز F1</th></tr></thead>
+<tbody><tr style="--tone:#DB2955"><th scope="row">املا</th><td>۹۰٫۷٪<small>۱۰۷ از ۱۱۸</small></td><td>۹۳٫۶٪<small>۱۴۸۲ از ۱۵۸۳</small></td><td><strong>۹۲٫۱</strong><i style="--value:92.125%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#008B93"><th scope="row">فاصلهٔ واژه‌ها</th><td>۹۳٫۰٪<small>۱۰۷ از ۱۱۵</small></td><td>۹۳٫۱٪<small>۱۵۱۷ از ۱۶۲۹</small></td><td><strong>۹۳٫۱</strong><i style="--value:93.084%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#008B93"><th scope="row">نیم‌فاصله</th><td>۱۰۰٫۰٪<small>۱۲۰ از ۱۲۰</small></td><td>۹۷٫۹٪<small>۱۴۶۸ از ۱۵۰۰</small></td><td><strong>۹۸٫۹</strong><i style="--value:98.922%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#C67800"><th scope="row">نشانه‌گذاری</th><td>۸۵٫۰٪<small>۱۰۲ از ۱۲۰</small></td><td>۱۰۰٫۰٪<small>۸۳۸ از ۸۳۸</small></td><td><strong>۹۱٫۹</strong><i style="--value:91.892%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#8152DB"><th scope="row">هکسره</th><td>۸۴٫۱٪<small>۹۰ از ۱۰۷</small></td><td>۶۲٫۲٪<small>۶۹ از ۱۱۱</small></td><td><strong>۷۱٫۵</strong><i style="--value:71.490%" aria-hidden="true"></i></td></tr>
+<tr style="--tone:#DB2955"><th scope="row">حروف فارسی</th><td>۸۸٫۳٪<small>۱۰۶ از ۱۲۰</small></td><td>۸۸٫۴٪<small>۷۹۶ از ۹۰۰</small></td><td><strong>۸۸٫۴</strong><i style="--value:88.389%" aria-hidden="true"></i></td></tr>
+</tbody></table>
+<p class="limits">در نمونه‌های کم‌تکرار، قلم ۳۹ از ۸۳ (۴۷٫۰٪) غلط املایی و ۷۵ از ۱۲۹ (۵۸٫۱٪) فاصلهٔ جاافتاده را تشخیص داد.</p>
+</div><!-- /reports -->
+ <p class="definitions"><b>دقت هشدار</b> یعنی از هر صد هشدار چند مورد درست بوده است. <b>پوشش خطا</b> یعنی از هر صد خطای واقعی چند مورد با رنگ درست مشخص شده است.</p>
+ <p class="limits">نمونه‌های رایج سهم بیشتری در این آزمون دارند. نتیجهٔ ۱۰۰٪ فقط به همین نمونه‌ها مربوط است. هنوز ممکن است قلم زیر حروف درست در نقل‌قول عربی خط بکشد.</p>
+ <details><summary>امتیاز چطور محاسبه شد؟</summary>
+  <p>امتیاز هکسره حاصل بازآزمایی است. از بخشی از نتایج برای اصلاح قواعد استفاده کردیم. در آزمونی جداگانه از ۵۵ خطای هکسره، قلم جدید ۴۷ مورد و نسخهٔ قبلی ۴۰ مورد را پیدا کرد.</p>
+  <p>برای هر قابلیت میانگین هارمونیک دقت و پوشش را حساب کردیم. امتیاز نهایی میانگین سادهٔ این شش عدد است. هر دو نسخه را با همین روش سنجیدیم. امتیاز قدیمی چهار رنگ با این امتیاز قابل مقایسه نیست.</p>
+  <p>نمونه‌ها را از میان ۳٬۴۵۵٬۰۶۴ پست در هشت روز انتخاب کردیم. برای املا، فاصله، نیم‌فاصله و هکسره پنج روز را بررسی کردیم. پس از اصلاح قلم، نشانه‌گذاری و حروف فارسی را روی سه روز تازه سنجیدیم. یک روز جداگانه به بهبود قواعد اختصاص داشت.</p>
+  <p>املا و حروف فارسی هر دو قرمزند. برای سنجش حروف فارسی جای «ي» و «ك» را بررسی کردیم. رنگ فیروزه‌ای برای هر دو نوع فاصله است. پیشوندها و پسوندها را در گروه نیم‌فاصله و مرز واژه‌ها و ترکیب‌ها را در گروه فاصله سنجیدیم. برای املا، نوشتار ویرایش‌شده را معیار گرفتیم و مواردی مثل تنوین و همزه را هم بررسی کردیم.</p>
+  <p>واژه‌نامه و الگوهای نگارشی بیشتر نمونه‌های مرجع را مشخص کردند. در بازبینی نشانه‌گذاری، ۵۸ شکلک و ۴ نقطهٔ اختصاری را از فهرست خطاهای هر دو نسخه حذف کردیم. هوش مصنوعی نمونه‌های هشدار، هکسره و خطاهای کم‌تکرار را بررسی کرد. موارد مبهم از داوری کنار گذاشته شدند. دقت و پوشش از دو نمونهٔ جداگانه به دست آمده‌اند.</p>
+  <a href="report.html">گزارش کامل آزمون </a>
+ </details>
+</section>
+<section id="type">
+ <div>
+  <h2>از استعداد تا «درست»</h2>
+  <p>شکل حروف فارسی را از <a href="https://github.com/aminabedi68/Estedad">استعداد</a>، اثر امین عابدی و همکارانش، گرفته‌ایم. مبنای کار وزن معمولی (Regular) نسخهٔ ۸٫۵ است.</p>
+  <p>برای بازخوانی، نقطه‌ها را ۴٫۵٪ بزرگ‌تر کردیم و در بعضی اتصال‌ها به آن‌ها فضای بیشتری دادیم. ارقام فارسی هم‌عرض‌اند تا در ستون‌ها زیر هم بنشینند. خط باریک هشدار پایین‌تر از نقطه‌های حروف قرار می‌گیرد.</p>
+  <details><summary>ساخت قلم و مجوز</summary>
+   <p>بخشی از قواعد اتصال حروف و نویسه‌های جایگزین از قلم وزیرمتن گرفته شده‌اند. برای استفاده از درست، نیازی به نصب استعداد یا وزیرمتن ندارید. هر دو قلم با مجوز <bdi>SIL OFL 1.1</bdi> منتشر شده‌اند.</p>
+   <p>برای واژه‌نامه از داده‌های ویرایش‌شدهٔ <a href="https://huggingface.co/datasets/Phazel/persian-wikipedia-spelling-corrections">اصلاحات املایی ویکی‌پدیای فارسی</a> با مجوز <bdi>CC BY-SA 4.0</bdi> استفاده شده است.</p>
+   <a href="NOTICES.txt">منابع و تغییرات</a> · <a href="Estedad-OFL.txt">مجوز استعداد</a> · <a href="OFL.txt">مجوز وزیرمتن</a>
+  </details>
+ </div>
+ <figure class="specimen">
+  <div>استعداد</div>
+  <div class="digits">۰۱۲۳۴۵۶۷۸۹</div>
+  <figcaption>نمونهٔ حروف و ارقام در قلم درست</figcaption>
+ </figure>
+</section>
+<section id="download">
+ <h2>دریافت و راهنمای استفاده</h2>
+ <p class="bundle"><a download href="dist/Dorost-3.7.zip">دریافت بستهٔ کامل قلم (ZIP)</a> شامل هر دو نسخهٔ زیرخط و زمینهٔ رنگی، نمونه‌های آزمایشی، راهنمای نصب و مجوزها</p>
+ <div class="guides">
+  <article>
+   <h3 class="row"> روی رایانه</h3>
+   <a class="file" download href="dist/DorostUnderline.ttf">دریافت نسخهٔ زیرخط<small dir="ltr">TTF · 14.13 MB</small></a>
+   <p class="bundle"><a download href="dist/DorostHighlight.ttf">دریافت نسخهٔ زمینهٔ رنگی (TTF)</a></p>
+   <ol>
+    <li>برای زیرخط <bdi>DorostUnderline.ttf</bdi> و برای زمینهٔ رنگی <bdi>DorostHighlight.ttf</bdi> را در ویندوز یا مک باز کنید و گزینهٔ نصب قلم را بزنید.</li>
+    <li>ویرایشگر را دوباره باز کنید. متن فارسی را انتخاب کنید و قلم آن را روی <bdi>Dorost Underline</bdi> یا <bdi>Dorost Highlight</bdi> بگذارید.</li>
+    <li>اگر خط‌ها را نمی‌بینید، در تنظیمات <bdi>OpenType</bdi> برنامه، گزینهٔ <bdi>Contextual Alternates</bdi> یا <bdi>calt</bdi> را روشن کنید.</li>
+   </ol>
+   <p><strong>مک و <bdi>TextEdit</bdi></strong> — فایل <bdi>DorostUnderline-test.rtf</bdi> یا <bdi>DorostHighlight-test.rtf</bdi> را از بستهٔ کامل باز کنید. در هر ردیف، فقط نمونهٔ سمت راست باید خط رنگی داشته باشد. برای متن خودتان از منوی <bdi>Format</bdi> گزینهٔ <bdi>Make Rich Text</bdi> را بزنید، متن را انتخاب کنید و با <bdi>⌘T</bdi> قلم را تغییر دهید.</p>
+   <p><strong>ویندوز</strong> — بسته را از حالت فشرده خارج کنید و فایل قلم دلخواهتان را نصب کنید. برای بررسی ویرایشگرتان، نمونهٔ <bdi>RTF</bdi> را باز کنید. اگر خط‌ها دیده نمی‌شوند، همین صفحه را در <bdi>Edge</bdi> امتحان کنید.</p>
+   <p>بعد از نصب، بازخوانی آفلاین انجام می‌شود. برای فرستادن نسخهٔ نهایی یا خروجی PDF بدون خط‌های رنگی، پیش از ذخیره قلم متن را عوض کنید.</p>
+  </article>
+  <article>
+   <h3 class="row"> در وب‌سایت</h3>
+   <a class="file" download href="dist/DorostUnderline.woff2">دریافت نسخهٔ زیرخط<small dir="ltr">WOFF2 · 2.14 MB</small></a>
+   <p class="bundle"><a download href="dist/DorostHighlight.woff2">دریافت نسخهٔ زمینهٔ رنگی (WOFF2)</a></p>
+   <p>فایل را کنار فایل CSS بگذارید. این کد را به سبک‌نامه اضافه کنید و کلاس <bdi>dorost</bdi> را به کادر نوشتن یا متن فارسی بدهید.</p>
+   <p>برای نسخهٔ زمینهٔ رنگی، نام قلم را در هر دو خط به <bdi>Dorost Highlight</bdi> و نام فایل را به <bdi>DorostHighlight.woff2</bdi> تغییر دهید.</p>
+   <div class="snippet"><pre dir="ltr"><code>@font-face {
+  font-family: "Dorost Underline";
+  src: url("./DorostUnderline.woff2")
+       format("woff2");
+}
+.dorost {
+  font-family: "Dorost Underline", sans-serif;
+  font-feature-settings: "calt" 1;
+}</code></pre>
+    <button class="row" id="cssCopy"><span aria-live="polite">کپی CSS</span></button>
+   </div>
+   <details><summary>نمونهٔ HTML</summary>
+    <pre dir="ltr">&lt;textarea class="dorost"
+  lang="fa" dir="rtl"
+  spellcheck="false"&gt;تلوزیون&lt;/textarea&gt;</pre>
+   </details>
+  </article>
+ </div>
+ <div class="test"><h3>چطور مطمئن شوم قلم کار می‌کند؟</h3>
+ <p>بنویسید «<span>تلوزیون</span>». باید زیر واژه یک خط باریک قرمز ببینید. آن را به «تلویزیون» تغییر دهید تا خط ناپدید شود. <a href="#play" data-try data-demo="2">آزمایش همین نمونه</a></p>
+ <p>اگر برنامه از رنگ‌های قلم پشتیبانی نکند، ممکن است خط‌ها تک‌رنگ باشند. اگر از <bdi>calt</bdi> پشتیبانی نکند، هشداری نمی‌بینید. با تغییر قلم یا خاموش کردن این گزینه، خط‌ها پنهان می‌شوند. متن اصلی و آنچه کپی می‌کنید دست‌نخورده می‌ماند.</p></div>
+</section>
+<section id="story" aria-labelledby="story-title">
+ <h2 id="story-title">چرا «درست» را ساختم؟</h2>
+ <div>
+  <p>من <a href="https://artlesshand.com/about.html">فرزان بالکانی</a> هستم، طراح محصول.</p>
+  <p>ایدهٔ «درست» با <a href="https://x.com/michael_chomsky/status/2135554079753711864">توییت مایکل</a> دربارهٔ <a href="https://github.com/context-dot-dev/slopsans"><bdi>Slop Sans</bdi></a> شروع شد. این قلم موقع تایپ زیر عبارت‌های کلیشه‌ای هوش مصنوعی خط می‌کشد. مایکل در همان توییت به <a href="https://x.com/shuding/status/2135014212271550877">کار شو دینگ</a> اشاره کرده بود که با قلم <a href="https://geist-mono-highlight.vercel.app/#playground"><bdi>Geist Mono Highlight</bdi></a> بخش‌های مختلف کد را رنگی می‌کرد.</p>
+  <p>با خودم گفتم چرا خودِ قلم نشانم ندهد کجا نیم‌فاصله جا انداخته‌ام؟ «درست» را ساختم تا همان‌جا که فارسی می‌نویسم، بدون افزونه و بدون فرستادن متن به سرور، اشتباهم را ببینم. تصمیم ویرایش هم با خودم باشد.</p>
+  <p>وقتی برای اولین بار نوشتم «<span>پیرهن بزرگه من</span>»، قلم زیر «ه» خط نکشید. در «این پیرهن بزرگه» همین «ه» سر جایش است، اما در «پیرهن بزرگِ من» به‌جای «ه» کسرهٔ اضافه داریم. همین مثال شد یکی از آزمون‌های تشخیص هکسره در «درست».</p>
+  <a href="https://artlesshand.com" aria-label="وب‌سایت فرزان بالکانی"><img src="media/signature.svg" alt="امضای فرزان بالکانی"></a>
+ </div>
+</section>
+</main>
+<footer><a href="#story">داستان «درست»</a><a href="report.html">گزارش آزمون </a></footer>
+<script>
+const $=s=>document.querySelector(s)
+const film=$('video'),seek=$('.bar input'),bar=$('.bar')
+film.controls=false
+bar.hidden=false
+function filmError(){
+ bar.hidden=true
+ film.hidden=true
+ film.style.display='none'
+ $('#film-error').hidden=false
+ $('#film-text').hidden=false
+}
+film.addEventListener('error',filmError)
+if(film.error)filmError()
+function playPause(){if(film.paused) film.play().catch(()=>{film.controls=true;bar.style.display='none'});else film.pause()}
+film.onclick=$('#toggle').onclick=playPause
+film.onplay=film.onpause=film.onended=film.onseeked=()=>{
+ $('#toggle path').setAttribute('d',film.paused?'M6 4v16l13-8Z':'M5 4h4v16H5zM15 4h4v16h-4z')
+ $('#toggle').setAttribute('aria-label',film.ended?'پخش دوباره':film.paused?'پخش':'مکث')
+}
+const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0')
+film.onloadedmetadata=film.ontimeupdate=()=>{
+ if(!Number.isFinite(film.duration))return
+ seek.max=film.duration
+ seek.value=film.currentTime
+ $('time').textContent=clock(film.currentTime)+' / '+clock(film.duration)
+}
+seek.oninput=()=>film.currentTime=Number(seek.value)
+$('#full').onclick=()=>{
+ if(document.fullscreenElement) document.exitFullscreen()
+ else if(document.fullscreenEnabled) $('.film').requestFullscreen()
+ else film.webkitEnterFullscreen?.()
+}
+if(!document.fullscreenEnabled&&!film.webkitEnterFullscreen) $('#full').remove()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(([entry])=>{
+  if(entry.intersectionRatio<.65)return
+  observer.disconnect()
+  if(film.paused && !film.currentTime)film.play().catch(()=>{})
+ },{threshold:.65})
+ observer.observe(film)
+ film.addEventListener('play',()=>observer.disconnect(),{once:true})
+}
+const editor=$('textarea'),select=$('select'),message=$('[role=status]'),hint=message.textContent
+const samples=[editor.value,'میخواهم کتاب ها را بخوانم.\nمی‌خواهم کتاب‌ها را بخوانم.','تلوزیون روشن است.\nتلویزیون روشن است.','سلام،دنیا!\nسلام، دنیا!','پیرهن بزرگه من. اون خیلی باهوشِ!\nپیرهن بزرگِ من. اون خیلی باهوشه!','یکساعت مانده است.\nیک ساعت مانده است.','كتاب علي\nکتاب علی','سارا ، می خواهم فیلم جدیده تو را از تلوزیون ببینم.\nسارا، می‌خواهم فیلم جدیدِ تو را از تلویزیون ببینم.','']
+const drafts=samples.slice()
+const motionOK=matchMedia('(prefers-reduced-motion:no-preference)')
+function refreshPreview(){
+ if(motionOK.matches)editor.animate([{opacity:.6},{opacity:1}],{duration:190,easing:'ease-out'})
+}
+const modes=document.querySelectorAll('[data-mode]')
+let modeRequest=0
+modes.forEach(button=>button.onclick=async()=>{
+ const request=++modeRequest
+ const highlight=button.dataset.mode==='highlight'
+ if(highlight){
+  try{
+   if(!(await document.fonts.load('24px DorostHighlight','درست')).length)throw Error()
+  }catch{
+   if(request===modeRequest)message.textContent='نسخهٔ زمینهٔ رنگی بارگیری نشد.'
+   return
+  }
+ }
+ if(request!==modeRequest)return
+ message.textContent=hint
+ modes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===button.dataset.mode))
+ editor.classList.toggle('highlight',highlight)
+ refreshPreview()
+ const src=highlight?'media/dorost-highlight.mp4':'media/dorost.mp4'
+ if(film.getAttribute('src')===src&&!film.error)return
+ const resume=!film.paused
+ const position=film.ended?0:film.currentTime
+ film.pause()
+ film.hidden=false
+ film.style.display=''
+ bar.hidden=false
+ $('#film-error').hidden=true
+ $('#film-text').hidden=true
+ $('#film-error a').href=src
+ film.addEventListener('loadedmetadata',()=>{
+  if(film.getAttribute('src')!==src)return
+  film.currentTime=position
+  if(resume)film.play().catch(()=>{})
+ },{once:true})
+ film.src=src
+ film.load()
+})
+function fitSample(){
+ if(select.selectedIndex===samples.length-1)return
+ editor.style.height='auto'
+ editor.style.height=Math.min(560,editor.scrollHeight)+'px'
+}
+let size
+function syncSize(){
+ size=Math.round(parseFloat(getComputedStyle(editor).fontSize))
+ $('#size').textContent=size+' px'
+ $('#grow').disabled=size===60
+ $('#shrink').disabled=size===16
+ fitSample()
+}
+window.addEventListener('resize',syncSize)
+document.fonts?.ready.then(syncSize)
+function resize(delta){
+ size=Math.max(16,Math.min(60,size+delta))
+ editor.style.fontSize=size+'px'
+ syncSize()
+}
+syncSize()
+$('#grow').onclick=()=>resize(2)
+$('#shrink').onclick=()=>resize(-2)
+editor.oninput=()=>{drafts[select.selectedIndex]=editor.value;message.textContent=hint}
+const legend=document.querySelectorAll('[data-sample]')
+const category=[0,1,2,3,4,1,2]
+legend.forEach(button=>button.onclick=()=>{
+ select.selectedIndex=Number(button.dataset.sample)
+ if(!$('.switch input').disabled)$('.switch input').checked=true
+ select.onchange()
+})
+select.onchange=()=>{
+ legend.forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.sample)===category[select.selectedIndex]))
+ editor.value=drafts[select.selectedIndex]
+ refreshPreview()
+ editor.style.height=""
+ fitSample()
+ editor.scrollTop=0
+ message.textContent=hint
+ $('#reset').disabled=select.selectedIndex===samples.length-1
+}
+$('#write').onclick=()=>{select.selectedIndex=samples.length-1;select.onchange();editor.focus()}
+$('#reset').onclick=()=>{drafts[select.selectedIndex]=samples[select.selectedIndex];select.onchange()}
+document.querySelectorAll('[data-demo]').forEach(link=>link.onclick=()=>{
+ const i=Number(link.dataset.demo)
+ select.selectedIndex=i
+ select.onchange()
+ if(drafts[i]!==samples[i])message.textContent='پیش‌نویس شما باز است. برای دیدن نمونه، بازنشانی را بزنید.'
+ if(!$('.switch input').disabled)$('.switch input').checked=true
+ editor.focus({preventScroll:true})
+})
+$('.switch input').addEventListener('change',refreshPreview)
+const cssCopy=$('#cssCopy')
+let timer
+cssCopy.onclick=async()=>{
+ const code=$('.snippet code')
+ let ok=false
+ try{await navigator.clipboard.writeText(code.textContent);ok=true}
+ catch{
+  const selection=getSelection()
+  selection.selectAllChildren(code)
+  ok=document.execCommand('copy')
+  if(ok)selection.removeAllRanges()
+ }
+ clearTimeout(timer)
+ cssCopy.querySelector('span').textContent=ok?'کپی شد':'کد را کپی کنید'
+ cssCopy.classList.toggle('done',ok)
+ timer=setTimeout(()=>{
+  cssCopy.querySelector('span').textContent='کپی CSS'
+  cssCopy.classList.remove('done')
+ },2200)
+}
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(editor.value);message.textContent='متن کپی شد.'}
+ catch{editor.select();message.textContent=document.execCommand('copy')?'متن کپی شد.':'متن انتخاب شد. آن را کپی کنید.'}
+}
+
+function fontError(){
+ $('#font-error').hidden=false
+ $('.switch input').disabled=true
+ $('.switch input').checked=false
+}
+if(document.fonts)document.fonts.load('24px DorostUnderline','درست').then(faces=>{
+ if(!faces.length)fontError()
+ else syncSize()
+}).catch(fontError)
+else fontError()
+</script>
+</html>

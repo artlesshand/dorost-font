@@ -1,0 +1,242 @@
+{
+  "3.6": {
+    "spell": {
+      "precision": [
+        107,
+        118
+      ],
+      "excluded": 2,
+      "recall": [
+        1482,
+        1583
+      ],
+      "strata": {
+        "spell": [
+          1443,
+          1500
+        ],
+        "rare_spell": [
+          39,
+          83
+        ]
+      }
+    },
+    "join": {
+      "precision": [
+        107,
+        115
+      ],
+      "excluded": 5,
+      "recall": [
+        1517,
+        1629
+      ],
+      "strata": {
+        "join": [
+          1442,
+          1500
+        ],
+        "rare_join": [
+          75,
+          129
+        ]
+      }
+    },
+    "half": {
+      "precision": [
+        120,
+        120
+      ],
+      "excluded": 0,
+      "recall": [
+        1468,
+        1500
+      ],
+      "strata": {
+        "half": [
+          1468,
+          1500
+        ]
+      }
+    },
+    "punct": {
+      "precision": [
+        102,
+        120
+      ],
+      "excluded": 0,
+      "recall": [
+        838,
+        838
+      ],
+      "strata": {
+        "punct": [
+          838,
+          838
+        ]
+      },
+      "false_alerts_on_controls": [
+        62,
+        62
+      ]
+    },
+    "he": {
+      "precision": [
+        90,
+        107
+      ],
+      "excluded": 6,
+      "recall": [
+        69,
+        111
+      ],
+      "strata": {
+        "heh": [
+          11,
+          33
+        ],
+        "kasra": [
+          58,
+          78
+        ]
+      }
+    },
+    "letter": {
+      "precision": [
+        106,
+        120
+      ],
+      "excluded": 0,
+      "recall": [
+        796,
+        900
+      ],
+      "strata": {
+        "letter": [
+          796,
+          900
+        ]
+      }
+    }
+  },
+  "3.7": {
+    "spell": {
+      "precision": [
+        107,
+        118
+      ],
+      "excluded": 2,
+      "recall": [
+        1532,
+        1583
+      ],
+      "strata": {
+        "spell": [
+          1493,
+          1500
+        ],
+        "rare_spell": [
+          39,
+          83
+        ]
+      }
+    },
+    "join": {
+      "precision": [
+        107,
+        115
+      ],
+      "excluded": 5,
+      "recall": [
+        1564,
+        1629
+      ],
+      "strata": {
+        "join": [
+          1489,
+          1500
+        ],
+        "rare_join": [
+          75,
+          129
+        ]
+      }
+    },
+    "half": {
+      "precision": [
+        120,
+        120
+      ],
+      "excluded": 0,
+      "recall": [
+        1494,
+        1500
+      ],
+      "strata": {
+        "half": [
+          1494,
+          1500
+        ]
+      }
+    },
+    "punct": {
+      "precision": [
+        114,
+        120
+      ],
+      "excluded": 0,
+      "recall": [
+        838,
+        838
+      ],
+      "strata": {
+        "punct": [
+          838,
+          838
+        ]
+      },
+      "false_alerts_on_controls": [
+        0,
+        62
+      ]
+    },
+    "he": {
+      "precision": [
+        101,
+        110
+      ],
+      "excluded": 7,
+      "recall": [
+        79,
+        111
+      ],
+      "strata": {
+        "heh": [
+          16,
+          33
+        ],
+        "kasra": [
+          63,
+          78
+        ]
+      }
+    },
+    "letter": {
+      "precision": [
+        105,
+        120
+      ],
+      "excluded": 0,
+      "recall": [
+        900,
+        900
+      ],
+      "strata": {
+        "letter": [
+          900,
+          900
+        ]
+      }
+    }
+  }
+}
