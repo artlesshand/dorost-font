@@ -20,7 +20,7 @@
 <style>
 @font-face{font-family:DorostUnderline;src:url(dist/DorostUnderline.woff2);font-display:swap}
 @font-face{font-family:DorostHighlight;src:url(dist/DorostHighlight.woff2);font-display:swap}
-:root{--ink:#101a2d;--muted:#516076;--accent:#184fcc;--line:#dae1ea;--bg:#f5f7fa;scroll-padding:24px}
+:root{--ink:#0f172a;--muted:#475569;--accent:#1d4ed8;--accent-hover:#1e40af;--wash:rgba(29,78,216,.08);--line:rgba(15,23,42,.12);--bg:#f2f5f8;scroll-padding:24px}
 *{box-sizing:border-box}
 body{margin:auto;max-width:1160px;padding:0 clamp(18px,4vw,48px);background:var(--bg);font:17px/1.9 DorostUnderline,Tahoma,sans-serif;font-feature-settings:"calt" 0;color:var(--ink)}
 p,h1,h2,h3,figure,ul{margin:0;padding:0}
@@ -30,23 +30,34 @@ h3{font-size:17px;margin:16px 0 4px}
 p{color:var(--muted);text-wrap:pretty}
 a,button,select{cursor:pointer}
 button,textarea,select{font:inherit;color:inherit;background:none;padding:0;border:0}
-a,#write,#font-error button,#film-error button{color:var(--accent);text-decoration:none}
-a:hover,button:hover{color:#133285}
+a,#font-error button,#film-error button{color:var(--accent);text-decoration:none}
+a:hover,button:hover{color:var(--accent-hover)}
 :focus-visible{outline:3px solid #558afa;outline-offset:3px}
 .skip{position:absolute;top:-100px}.skip:focus{top:4px;background:white}
 header,nav,footer,.row,.tools,.bar,.legend,.mode,.file,.primary{display:flex;align-items:center;gap:14px}
-header,footer,.tools,.hint,.file,.primary{justify-content:space-between}
+header,footer,.tools,.file,.primary{justify-content:space-between}
 header{padding:22px 0}header img{display:block}
-nav{gap:28px;font-size:16px}nav a{color:inherit}
-.primary{background:var(--ink);border-radius:10px;color:white;padding:7px 20px;font-weight:600}
-.primary:hover{background:#233858;color:white}
+nav{gap:28px;font-size:16px;white-space:nowrap}nav a{color:inherit}
+.primary{background:var(--accent);border-radius:999px;color:white;padding:8px 21px;font-weight:650;min-height:44px;gap:10px;justify-content:center}
+.primary:is(:hover,:focus-visible){background:var(--accent-hover);color:white;box-shadow:0 6px 18px #1d4ed825}
+.primary svg{width:20px;height:20px;stroke-width:2}
+.more{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.more::after{content:"←";font:20px Arial}
+.features a:is(:hover,:focus-visible),.file:is(:hover,:focus-visible){color:var(--accent);background:var(--wash);box-shadow:10px 0 var(--wash),-10px 0 var(--wash);border-radius:5px}
+@media(prefers-reduced-motion:no-preference){
+ .primary svg,.more::after,.features .example{transition:transform .22s ease}
+ .primary:hover{transform:translateY(-1px)}
+ .primary:hover svg{transform:translateY(2px)}
+ .primary:active{transform:scale(.97)}
+ .more:hover::after,.features a:hover .example{transform:translateX(-4px)}
+}
 .hero{text-align:center;padding:38px 0 26px}
 .hero p{margin:6px auto 0;font-size:clamp(16px,1.55vw,19px);text-wrap:balance}
 section{padding:58px 0;border-top:1px solid var(--line)}
 #play{padding:0 0 48px;border:none}
 .mode{margin:0 auto 18px;gap:3px;width:fit-content;padding:3px;border-radius:12px;background:#e5eaf1;font-size:15px}
 .mode button{padding:4px 20px;border-radius:9px}
-.mode button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #101a2d18}
+.mode button[aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 1px 3px #101a2d18}
 .paper,.film{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}
 .tools,.legend{padding:11px 22px;font-size:15px}
 .tools{border-bottom:1px solid var(--line);color:#364358}
@@ -71,8 +82,8 @@ textarea:focus-visible{outline-offset:-3px;outline-color:#184fcc40}
 .legend button::before{content:"";background:var(--tone);width:9px;height:9px;border-radius:50%}
 .legend button[aria-pressed=true]::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 15%,transparent)}
 [data-sample="1"]{--tone:#008b93}[data-sample="2"]{--tone:#db2955}[data-sample="3"]{--tone:#c67800}[data-sample="4"]{--tone:#8152db}
-.hint,footer,.movie-demo{font-size:15px;color:var(--muted)}
-.hint{margin-top:10px}
+footer{font-size:15px;color:var(--muted)}
+#feedback:not(:empty){margin-top:8px;color:var(--muted);font-size:14px}
 .showcase,#accuracy,#download,#story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8%}
 .showcase{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:6%;align-items:center}
 .film{position:relative}
@@ -81,11 +92,10 @@ video{display:block;width:100%;cursor:pointer;aspect-ratio:16/11}
 .film:fullscreen video{max-height:100vh}
 .bar{position:absolute;bottom:2%;left:4%;right:4%;direction:ltr;gap:9px;background:#ffffffdf;border-radius:10px;padding:0 4px}
 .bar[hidden]{display:none}
-.bar input{width:0;flex:1;accent-color:var(--ink);cursor:pointer;height:4px}
+.bar input{width:0;flex:1;accent-color:var(--accent);cursor:pointer;height:4px}
 time{font-size:12px}
 #film-error,#film-text,#font-error{padding:14px;font-size:15px}
 .screen .mode{margin-top:12px;margin-bottom:6px}
-.movie-demo{justify-content:center;color:var(--accent)}
 .features{list-style:none}
 .features li+li,.file,tbody tr{border-top:1px solid var(--line)}
 .features a{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink);padding:15px 0}
@@ -95,17 +105,17 @@ time{font-size:12px}
 .example span,.file small{color:var(--muted)}
 .example span::after{content:"←";margin-inline-start:14px;font-family:Arial}
 #accuracy{align-items:center}
-.metric b{font-size:clamp(56px,6vw,76px);line-height:1.3}
+.metric b{color:var(--accent);font-size:clamp(56px,6vw,76px);line-height:1.3}
 .overall p,#download p,#story p{margin:8px 0 14px}
 table{border-collapse:collapse;width:100%;text-align:right}
 th,td{padding:11px 0}
 thead,tbody th{font-size:15px}
 thead{color:var(--muted)}
-td small,td i{display:none}
+td,thead th:not(:first-child){text-align:center}td{white-space:nowrap}
 .files{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 .files>.primary,.files>.transfer{grid-column:1/-1}
-.files>.primary{padding:12px 18px}
-.file{font-size:16px;padding:10px 0;color:inherit;gap:6px}
+.files>.primary{padding:13px 24px;justify-content:center;font-size:18px}.files>.primary bdi{font-size:12px;opacity:.9;border:1px solid #ffffff60;border-radius:6px;padding:1px 6px}
+.file{font-size:16px;padding:10px 0;color:var(--accent);gap:6px}
 .file small{font-size:13px}
 .files>div{min-width:0}
 #story{font-size:16px}
@@ -129,25 +139,27 @@ footer a{color:inherit}
 }
 @media(max-width:650px){
  nav{gap:14px;font-size:14px}header{padding:14px 0}header img{width:74px}nav a:first-child{display:none}
- .primary{padding:6px 12px}
+ nav .primary{padding:6px 14px;gap:6px}
  .hero{padding:24px 0 18px}.hero p{font-size:15px}
  .tools{flex-wrap:wrap;gap:6px;font-size:14px}.tools>.row{width:100%;justify-content:space-between}
  .tools>.row:last-child{justify-content:center;gap:12px}.tools>.row:first-child .divider{display:none}
  select{max-width:44vw}.legend{padding:8px;gap:0 16px;font-size:13px}.legend button{gap:5px}
  textarea{padding:20px 8px;line-height:2.1;font-size:clamp(19px,6vw,28px)}
- .hint{font-size:13px;gap:8px}.hint span{max-width:60%}
  .film{padding-bottom:18px}.bar{bottom:1%}
  .files{display:block}
  .features .row:first-child,thead,tbody th{font-size:14px}
  td{font-size:16px}.features a{gap:6px}.example{font-size:16px}
  #play{padding-bottom:32px}
 }
-@media(max-width:390px){
+@media(max-width:430px){
  nav a[href="guide.html"]{display:none}
+ header,nav{gap:8px}nav{font-size:13px}nav .primary{padding:6px 10px;gap:4px}
+ nav .primary svg{width:16px}
+
  .features a{flex-wrap:wrap}.example{font-size:15px}
  .tools>.row:last-child{gap:6px}
  thead,tbody th{font-size:12px}td{font-size:14px}
- .hero h1{font-size:31px}.legend{gap:0 9px}
+ .hero h1{font-size:31px}.files>.primary{font-size:16px;padding:11px 18px}.legend{gap:0 9px}
 }
 @media(prefers-reduced-motion:no-preference){
  :root{scroll-behavior:smooth}
@@ -169,11 +181,11 @@ footer a{color:inherit}
 .transfer progress{accent-color:var(--accent);width:min(30%,140px)}
 @media(prefers-reduced-motion:reduce){.loading::before,.transfer.busy::before{animation:none;border-color:var(--accent)}}
 </style>
-<noscript><style>.mode,.tools,.legend,.hint,.switch,.bar,.snippet button{display:none!important}</style></noscript>
+<noscript><style>.mode,.tools,.legend,.switch,.bar,.snippet button{display:none!important}</style></noscript>
 <a class="skip" href="#play">رفتن به آزمایش قلم</a>
 <header>
  <a href="#" aria-label="درست"><img src="media/icon.svg" width="92" height="38" alt="درست"></a>
- <nav><a href="#features">نمونه‌ها</a><a href="#accuracy">نتایج آزمون</a><a href="guide.html">راهنما</a><a class="primary" href="#download">دریافت قلم</a></nav>
+ <nav><a href="#features">نمونه‌ها</a><a href="#accuracy">نتایج آزمون</a><a href="guide.html">راهنما</a><a class="primary" href="#download">دریافت قلم<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg></a></nav>
 </header>
 <main>
 <div class="hero">
@@ -186,7 +198,7 @@ footer a{color:inherit}
  <div class="paper">
   <div class="tools">
    <div class="row"><label class="switch row"><input type="checkbox" role="switch" checked>نمایش هشدارها</label><span class="divider"></span>
-   <select aria-label="انتخاب متن نمونه"><option>نمونهٔ چهاررنگ</option><option>نیم‌فاصله</option><option>غلط املایی</option><option>نشانه‌گذاری</option><option>هکسره</option><option>فاصله‌گذاری</option><option>حروف فارسی</option><option>جملهٔ فیلم</option><option>متن من</option></select></div>
+   <select aria-label="انتخاب متن نمونه"><option>نمونهٔ چهاررنگ</option><option>نیم‌فاصله</option><option>غلط املایی</option><option>نشانه‌گذاری</option><option>هکسره</option><option>فاصله‌گذاری</option><option>حروف فارسی</option><option>متن من</option></select></div>
    <div class="row">
     <button id="shrink" aria-label="کوچک‌تر"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="size" dir="ltr"></output>
     <button id="grow" aria-label="بزرگ‌تر"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><span class="divider"></span>
@@ -203,28 +215,27 @@ footer a{color:inherit}
   <button data-sample="4" aria-pressed="false" aria-label="هکسره، بنفش" title="نمونهٔ هکسره">هکسره</button>
  </div>
  </div>
- <div class="hint row"><span role="status">متن شما در همین مرورگر می‌ماند.</span><button id="write" class="row">نوشتن متن خودم </button></div>
+ <div id="feedback" role="status"></div>
  </section>
 <section id="features">
 
  <div class="showcase">
   <div class="screen">
  <figure class="film" aria-label="فیلم معرفی درست">
-  <video preload="metadata" controls playsinline muted aria-describedby="film-text" poster="media/poster.jpg" src="media/dorost.mp4" aria-label="آشنایی با املا، فاصله، نیم‌فاصله، نشانه‌گذاری، هکسره و حروف فارسی"></video>
+  <video preload="metadata" controls playsinline muted aria-describedby="film-text" poster="media/poster.jpg" src="media/dorost.mp4" aria-label="بازخوانی یک پیام با قلم درست پیش از ارسال"></video>
   <span hidden class="loading" role="status" id="film-loading">در حال بارگیری فیلم…</span>
   <p hidden id="film-error" role="status">فیلم بارگیری نشد. <button>تلاش دوباره</button> · <a href="media/dorost.mp4" download>دریافت فیلم</a></p>
-  <figcaption hidden id="film-text">«سارا ، می خواهم فیلم جدیده تو را از تلوزیون ببینم.» چهار رنگ جای خطاها را نشان می‌دهند. پس از ویرایش، «سارا، می‌خواهم فیلم جدیدِ تو را از تلویزیون ببینم.»</figcaption>
+  <figcaption hidden id="film-text">«سارا ، می خواهم فیلم جدیده تو را از تلوزیون ببینم.» قلم «درست» فاصلهٔ اضافه پیش از ویرگول، نیم‌فاصلهٔ «می‌خواهم»، هکسره در «جدیده» و «ی» جاافتاده در «تلوزیون» را نشان می‌دهد. پس از ویرایش نویسنده، «سارا، می‌خواهم فیلم جدیدِ تو را از تلویزیون ببینم.»</figcaption>
   <div class="bar" hidden>
    <button id="toggle" aria-label="پخش"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l13-8Z"/></svg></button>
-   <input type="range" min="0" max="14" step=".1" value="0" aria-label="زمان فیلم">
-   <time>0:00 / 0:14</time>
+   <input type="range" min="0" max="18" step=".1" value="0" aria-label="زمان فیلم">
+   <time>0:00 / 0:18</time>
    <button id="full" aria-label="تمام‌صفحه"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
   </div>
  </figure>
  <div class="mode" role="group" aria-label="شیوهٔ نمایش هشدارها"><button aria-pressed="true" data-mode="line">زیرخط</button><button aria-pressed="false" data-mode="highlight">زمینهٔ رنگی</button><span hidden class="loading" role="status"></span></div>
-   <a class="row movie-demo" href="#play" data-demo="7">امتحان جملهٔ فیلم</a>
   </div>
-  <div><h2>نمونه‌های خطا</h2><ul class="features">
+  <div><h2>نمونه‌ها را امتحان کنید</h2><ul class="features">
    <li><a href="#play" data-demo="1"><span class="row">نیم‌فاصله</span><span class="example row"><span>می خواهم</span>می‌خواهم</span></a></li>
    <li><a href="#play" data-demo="2"><span class="row">املا</span><span class="example row"><span>تلوزیون</span>تلویزیون</span></a></li>
    <li><a href="#play" data-demo="3"><span class="row">نشانه‌گذاری</span><span class="example row"><span>سلام ، دنیا</span>سلام، دنیا</span></a></li>
@@ -236,26 +247,20 @@ footer a{color:inherit}
 </section>
 <section id="accuracy" aria-label="نتایج آزمون">
  <!-- reports --><div class="overall">
- <h2>نتیجهٔ آزمون</h2>
+ <h2>امتیاز «درست» در آزمون</h2>
  <div class="metric"><b>۹۳٫۱</b> از ۱۰۰</div>
- <p>میانگین <bdi>F1</bdi> شش قابلیت در نسخهٔ ۳٫۷، بر اساس ۶٬۵۶۱ خطای واقعی و ۷۰۳ هشدار بررسی‌شده. خطاهای رایج سهم بیشتری در این آزمون دارند.</p>
- <a href="report.html">گزارش کامل و روش آزمون</a>
+ <p>«درست» ۶٬۴۰۷ خطا از ۶٬۵۶۱ خطا را پیدا کرد. در آزمونی جداگانه، از ۷۰۳ هشدار قلم، ۶۵۴ مورد به‌جا بود.</p>
+ <a class="more" href="report.html">گزارش آزمون نسخهٔ ۳٫۷</a>
 </div>
-<table aria-label="نتایج نسخهٔ ۳٫۷"><thead><tr><th>نوع خطا</th><th>دقت هشدار</th><th>پوشش خطا</th><th>امتیاز F1</th></tr></thead>
-<tbody><tr style="--tone:#DB2955"><th scope="row">املا</th><td>۹۰٫۷٪<small>۱۰۷ از ۱۱۸</small></td><td>۹۶٫۸٪<small>۱۵۳۲ از ۱۵۸۳</small></td><td><strong>۹۳٫۶</strong><i style="--value:93.629%" aria-hidden="true"></i></td></tr>
-<tr style="--tone:#008B93"><th scope="row">فاصلهٔ واژه‌ها</th><td>۹۳٫۰٪<small>۱۰۷ از ۱۱۵</small></td><td>۹۶٫۰٪<small>۱۵۶۴ از ۱۶۲۹</small></td><td><strong>۹۴٫۵</strong><i style="--value:94.503%" aria-hidden="true"></i></td></tr>
-<tr style="--tone:#008B93"><th scope="row">نیم‌فاصله</th><td>۱۰۰٫۰٪<small>۱۲۰ از ۱۲۰</small></td><td>۹۹٫۶٪<small>۱۴۹۴ از ۱۵۰۰</small></td><td><strong>۹۹٫۸</strong><i style="--value:99.800%" aria-hidden="true"></i></td></tr>
-<tr style="--tone:#C67800"><th scope="row">نشانه‌گذاری</th><td>۹۵٫۰٪<small>۱۱۴ از ۱۲۰</small></td><td>۱۰۰٫۰٪<small>۸۳۸ از ۸۳۸</small></td><td><strong>۹۷٫۴</strong><i style="--value:97.436%" aria-hidden="true"></i></td></tr>
-<tr style="--tone:#8152DB"><th scope="row">هکسره</th><td>۹۱٫۸٪<small>۱۰۱ از ۱۱۰</small></td><td>۷۱٫۲٪<small>۷۹ از ۱۱۱</small></td><td><strong>۸۰٫۲</strong><i style="--value:80.187%" aria-hidden="true"></i></td></tr>
-<tr style="--tone:#DB2955"><th scope="row">حروف فارسی</th><td>۸۷٫۵٪<small>۱۰۵ از ۱۲۰</small></td><td>۱۰۰٫۰٪<small>۹۰۰ از ۹۰۰</small></td><td><strong>۹۳٫۳</strong><i style="--value:93.333%" aria-hidden="true"></i></td></tr>
-</tbody></table><!-- /reports -->
+<table aria-label="نتایج نسخهٔ ۳٫۷"><thead><tr><th>نوع خطا</th><th>خطاهای شناسایی‌شده</th><th>هشدارهای درست</th></tr></thead>
+<tbody><tr><th scope="row">املا</th><td>۱٬۵۳۲ از ۱٬۵۸۳</td><td>۱۰۷ از ۱۱۸</td></tr><tr><th scope="row">فاصلهٔ واژه‌ها</th><td>۱٬۵۶۴ از ۱٬۶۲۹</td><td>۱۰۷ از ۱۱۵</td></tr><tr><th scope="row">نیم‌فاصله</th><td>۱٬۴۹۴ از ۱٬۵۰۰</td><td>۱۲۰ از ۱۲۰</td></tr><tr><th scope="row">نشانه‌گذاری</th><td>۸۳۸ از ۸۳۸</td><td>۱۱۴ از ۱۲۰</td></tr><tr><th scope="row">هکسره</th><td>۷۹ از ۱۱۱</td><td>۱۰۱ از ۱۱۰</td></tr><tr><th scope="row">حروف فارسی</th><td>۹۰۰ از ۹۰۰</td><td>۱۰۵ از ۱۲۰</td></tr></tbody></table><!-- /reports -->
 </section>
 <section id="download">
  <div><h2>دریافت قلم</h2>
- <p>فایل را نصب کنید و در ویرایشگر، <bdi>Dorost Underline</bdi> یا <bdi>Dorost Highlight</bdi> را انتخاب کنید.</p>
- <a href="guide.html">راهنمای نصب و استفاده</a></div>
+ <p>پس از نصب، در ویرایشگر خود <bdi>Dorost Underline</bdi> یا <bdi>Dorost Highlight</bdi> را انتخاب کنید.</p>
+ <a class="more" href="guide.html">راهنمای نصب و استفاده</a></div>
  <div class="files">
- <a class="primary" download href="dist/Dorost-3.7.zip">دریافت هر دو قلم <bdi>ZIP</bdi></a>
+ <a class="primary" download href="dist/Dorost-3.7.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg>دریافت بستهٔ کامل <bdi>ZIP</bdi></a>
  <div><h3>مک و ویندوز</h3><a class="file" download href="dist/DorostUnderline.ttf">زیرخط<small dir="ltr">TTF · 13.02 MB</small></a><a class="file" download href="dist/DorostHighlight.ttf">زمینهٔ رنگی<small dir="ltr">TTF · 13.19 MB</small></a></div>
  <div><h3>وب‌سایت</h3><a class="file" download href="dist/DorostUnderline.woff2">زیرخط<small dir="ltr">WOFF2 · 2.12 MB</small></a><a class="file" download href="dist/DorostHighlight.woff2">زمینهٔ رنگی<small dir="ltr">WOFF2 · 2.13 MB</small></a></div>
  </div>
@@ -329,8 +334,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObser
  observer.observe(film)
  film.addEventListener('play',()=>observer.disconnect(),{once:true})
 }
-const editor=$('textarea'),select=$('select'),message=$('.hint [role=status]'),hint=message.textContent
-const samples=[editor.value,'میخواهم کتاب ها را بخوانم.\nمی‌خواهم کتاب‌ها را بخوانم.','تلوزیون روشن است.\nتلویزیون روشن است.','سلام،دنیا!\nسلام، دنیا!','پیرهن بزرگه من. اون خیلی باهوشِ!\nپیرهن بزرگِ من. اون خیلی باهوشه!','یکساعت مانده است.\nیک ساعت مانده است.','كتاب علي\nکتاب علی','سارا ، می خواهم فیلم جدیده تو را از تلوزیون ببینم.\nسارا، می‌خواهم فیلم جدیدِ تو را از تلویزیون ببینم.','']
+const editor=$('textarea'),select=$('select'),message=$('#feedback')
+const samples=[editor.value,'میخواهم کتاب ها را بخوانم.\nمی‌خواهم کتاب‌ها را بخوانم.','تلوزیون روشن است.\nتلویزیون روشن است.','سلام،دنیا!\nسلام، دنیا!','پیرهن بزرگه من. اون خیلی باهوشِ!\nپیرهن بزرگِ من. اون خیلی باهوشه!','یکساعت مانده است.\nیک ساعت مانده است.','كتاب علي\nکتاب علی','']
 const drafts=samples.slice()
 const motionOK=matchMedia('(prefers-reduced-motion:no-preference)')
 function refreshPreview(){
@@ -380,7 +385,7 @@ async function chooseMode(button){
  if(request!==modeRequest)return
  editor.dataset.ready='true'
  toggle.disabled=false
- message.textContent=hint
+ message.textContent=''
  modes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===button.dataset.mode))
  editor.classList.toggle('highlight',highlight)
  syncSize()
@@ -429,7 +434,7 @@ function resize(delta){
 syncSize()
 $('#grow').onclick=()=>resize(2)
 $('#shrink').onclick=()=>resize(-2)
-editor.oninput=()=>{drafts[select.selectedIndex]=editor.value;message.textContent=hint}
+editor.oninput=()=>{drafts[select.selectedIndex]=editor.value;message.textContent=''}
 const legend=document.querySelectorAll('[data-sample]')
 const category=[0,1,2,3,4,1,2]
 legend.forEach(button=>button.onclick=()=>{
@@ -444,10 +449,10 @@ select.onchange=()=>{
  editor.style.height=""
  fitSample()
  editor.scrollTop=0
- message.textContent=hint
+ message.textContent=''
  $('#reset').disabled=select.selectedIndex===samples.length-1
+ if($('#reset').disabled)editor.focus({preventScroll:true})
 }
-$('#write').onclick=()=>{select.selectedIndex=samples.length-1;select.onchange();editor.focus()}
 $('#reset').onclick=()=>{drafts[select.selectedIndex]=samples[select.selectedIndex];select.onchange()}
 document.querySelectorAll('[data-demo]').forEach(link=>link.onclick=()=>{
  const i=Number(link.dataset.demo)
