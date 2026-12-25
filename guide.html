@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/icon.svg"><title>راهنمای نصب و استفاده | درست</title>
+<style>
+@font-face{font-family:DorostUnderline;src:url(dist/DorostUnderline.woff2);font-display:swap}
+body{max-width:760px;padding:32px 20px 72px;margin:auto;font:17px/2 DorostUnderline,Tahoma,sans-serif;font-feature-settings:"calt" 0;color:#121c30;background:#fafbfc}
+a,button{color:#194cc9;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:none}a:hover,button:hover{text-decoration:underline}
+h1{font-size:clamp(28px,5vw,42px)}h2{margin-top:40px;border-top:1px solid #dce1e9;padding-top:24px}h3{margin-bottom:0}p{margin:8px 0 16px}li{margin-bottom:10px}bdi{overflow-wrap:anywhere}
+pre{font:14px/1.7 monospace;overflow:auto;padding:16px;background:#edf1f6;border-radius:10px}
+</style><main>
+<span hidden id="loading" role="status" style="float:left;font:14px/2 Tahoma,sans-serif;color:#475569">در حال بارگیری قلم…</span>
+<script>
+if(document.fonts){
+ const note=document.querySelector('#loading')
+ const delay=setTimeout(()=>note.hidden=false,120)
+ document.fonts.load('24px DorostUnderline','درست').then(()=>{
+  clearTimeout(delay)
+  note.hidden=true
+ },()=>{
+  clearTimeout(delay)
+  note.textContent='گزارش با قلم جایگزین نمایش داده می‌شود.'
+  note.hidden=false
+ })
+}
+</script>
+<a href="index.html#download">بازگشت به درست</a>
+<section id="download">
+ <h1>راهنمای نصب و استفاده</h1>
+ <p class="bundle"><a href="index.html#download">بستهٔ کامل قلم</a> را دریافت و از حالت فشرده خارج کنید. برای نصب روی رایانه فایل <bdi>TTF</bdi> و برای وب فایل <bdi>WOFF2</bdi> را بردارید.</p>
+ <div class="guides">
+  <article>
+   <h2>مک و ویندوز</h2>
+   <ol>
+    <li>فایل قلم را در مک یا ویندوز باز کنید و گزینهٔ نصب را بزنید.</li>
+    <li>ویرایشگر را دوباره باز کنید و برای متن فارسی <bdi>Dorost Underline</bdi> یا <bdi>Dorost Highlight</bdi> را انتخاب کنید.</li>
+    <li>اگر هشداری نمی‌بینید، در تنظیمات <bdi>OpenType</bdi> گزینهٔ <bdi>Contextual Alternates</bdi> یا <bdi>calt</bdi> را روشن کنید.</li>
+   </ol>
+   <h3>آزمایش در مک و ویندوز</h3>
+    <p>در مک، برای استفاده در <bdi>TextEdit</bdi> از منوی <bdi>Format</bdi> گزینهٔ <bdi>Make Rich Text</bdi> را بزنید و با <bdi>⌘T</bdi> قلم را انتخاب کنید.</p>
+    <p>در مک یا ویندوز فایل <bdi>RTF</bdi> همان قلم را از بستهٔ کامل باز کنید. در هر ردیف فقط نمونهٔ سمت راست باید هشدار داشته باشد. اگر برنامه از رنگ پشتیبانی نکند، هشدارها ممکن است تک‌رنگ باشند.</p>
+
+   <p>برای خروجی <bdi>PDF</bdi> بدون هشدار، پیش از ذخیره قلم متن را عوض کنید.</p>
+  </article>
+  <article>
+   <h2>وب‌سایت</h2>
+   <p>فایل قلم را کنار فایل <bdi>CSS</bdi> بگذارید. کد زیر را به سبک‌نامه اضافه کنید و کلاس <bdi>dorost</bdi> را به کادر متن بدهید.</p>
+   <p>برای نسخهٔ زمینهٔ رنگی، نام قلم را در هر دو بخش به <bdi>Dorost Highlight</bdi> و نام فایل را به <bdi>DorostHighlight.woff2</bdi> تغییر دهید.</p>
+   <div class="snippet"><pre dir="ltr"><code>@font-face {
+  font-family: "Dorost Underline";
+  src: url("./DorostUnderline.woff2")
+       format("woff2");
+}
+.dorost {
+  font-family: "Dorost Underline", sans-serif;
+  font-feature-settings: "calt" 1;
+}</code></pre>
+    <button class="row" id="cssCopy"><span aria-live="polite">کپی CSS</span></button>
+   </div>
+   <h3>نمونهٔ HTML</h3>
+    <pre dir="ltr">&lt;textarea class="dorost"
+  lang="fa" dir="rtl"
+  spellcheck="false"&gt;تلوزیون&lt;/textarea&gt;</pre>
+
+  </article>
+ </div>
+ <div class="test"><h3>آزمایش پس از نصب</h3>
+ <p>بنویسید «<span>تلوزیون</span>». باید زیر واژه یا پشت آن رنگ قرمز ببینید. وقتی آن را به «تلویزیون» تغییر دهید، هشدار ناپدید می‌شود. <a href="index.html#play">امتحان در مرورگر</a></p></div>
+</section>
+<h3>چرا بعضی هشدارها را نمی‌بینم؟</h3>
+  <p>بعضی برنامه‌ها از جمله سافاری، واژه‌ها را جداگانه نمایش می‌دهند. در این حالت ممکن است «می خواهم» یا «پیرهن بزرگه من» بدون هشدار بماند. همین نمونه‌ها را در کروم هم امتحان کنید.</p>
+ <h2>ساخت قلم و مجوز</h2>
+   <p>حروف فارسی بر پایهٔ وزن معمولی <a href="https://github.com/aminabedi68/Estedad">استعداد</a> نسخهٔ ۸٫۵، کار امین عابدی و همکارانش، طراحی شده‌اند. در «درست» نقطه‌ها ۴٫۵٪ بزرگ‌ترند و ارقام فارسی پهنای یکسانی دارند.</p>
+   <p>بخشی از قواعد اتصال حروف و نویسه‌های جایگزین از قلم وزیرمتن گرفته شده‌اند. برای استفاده از درست، نیازی به نصب استعداد یا وزیرمتن ندارید. هر دو قلم با مجوز <bdi>SIL OFL 1.1</bdi> منتشر شده‌اند.</p>
+   <p>برای واژه‌نامه از داده‌های ویرایش‌شدهٔ <a href="https://huggingface.co/datasets/Phazel/persian-wikipedia-spelling-corrections">اصلاحات املایی ویکی‌پدیای فارسی</a> با مجوز <bdi>CC BY-SA 4.0</bdi> استفاده شده است.</p>
+   <a href="NOTICES.txt">منابع و تغییرات</a> · <a href="Estedad-OFL.txt">مجوز استعداد</a> · <a href="OFL.txt">مجوز وزیرمتن</a>
+
+</main><script>
+const $=s=>document.querySelector(s)
+const cssCopy=$('#cssCopy')
+let timer
+cssCopy.onclick=async()=>{
+ const code=$('.snippet code')
+ cssCopy.querySelector('span').textContent='در حال کپی…'
+ let ok=false
+ try{await navigator.clipboard.writeText(code.textContent);ok=true}
+ catch{
+  const selection=getSelection()
+  selection.selectAllChildren(code)
+  ok=document.execCommand('copy')
+  if(ok)selection.removeAllRanges()
+ }
+ clearTimeout(timer)
+ cssCopy.querySelector('span').textContent=ok?'کپی شد':'کد را کپی کنید'
+ cssCopy.classList.toggle('done',ok)
+ timer=setTimeout(()=>{
+  cssCopy.querySelector('span').textContent='کپی CSS'
+  cssCopy.classList.remove('done')
+ },2200)
+}
+</script></html>
