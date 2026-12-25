@@ -83,12 +83,12 @@ textarea:focus-visible{outline-offset:-3px;outline-color:#184fcc40}
 footer{font-size:15px;color:var(--muted)}
 #feedback:not(:empty){margin-top:8px;color:var(--muted);font-size:14px}
 .showcase,#accuracy,#download,#story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8%}
-.showcase{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:6%;align-items:center}
+.showcase{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:5%;align-items:center}
 .film{position:relative}
-video{display:block;width:100%;cursor:pointer;aspect-ratio:16/11}
-.film:fullscreen{display:grid;place-items:center}
-.film:fullscreen video{max-height:100vh}
-.bar{position:absolute;bottom:2%;left:4%;right:4%;direction:ltr;gap:9px;background:#ffffffdf;border-radius:10px;padding:0 4px}
+video{display:block;width:100%;cursor:pointer;aspect-ratio:16/9}
+.film:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#0f172a}
+.film:fullscreen video{max-height:calc(100vh - 48px)}
+.bar{direction:ltr;gap:9px;background:white;padding:4px 14px;border-top:1px solid var(--line)}
 .bar[hidden]{display:none}
 .bar input{width:0;flex:1;accent-color:var(--accent);cursor:pointer;height:4px}
 time{font-size:12px}
@@ -143,7 +143,7 @@ footer a{color:inherit}
  .tools>.row:last-child{justify-content:center;gap:12px}.tools>.row:first-child .divider{display:none}
  select{max-width:44vw}.legend{padding:8px;gap:0 16px;font-size:13px}.legend button{gap:5px}
  textarea{padding:20px 8px;line-height:2.1;font-size:clamp(19px,6vw,28px)}
- .film{padding-bottom:18px}.bar{bottom:1%}
+ .bar{padding:2px 8px}
  .files{display:block}
  .features .row:first-child,thead,tbody th{font-size:14px}
  td{font-size:16px}.features a{gap:6px}.example{font-size:16px}
@@ -220,14 +220,14 @@ footer a{color:inherit}
  <div class="showcase">
   <div class="screen">
  <figure class="film" aria-label="فیلم معرفی درست">
-  <video preload="metadata" controls playsinline muted aria-describedby="film-text" poster="media/poster.jpg" src="media/dorost.mp4" aria-label="بازخوانی یک پیام با قلم درست پیش از ارسال"></video>
+  <video preload="metadata" controls playsinline muted aria-describedby="film-text" poster="media/poster.jpg" src="media/dorost.mp4" aria-label="تشخیص فاصلهٔ جاافتاده با قلم درست"></video>
   <span hidden class="loading" role="status" id="film-loading">در حال بارگیری فیلم…</span>
   <p hidden id="film-error" role="status">فیلم بارگیری نشد. <button>تلاش دوباره</button> · <a href="media/dorost.mp4" download>دریافت فیلم</a></p>
-  <figcaption hidden id="film-text">«سارا ، می خواهم فیلم جدیده تو را از تلوزیون ببینم.» قلم «درست» فاصلهٔ اضافه پیش از ویرگول، نیم‌فاصلهٔ «می‌خواهم»، هکسره در «جدیده» و «ی» جاافتاده در «تلوزیون» را نشان می‌دهد. پس از ویرایش نویسنده، «سارا، می‌خواهم فیلم جدیدِ تو را از تلویزیون ببینم.»</figcaption>
+  <figcaption hidden id="film-text">«تا غروب یکساعت مانده.» با انتخاب قلم «درست»، «یکساعت» مشخص می‌شود. نویسنده بین «یک» و «ساعت» فاصله می‌گذارد. در این فاصله ساعتی ظاهر می‌شود و به خورشید تبدیل می‌شود. «تا غروب یک ساعت مانده.»</figcaption>
   <div class="bar" hidden>
    <button id="toggle" aria-label="پخش"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l13-8Z"/></svg></button>
-   <input type="range" min="0" max="18" step=".1" value="0" aria-label="زمان فیلم">
-   <time>0:00 / 0:18</time>
+   <input type="range" min="0" max="23" step=".1" value="0" aria-label="زمان فیلم">
+   <time>0:00 / 0:23</time>
    <button id="full" aria-label="تمام‌صفحه"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
   </div>
  </figure>
