@@ -127,7 +127,12 @@ nav{gap:10px;font-size:13px}nav a:last-child{gap:1px;font-size:13px}header{gap:6
 #accuracy .definitions,#accuracy .limits,#accuracy details{font-size:16px;margin-top:12px}
 .definitions b{color:var(--ink)}
 .limits{grid-column:1/-1;border-right:3px solid var(--line);padding-right:16px}
-summary{cursor:pointer;width:fit-content}
+summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;width:fit-content;min-height:44px;position:relative;padding-inline-start:24px}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+summary::before,summary::after{content:"";position:absolute;inset-inline-start:1px;top:calc(50% - 1px);width:14px;height:2px;background:currentColor;border-radius:2px}
+summary::after{transform:rotate(90deg);transition:transform .2s ease}
+details[open]>summary::after{transform:rotate(0)}
 details p{margin:12px 0;max-width:54em}
 @media(max-width:900px){
  .report{display:block}.overall{margin-bottom:20px}.metric{margin:0}.overall p{margin:0}.report tbody th{font-size:15px}
