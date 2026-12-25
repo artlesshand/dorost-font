@@ -39,7 +39,7 @@ nav{gap:26px;font-size:16px}
 nav a:last-child{color:var(--accent);font-weight:bold}
 
 h1{font-size:clamp(42px,5.15vw,68px);line-height:1.6;margin:8px 0 16px}
-h1 span{color:var(--accent)}
+
 p{color:var(--muted)}
 
 .actions{margin-top:32px;gap:24px;flex-wrap:wrap}
@@ -65,7 +65,6 @@ h2{font-size:clamp(28px,3vw,38px);line-height:1.5}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px 28px;margin:-8px 0 20px}
 .legend button{display:flex;align-items:center;gap:8px;font-size:16px}
-
 
 @media(max-width:640px){.legend{display:grid;grid-template-columns:auto auto;gap:6px 10px}.legend button{font-size:14px}.legend svg{width:22px}}
 .paper{border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden}
@@ -141,7 +140,6 @@ details p{margin:12px 0;max-width:54em}
  .versions span{padding:3px 14px}.report{margin:12px 0 24px}
 }
 
-
 .bar{inset:auto 0 0;padding:0 5% 1.5%}
 .bar input{accent-color:var(--accent)}
 
@@ -153,21 +151,19 @@ details p{margin:12px 0;max-width:54em}
 article h3{gap:10px}
 article p{font-size:16px}
 
-
-
 .example{font-size:21px;gap:12px}
 #type,.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
 #type{align-items:center}
 #type p,#type details,.test p{margin-top:12px}
 #story a,#type a,.test a,.file,#cssCopy{color:var(--accent)}
 #story a,#type a,.test a{font-weight:550}
-.specimen{text-align:center;background:var(--accent);color:white;border-radius:16px;position:relative;padding:32px 0;overflow:hidden}
+.specimen{text-align:center;background:var(--ink);color:white;border-radius:16px;position:relative;padding:32px 0;overflow:hidden}
 .specimen div:first-child{font-size:clamp(86px,9vw,130px);line-height:1.5;color:white;background:linear-gradient(transparent 30%,#ffffff45 30% calc(30% + 1px),transparent calc(30% + 1px) 69%,#ffffff45 69% calc(69% + 1px),transparent calc(69% + 1px))}
 .digits{font-size:clamp(32px,4vw,54px);line-height:1.6;direction:ltr}
 figcaption{font-size:15px;color:var(--muted);margin-top:16px}
 .guides{margin-top:24px}
 .guides article{min-width:0}
-.file{display:flex;align-items:center;gap:12px;padding:16px 0;margin-bottom:16px;border-bottom:1px solid var(--line);font-weight:bold}
+.file{display:flex;align-items:center;gap:12px;padding:16px 0;margin-bottom:8px;border-bottom:1px solid var(--line);font-weight:bold}
 .file small{margin-right:auto;color:var(--muted);font:14px var(--sans)}
 .file:hover{background:#e7eef8}
 ol{padding-right:22px;color:var(--muted)}
@@ -181,7 +177,6 @@ pre{font:14px/1.6 ui-monospace,monospace;overflow:auto;margin:0}
 .test{border-top:1px solid var(--line);padding-top:28px}
 .test p{max-width:52em}
 .test span{color:var(--ink)}
-
 
 @media(max-width:1020px){
 
@@ -197,7 +192,7 @@ pre{font:14px/1.6 ui-monospace,monospace;overflow:auto;margin:0}
 
 }
 @media(max-width:530px){
- nav a:nth-child(2),nav span{display:none}
+ nav a[href="#type"]{display:none}
  .snippet{padding:12px}
  pre{font-size:clamp(11px,3.3vw,14px)}
  .file{font-size:15px;gap:6px}
@@ -211,8 +206,7 @@ pre{font:14px/1.6 ui-monospace,monospace;overflow:auto;margin:0}
 }
 @media(max-width:375px){
 
- nav{gap:10px;font-size:13px}
- nav .external,nav span{display:none}
+ nav{gap:9px;font-size:13px}
 
 }
 #story{display:grid;grid-template-columns:1fr 2fr;gap:32px}
@@ -220,20 +214,20 @@ pre{font:14px/1.6 ui-monospace,monospace;overflow:auto;margin:0}
 #story p{max-width:42em;line-height:2.1}
 #story p+p{margin-top:16px}
 #story span{color:var(--ink)}
-#story img{display:block;width:126px;margin-top:24px}
+#story img{display:block;width:126px;margin-top:6px}
 #story bdi{overflow-wrap:anywhere}
 @media(max-width:900px){#story{display:block}#story h2{margin-bottom:16px}}
 /* Live specimen */
 header{height:80px;border:0}
-.hero{display:block;text-align:center;padding:clamp(34px,5vw,72px) 0 48px}
-.hero h1{font-size:clamp(36px,7.3vw,96px);line-height:1.44;margin:0 0 28px}
-.hero h1 span{position:relative}
+.hero{display:block;text-align:center;padding:clamp(24px,3.2vw,44px) 0 32px}
+.hero h1{font-size:clamp(34px,5.6vw,76px);line-height:1.44;margin:0 0 28px}
+
 
 .hero p{font-size:clamp(17px,1.6vw,21px);line-height:1.95}
 .actions{justify-content:center;margin-top:26px;gap:32px}
 .actions .score-link{margin:0;font-weight:400;gap:8px}
-#play{border:0;padding:0 0 72px;scroll-margin-top:24px}
-.paper{box-shadow:0 20px 52px -24px #15295229;border-color:#0f172a18}
+#play{border:0;padding:0 0 32px;scroll-margin-top:24px}
+.paper{border-color:#0f172a18}
 .tools{padding:16px 26px}
 .tools>.row{gap:16px}
 .tools .switch{font-size:15px}
@@ -241,7 +235,7 @@ textarea{font-size:clamp(27px,3.4vw,46px);text-align:center;line-height:2.12;min
 textarea:focus-visible{outline:2px solid #1d4ed844}
 .legend{margin:0;padding:12px 20px;justify-content:center;gap:12px 40px;border-top:1px solid var(--line)}
 .hint{padding:0 6px;margin-top:16px}
-section{padding:76px 0}
+section{padding:clamp(36px,5vw,64px) 0}
 h2{font-size:clamp(29px,3vw,40px)}
 .showcase{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center;margin-top:36px}
 .movie-demo{justify-content:center;color:var(--accent);gap:8px;margin-top:16px}
@@ -260,9 +254,8 @@ h2{font-size:clamp(29px,3vw,40px)}
 #accuracy .report{margin:36px 0}
 #type{border:0}
 
-
 .specimen figcaption{color:white}
-.guides h3{font-size:26px}
+.guides h3{font-size:24px;margin-bottom:16px}.guides article>p{margin-top:14px}.features li+li{border-top:1px solid var(--line)}
 .file{background:white;border-radius:12px;padding:16px 20px;border:none}
 #story{grid-template-columns:1fr 1.85fr}
 
@@ -288,8 +281,8 @@ h2{font-size:clamp(29px,3vw,40px)}
  .tools>.row:last-child{width:100%;justify-content:center;gap:14px}
  .tools select{max-width:44vw}
  .tools .switch{font-size:13px;flex:none;gap:6px}.tools select{min-width:0;flex:1}
- .hero h1{font-size:8.1vw;margin-bottom:16px}
- .hero p{font-size:16px;text-wrap:balance}.hero br{display:none}
+ .hero h1{font-size:7.1vw;margin-bottom:16px}
+ .hero p{font-size:16px;text-wrap:pretty}.hero br{display:none}
  .actions{gap:10px 20px;margin-top:20px}.actions a{min-height:40px}
 
  textarea{font-size:clamp(19px,6vw,29px);min-height:176px;padding:16px 12px;line-height:1.88}
@@ -307,7 +300,7 @@ h2{font-size:clamp(29px,3vw,40px)}
  .features a{grid-template-columns:1fr}
  .features .example{grid-row:3;justify-self:start;font-size:20px}
  .actions{flex-direction:column;gap:6px}
- .legend{gap:2px 8px}.legend button{font-size:13px}
+ .legend{gap:2px clamp(12px,5vw,24px)}.legend button{font-size:13px;gap:4px}
 }
 .support{margin:12px 6px 0;font-size:15px}.bundle{margin-top:12px}.bundle a,#film-error a{color:var(--accent);font-weight:550}
 #font-error,#film-error{padding:12px;color:#991b1b}
@@ -353,23 +346,23 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
  }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#accuracy .latest{margin-bottom:clamp(44px,6vw,76px);max-width:48em}
+#accuracy .latest{margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
 .latest p{font-size:16px;line-height:2;margin:8px 0}
 .latest dl{display:flex;gap:clamp(22px,6vw,74px);margin:24px 0}
 .latest dt{font-size:clamp(13px,2vw,16px)}
-.latest dd{font-size:clamp(24px,5vw,42px);font-weight:700;color:#6941bd;margin:0;line-height:1.5}
+.latest dd{font-size:clamp(24px,5vw,42px);font-weight:700;color:var(--ink);margin:0;line-height:1.5}
 </style>
 <noscript><style>.mode,.tools,.legend,.hint,.switch,.bar,.snippet button{display:none!important}</style></noscript>
 <a class="skip" href="#play">رفتن به آزمایش قلم</a>
 <header>
- <div class="row"><a class="logo" href="#"><img src="media/icon.svg" width="94" height="38" alt="درست"></a><span class="version" dir="ltr">v3.705</span></div>
- <nav><a href="#features">ویژگی‌ها</a><a href="#type">استعداد</a><a href="#accuracy">آزمون</a><a href="#story">داستان<span> درست</span></a><a class="row" href="#download">دریافت قلم</a></nav>
+ <div class="row"><a class="logo" href="#"><img src="media/icon.svg" width="94" height="38" alt="درست"></a><span class="version" dir="ltr">v3.706</span></div>
+ <nav><a href="#features">نمونه‌ها</a><a href="#accuracy">آزمون</a><a href="#type">قلم پایه</a><a href="#story">دربارهٔ درست</a><a href="#download">دریافت قلم</a></nav>
 </header>
 <main>
 <div class="hero">
- <h1>فارسی را <span>درست</span> بنویسید.</h1>
- <p>«درست» هنگام تایپ، خطاهای املا، فاصله‌گذاری و هکسره را با زیرخط یا زمینهٔ رنگی نشان می‌دهد.<br> قلم روی دستگاه شما کار می‌کند و متن را تغییر نمی‌دهد.</p>
- <div class="actions"><a class="primary row" href="#download">دریافت و نصب </a><a class="score-link" href="#accuracy">آزمون شش قابلیت در نسخهٔ ۳٫۷ <b><!-- headline -->۹۳٫۱<!-- /headline --> از ۱۰۰</b> </a></div>
+ <h1>درست، قلم بازخوانی فارسی</h1>
+ <p>«درست» هنگام تایپ، خطاهای احتمالی را با زیرخط یا زمینهٔ رنگی نشان می‌دهد.<br> متن شما تغییر نمی‌کند.</p>
+ <div class="actions"><a class="primary row" href="#download">دریافت قلم</a><a class="score-link" href="#rating">آزمون شش قابلیت در نسخهٔ ۳٫۷ <b><!-- headline -->۹۳٫۱<!-- /headline --> از ۱۰۰</b> </a></div>
 </div>
 <section id="play" aria-label="آزمایش قلم">
  <p hidden id="font-error" role="alert">قلم بارگیری نشد و هشدارها در دسترس نیستند. متن خود را کپی کنید و صفحه را دوباره باز کنید.</p>
@@ -388,19 +381,19 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
   <textarea autocomplete="off" aria-label="متن آزمایشی" rows="2" spellcheck="false" autocorrect="off" placeholder="متن خودتان را اینجا بنویسید…">سلام،امروز تلوزیون میبینم.
 این فیلم خیلی جالبِ!</textarea>
  <div class="legend" role="group" aria-label="راهنمای رنگ‌ها و انتخاب نمونه">
-  <button data-sample="2" aria-pressed="false" aria-label="غلط املایی، قرمز" title="نمونهٔ غلط املایی">غلط املایی</button>
+  <button data-sample="2" aria-pressed="false" aria-label="املا و حروف فارسی، قرمز" title="نمونهٔ غلط املایی">املا و حروف فارسی</button>
   <button data-sample="1" aria-pressed="false" aria-label="فاصله و نیم‌فاصله، فیروزه‌ای" title="نمونهٔ فاصله و نیم‌فاصله">فاصله و نیم‌فاصله</button>
   <button data-sample="3" aria-pressed="false" aria-label="نشانه‌گذاری، کهربایی" title="نمونهٔ نشانه‌گذاری">نشانه‌گذاری</button>
   <button data-sample="4" aria-pressed="false" aria-label="هکسره، بنفش" title="نمونهٔ هکسره">هکسره</button>
  </div>
  </div>
  <div class="hint row"><span role="status">متن شما در همین مرورگر می‌ماند.</span><button id="write" class="row">نوشتن متن خودم </button></div>
- <details class="support"><summary>چرا بعضی خط‌ها را نمی‌بینم؟</summary>
-  <p>در بعضی برنامه‌ها و مرورگرهای مبتنی بر <bdi>WebKit</bdi>، مثل سافاری، ممکن است قلم دو طرف فاصله را جداگانه ببیند. در این حالت خطاهایی مثل «می خواهم» یا «پیرهن بزرگه من» گاهی بی‌هشدار می‌مانند. برای مقایسه همین صفحه را در کروم باز کنید. نتیجه‌های آزمون با موتور حروف‌چینی <bdi>HarfBuzz</bdi> به دست آمده‌اند.</p>
+ <details class="support"><summary>چرا بعضی هشدارها را نمی‌بینم؟</summary>
+  <p>بعضی برنامه‌ها از جمله سافاری، واژه‌ها را جداگانه نمایش می‌دهند. در این حالت ممکن است «می خواهم» یا «پیرهن بزرگه من» بدون هشدار بماند. همین نمونه‌ها را در کروم هم امتحان کنید.</p>
  </details>
 </section>
 <section id="features">
- <h2>یک قلم، چهار رنگ، شش کاربرد</h2>
+ <h2>نمونه‌های خطا و اصلاح آن‌ها</h2>
  <div class="showcase">
   <div class="screen">
  <figure class="film" aria-label="راهنمای شش قابلیت قلم درست">
@@ -418,21 +411,17 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
    <a class="row movie-demo" href="#play" data-demo="7">جملهٔ فیلم را امتحان کنید </a>
   </div>
   <ul class="features">
-   <li><a href="#play" data-demo="1"><span class="row">نیم‌فاصله</span><span class="example row"><span>می خواهم</span>می‌خواهم</span><small>برخی فاصله‌های اضافی پیش از پسوند یا پس از پیشوند را نشان می‌دهد.</small></a></li>
-   <li><a href="#play" data-demo="2"><span class="row">غلط‌های املایی</span><span class="example row"><span>تلوزیون</span>تلویزیون</span><small>برخی واژه‌های رایج را با حروف جاافتاده یا جابه‌جا تشخیص می‌دهد.</small></a></li>
-   <li><a href="#play" data-demo="3"><span class="row">نشانه‌گذاری</span><span class="example row"><span>سلام ، دنیا</span>سلام، دنیا</span><small>فاصله‌های نابجا کنار نشانه‌هایی مثل ویرگول را نشان می‌دهد.</small></a></li>
-   <li><a href="#play" data-demo="4"><span class="row">هکسره</span><span class="example row"><span>پیرهن بزرگه من</span>پیرهن بزرگِ من</span><small>در برخی عبارت‌ها، «ه» و کسره را که به‌جای هم آمده‌اند پیدا می‌کند.</small></a></li>
-   <li><a href="#play" data-demo="5"><span class="row">فاصله‌گذاری</span><span class="example row"><span>یکساعت</span>یک ساعت</span><small>بعضی واژه‌هایی را که به هم چسبیده‌اند پیدا می‌کند.</small></a></li>
-   <li><a href="#play" data-demo="6"><span class="row">حروف فارسی</span><span class="example row"><span>كتاب علي</span>کتاب علی</span><small>«ي» و «ك» عربی را در متن فارسی نشان می‌دهد.</small></a></li>
+   <li><a href="#play" data-demo="1"><span class="row">نیم‌فاصله</span><span class="example row"><span>می خواهم</span>می‌خواهم</span><small>میان «می» و فعل نیم‌فاصله می‌آید.</small></a></li>
+   <li><a href="#play" data-demo="2"><span class="row">املا</span><span class="example row"><span>تلوزیون</span>تلویزیون</span><small>بعد از «و» یک «ی» جا افتاده است.</small></a></li>
+   <li><a href="#play" data-demo="3"><span class="row">نشانه‌گذاری</span><span class="example row"><span>سلام ، دنیا</span>سلام، دنیا</span><small>ویرگول به واژهٔ پیش از خود می‌چسبد.</small></a></li>
+   <li><a href="#play" data-demo="4"><span class="row">هکسره</span><span class="example row"><span>پیرهن بزرگه من</span>پیرهن بزرگِ من</span><small>در این عبارت «بزرگ» با کسره به «من» وصل می‌شود.</small></a></li>
+   <li><a href="#play" data-demo="5"><span class="row">فاصله‌گذاری</span><span class="example row"><span>یکساعت</span>یک ساعت</span><small>عدد و واحد زمان را جدا می‌نویسیم.</small></a></li>
+   <li><a href="#play" data-demo="6"><span class="row">حروف فارسی</span><span class="example row"><span>كتاب علي</span>کتاب علی</span><small>در متن فارسی به‌جای «ك» و «ي» از «ک» و «ی» استفاده کنید.</small></a></li>
   </ul>
  </div>
 </section>
 <section id="accuracy" aria-label="نتایج آزمون‌ها">
- <!-- fresh --><div class="latest"><h2>آزمون تازهٔ هکسره در نسخهٔ ۳٫۷۰۵</h2>
-<p>از ۵۰۶ خطا، «درست» ۴۴۶ مورد را پیدا کرد. نسخهٔ قبلی در همین متن‌ها ۳۷۴ مورد را پیدا کرده بود.</p>
-<dl><div><dt>پوشش خطا</dt><dd>۸۸٫۱٪</dd></div><div><dt>دقت هشدار</dt><dd>۸۳٫۷٪</dd></div><div><dt>امتیاز F1</dt><dd>۸۵٫۸</dd></div></dl>
-<p>قلم ۹۴٫۵٪ از موارد «کسره به‌جای ه» و ۶۹٫۳٪ از موارد «ه به‌جای کسره» را تشخیص داد.</p>
-<p>این آزمون روی توییت‌ها و جمله‌های برگرفته از توییتر انجام شد. امتیاز شش قابلیت مربوط به آزمون قبلی است. <a href="report.html#hekasre">جزئیات آزمون هکسره</a></p></div><!-- /fresh -->
+
  <div class="heading">
   <h2 id="rating">آزمون شش قابلیت</h2>
   <div class="versions" role="group" aria-label="انتخاب نسخه">
@@ -472,22 +461,23 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
 </tbody></table>
 <p class="limits">در نمونه‌های کم‌تکرار، قلم ۳۹ از ۸۳ (۴۷٫۰٪) غلط املایی و ۷۵ از ۱۲۹ (۵۸٫۱٪) فاصلهٔ جاافتاده را تشخیص داد.</p>
 </div><!-- /reports -->
- <p class="definitions"><b>دقت هشدار</b> یعنی از هر صد هشدار چند مورد درست بوده است. <b>پوشش خطا</b> یعنی از هر صد خطای واقعی چند مورد با رنگ درست مشخص شده است.</p>
- <p class="limits">نمونه‌های رایج سهم بیشتری در این آزمون دارند. نتیجهٔ ۱۰۰٪ فقط به همین نمونه‌ها مربوط است. هنوز ممکن است قلم زیر حروف درست در نقل‌قول عربی خط بکشد.</p>
- <details><summary>امتیاز چطور محاسبه شد؟</summary>
-  <p>امتیاز هکسره حاصل بازآزمایی است. از بخشی از نتایج برای اصلاح قواعد استفاده کردیم. در آزمونی جداگانه از ۵۵ خطای هکسره، قلم جدید ۴۷ مورد و نسخهٔ قبلی ۴۰ مورد را پیدا کرد.</p>
-  <p>برای هر قابلیت میانگین هارمونیک دقت و پوشش را حساب کردیم. امتیاز نهایی میانگین سادهٔ این شش عدد است. هر دو نسخه را با همین روش سنجیدیم. امتیاز قدیمی چهار رنگ با این امتیاز قابل مقایسه نیست.</p>
-  <p>نمونه‌ها را از میان ۳٬۴۵۵٬۰۶۴ پست در هشت روز انتخاب کردیم. برای املا، فاصله، نیم‌فاصله و هکسره پنج روز را بررسی کردیم. پس از اصلاح قلم، نشانه‌گذاری و حروف فارسی را روی سه روز تازه سنجیدیم. یک روز جداگانه به بهبود قواعد اختصاص داشت.</p>
-  <p>املا و حروف فارسی هر دو قرمزند. برای سنجش حروف فارسی جای «ي» و «ك» را بررسی کردیم. رنگ فیروزه‌ای برای هر دو نوع فاصله است. پیشوندها و پسوندها را در گروه نیم‌فاصله و مرز واژه‌ها و ترکیب‌ها را در گروه فاصله سنجیدیم. برای املا، نوشتار ویرایش‌شده را معیار گرفتیم و مواردی مثل تنوین و همزه را هم بررسی کردیم.</p>
-  <p>واژه‌نامه و الگوهای نگارشی بیشتر نمونه‌های مرجع را مشخص کردند. در بازبینی نشانه‌گذاری، ۵۸ شکلک و ۴ نقطهٔ اختصاری را از فهرست خطاهای هر دو نسخه حذف کردیم. هوش مصنوعی نمونه‌های هشدار، هکسره و خطاهای کم‌تکرار را بررسی کرد. موارد مبهم از داوری کنار گذاشته شدند. دقت و پوشش از دو نمونهٔ جداگانه به دست آمده‌اند.</p>
-  <a href="report.html">گزارش کامل آزمون </a>
+ <p class="definitions"><b>دقت هشدار</b> سهم هشدارهای درست است. <b>پوشش خطا</b> سهم خطاهایی است که قلم با رنگ درست نشان داد.</p>
+ <p class="limits">خطاهای رایج در این آزمون بیشترند. نتیجهٔ ۱۰۰٪ فقط به نمونه‌های همین آزمون مربوط است.</p>
+ <details><summary>روش محاسبهٔ امتیاز</summary>
+  <p>امتیاز هر قابلیت میانگین هارمونیک دقت و پوشش است. امتیاز کل از میانگین سادهٔ شش امتیاز به دست می‌آید. بخشی از نمونه‌های هکسره در اصلاح قواعد هم به کار رفت. داوری بخشی از نمونه‌ها با هوش مصنوعی انجام شد.</p>
+  <a href="report.html">گزارش کامل آزمون</a>
  </details>
+ <!-- fresh --><div class="latest"><h2>آزمون جداگانهٔ هکسره در نسخهٔ ۳٫۷۰۵</h2>
+<p>در نمونه‌ای از توییتر فارسی، «درست» ۴۴۶ خطا از ۵۰۶ خطای هکسره را پیدا کرد.</p>
+<dl><div><dt>پوشش خطا</dt><dd>۸۸٫۱٪</dd></div><div><dt>دقت هشدار</dt><dd>۸۳٫۷٪</dd></div><div><dt>امتیاز F1</dt><dd>۸۵٫۸</dd></div></dl>
+<p>قلم ۹۴٫۵٪ از موارد «کسره به‌جای ه» و ۶۹٫۳٪ از موارد «ه به‌جای کسره» را تشخیص داد.</p>
+<p>این نتیجه در امتیاز شش قابلیت بالا محاسبه نشده است. <a href="report.html#hekasre">جزئیات آزمون هکسره</a></p></div><!-- /fresh -->
 </section>
 <section id="type">
  <div>
-  <h2>از استعداد تا «درست»</h2>
-  <p>شکل حروف فارسی را از <a href="https://github.com/aminabedi68/Estedad">استعداد</a>، اثر امین عابدی و همکارانش، گرفته‌ایم. مبنای کار وزن معمولی (Regular) نسخهٔ ۸٫۵ است.</p>
-  <p>برای بازخوانی، نقطه‌ها را ۴٫۵٪ بزرگ‌تر کردیم و در بعضی اتصال‌ها به آن‌ها فضای بیشتری دادیم. ارقام فارسی هم‌عرض‌اند تا در ستون‌ها زیر هم بنشینند. خط باریک هشدار پایین‌تر از نقطه‌های حروف قرار می‌گیرد.</p>
+  <h2>حروف فارسی «درست»</h2>
+  <p>حروف فارسی «درست» بر پایهٔ وزن معمولی <a href="https://github.com/aminabedi68/Estedad">استعداد</a> نسخهٔ ۸٫۵ طراحی شده‌اند. استعداد کار امین عابدی و همکارانش است.</p>
+  <p>در «درست» نقطه‌ها ۴٫۵٪ بزرگ‌ترند و در بعضی اتصال‌ها فاصلهٔ بیشتری دارند. زیرخط پایین‌تر از نقطه‌ها قرار می‌گیرد. پهنای ارقام فارسی یکسان است تا عددها در ستون‌ها تراز شوند.</p>
   <details><summary>ساخت قلم و مجوز</summary>
    <p>بخشی از قواعد اتصال حروف و نویسه‌های جایگزین از قلم وزیرمتن گرفته شده‌اند. برای استفاده از درست، نیازی به نصب استعداد یا وزیرمتن ندارید. هر دو قلم با مجوز <bdi>SIL OFL 1.1</bdi> منتشر شده‌اند.</p>
    <p>برای واژه‌نامه از داده‌های ویرایش‌شدهٔ <a href="https://huggingface.co/datasets/Phazel/persian-wikipedia-spelling-corrections">اصلاحات املایی ویکی‌پدیای فارسی</a> با مجوز <bdi>CC BY-SA 4.0</bdi> استفاده شده است.</p>
@@ -505,24 +495,26 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
  <p class="bundle"><a download href="dist/Dorost-3.7.zip">دریافت بستهٔ کامل قلم (ZIP)</a> شامل هر دو نسخهٔ زیرخط و زمینهٔ رنگی، نمونه‌های آزمایشی، راهنمای نصب و مجوزها</p>
  <div class="guides">
   <article>
-   <h3 class="row"> روی رایانه</h3>
-   <a class="file" download href="dist/DorostUnderline.ttf">دریافت نسخهٔ زیرخط<small dir="ltr">TTF · 14.13 MB</small></a>
-   <p class="bundle"><a download href="dist/DorostHighlight.ttf">دریافت نسخهٔ زمینهٔ رنگی (TTF)</a></p>
+   <h3 class="row"> مک و ویندوز</h3>
+   <a class="file" download href="dist/DorostUnderline.ttf">زیرخط<small dir="ltr">TTF · 12.86 MB</small></a>
+   <a class="file" download href="dist/DorostHighlight.ttf">زمینهٔ رنگی<small dir="ltr">TTF · 13.17 MB</small></a>
    <ol>
-    <li>برای زیرخط <bdi>DorostUnderline.ttf</bdi> و برای زمینهٔ رنگی <bdi>DorostHighlight.ttf</bdi> را در ویندوز یا مک باز کنید و گزینهٔ نصب قلم را بزنید.</li>
-    <li>ویرایشگر را دوباره باز کنید. متن فارسی را انتخاب کنید و قلم آن را روی <bdi>Dorost Underline</bdi> یا <bdi>Dorost Highlight</bdi> بگذارید.</li>
-    <li>اگر خط‌ها را نمی‌بینید، در تنظیمات <bdi>OpenType</bdi> برنامه، گزینهٔ <bdi>Contextual Alternates</bdi> یا <bdi>calt</bdi> را روشن کنید.</li>
+    <li>فایل قلم را در مک یا ویندوز باز کنید و گزینهٔ نصب را بزنید.</li>
+    <li>ویرایشگر را دوباره باز کنید و برای متن فارسی <bdi>Dorost Underline</bdi> یا <bdi>Dorost Highlight</bdi> را انتخاب کنید.</li>
+    <li>اگر هشداری نمی‌بینید، در تنظیمات <bdi>OpenType</bdi> گزینهٔ <bdi>Contextual Alternates</bdi> یا <bdi>calt</bdi> را روشن کنید.</li>
    </ol>
-   <p><strong>مک و <bdi>TextEdit</bdi></strong> — فایل <bdi>DorostUnderline-test.rtf</bdi> یا <bdi>DorostHighlight-test.rtf</bdi> را از بستهٔ کامل باز کنید. در هر ردیف، فقط نمونهٔ سمت راست باید خط رنگی داشته باشد. برای متن خودتان از منوی <bdi>Format</bdi> گزینهٔ <bdi>Make Rich Text</bdi> را بزنید، متن را انتخاب کنید و با <bdi>⌘T</bdi> قلم را تغییر دهید.</p>
-   <p><strong>ویندوز</strong> — بسته را از حالت فشرده خارج کنید و فایل قلم دلخواهتان را نصب کنید. برای بررسی ویرایشگرتان، نمونهٔ <bdi>RTF</bdi> را باز کنید. اگر خط‌ها دیده نمی‌شوند، همین صفحه را در <bdi>Edge</bdi> امتحان کنید.</p>
-   <p>بعد از نصب، بازخوانی آفلاین انجام می‌شود. برای فرستادن نسخهٔ نهایی یا خروجی PDF بدون خط‌های رنگی، پیش از ذخیره قلم متن را عوض کنید.</p>
+   <details><summary>آزمایش در مک و ویندوز</summary>
+    <p>در مک، برای استفاده در <bdi>TextEdit</bdi> از منوی <bdi>Format</bdi> گزینهٔ <bdi>Make Rich Text</bdi> را بزنید و با <bdi>⌘T</bdi> قلم را انتخاب کنید.</p>
+    <p>در مک یا ویندوز فایل <bdi>RTF</bdi> همان قلم را از بستهٔ کامل باز کنید. در هر ردیف فقط نمونهٔ سمت راست باید هشدار داشته باشد. اگر برنامه از رنگ پشتیبانی نکند، هشدارها ممکن است تک‌رنگ باشند.</p>
+   </details>
+   <p>برای خروجی <bdi>PDF</bdi> بدون هشدار، پیش از ذخیره قلم متن را عوض کنید.</p>
   </article>
   <article>
-   <h3 class="row"> در وب‌سایت</h3>
-   <a class="file" download href="dist/DorostUnderline.woff2">دریافت نسخهٔ زیرخط<small dir="ltr">WOFF2 · 2.14 MB</small></a>
-   <p class="bundle"><a download href="dist/DorostHighlight.woff2">دریافت نسخهٔ زمینهٔ رنگی (WOFF2)</a></p>
-   <p>فایل را کنار فایل CSS بگذارید. این کد را به سبک‌نامه اضافه کنید و کلاس <bdi>dorost</bdi> را به کادر نوشتن یا متن فارسی بدهید.</p>
-   <p>برای نسخهٔ زمینهٔ رنگی، نام قلم را در هر دو خط به <bdi>Dorost Highlight</bdi> و نام فایل را به <bdi>DorostHighlight.woff2</bdi> تغییر دهید.</p>
+   <h3 class="row"> وب‌سایت</h3>
+   <a class="file" download href="dist/DorostUnderline.woff2">زیرخط<small dir="ltr">WOFF2 · 2.10 MB</small></a>
+   <a class="file" download href="dist/DorostHighlight.woff2">زمینهٔ رنگی<small dir="ltr">WOFF2 · 2.14 MB</small></a>
+   <p>فایل قلم را کنار فایل <bdi>CSS</bdi> بگذارید. کد زیر را به سبک‌نامه اضافه کنید و کلاس <bdi>dorost</bdi> را به کادر متن بدهید.</p>
+   <p>برای نسخهٔ زمینهٔ رنگی، نام قلم را در هر دو بخش به <bdi>Dorost Highlight</bdi> و نام فایل را به <bdi>DorostHighlight.woff2</bdi> تغییر دهید.</p>
    <div class="snippet"><pre dir="ltr"><code>@font-face {
   font-family: "Dorost Underline";
   src: url("./DorostUnderline.woff2")
@@ -541,21 +533,20 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
    </details>
   </article>
  </div>
- <div class="test"><h3>چطور مطمئن شوم قلم کار می‌کند؟</h3>
- <p>بنویسید «<span>تلوزیون</span>». باید زیر واژه یک خط باریک قرمز ببینید. آن را به «تلویزیون» تغییر دهید تا خط ناپدید شود. <a href="#play" data-try data-demo="2">آزمایش همین نمونه</a></p>
- <p>اگر برنامه از رنگ‌های قلم پشتیبانی نکند، ممکن است خط‌ها تک‌رنگ باشند. اگر از <bdi>calt</bdi> پشتیبانی نکند، هشداری نمی‌بینید. با تغییر قلم یا خاموش کردن این گزینه، خط‌ها پنهان می‌شوند. متن اصلی و آنچه کپی می‌کنید دست‌نخورده می‌ماند.</p></div>
+ <div class="test"><h3>آزمایش پس از نصب</h3>
+ <p>بنویسید «<span>تلوزیون</span>». باید زیر واژه یا پشت آن رنگ قرمز ببینید. وقتی آن را به «تلویزیون» تغییر دهید، هشدار ناپدید می‌شود. <a href="#play" data-try data-demo="2">امتحان در مرورگر</a></p></div>
 </section>
 <section id="story" aria-labelledby="story-title">
  <h2 id="story-title">چرا «درست» را ساختم؟</h2>
  <div>
-  <p>من <a href="https://www.linkedin.com/in/artless/">فرزان بالکانی</a> هستم.</p>
-  <p>ایدهٔ «درست» با <a href="https://x.com/michael_chomsky/status/2135554079753711864">توییت مایکل</a> دربارهٔ <a href="https://github.com/context-dot-dev/slopsans"><bdi>Slop Sans</bdi></a> شروع شد. این قلم موقع تایپ زیر عبارت‌های کلیشه‌ای هوش مصنوعی خط می‌کشد. مایکل در همان توییت به <a href="https://x.com/shuding/status/2135014212271550877">کار شو دینگ</a> اشاره کرده بود که با قلم <a href="https://geist-mono-highlight.vercel.app/#playground"><bdi>Geist Mono Highlight</bdi></a> بخش‌های مختلف کد را رنگی می‌کرد.</p>
-  <p>«درست» همین ایده را برای بازخوانی فارسی به کار می‌گیرد. خود قلم هنگام تایپ خطاهای احتمالی را نشان می‌دهد و انتخابِ ویرایش با نویسنده است.</p>
+  <p>«درست» را ساختم تا برای بازخوانی فارسی، تنها با عوض کردن قلم بتوانم اشتباه‌ها را در متن ببینم.</p>
+  <p>ایده‌اش را از <a href="https://x.com/michael_chomsky/status/2135554079753711864">توییت مایکل</a> دربارهٔ <a href="https://github.com/context-dot-dev/slopsans"><bdi>Slop Sans</bdi></a> گرفتم. این قلم زیر عبارت‌های کلیشه‌ای خط می‌کشد. مایکل به <a href="https://x.com/shuding/status/2135014212271550877">کار شو دینگ</a> هم اشاره کرده بود که با <a href="https://geist-mono-highlight.vercel.app/#playground"><bdi>Geist Mono Highlight</bdi></a> کد را رنگی می‌کرد.</p>
+  <p><a href="https://www.linkedin.com/in/artless/">فرزان بالکانی</a></p>
   <a href="https://artlesshand.com" aria-label="وب‌سایت فرزان بالکانی"><img src="media/signature.svg" alt="امضای فرزان بالکانی"></a>
  </div>
 </section>
 </main>
-<footer><a href="#story">داستان «درست»</a><a href="report.html">گزارش آزمون </a></footer>
+<footer><a href="#story">دربارهٔ درست</a><a href="report.html">گزارش آزمون </a></footer>
 <script>
 const $=s=>document.querySelector(s)
 const film=$('video'),seek=$('.bar input'),bar=$('.bar')
@@ -599,7 +590,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObser
  observer.observe(film)
  film.addEventListener('play',()=>observer.disconnect(),{once:true})
 }
-const editor=$('textarea'),select=$('select'),message=$('[role=status]'),hint=message.textContent
+const editor=$('textarea'),select=$('select'),message=$('.hint [role=status]'),hint=message.textContent
 const samples=[editor.value,'میخواهم کتاب ها را بخوانم.\nمی‌خواهم کتاب‌ها را بخوانم.','تلوزیون روشن است.\nتلویزیون روشن است.','سلام،دنیا!\nسلام، دنیا!','پیرهن بزرگه من. اون خیلی باهوشِ!\nپیرهن بزرگِ من. اون خیلی باهوشه!','یکساعت مانده است.\nیک ساعت مانده است.','كتاب علي\nکتاب علی','سارا ، می خواهم فیلم جدیده تو را از تلوزیون ببینم.\nسارا، می‌خواهم فیلم جدیدِ تو را از تلویزیون ببینم.','']
 const drafts=samples.slice()
 const motionOK=matchMedia('(prefers-reduced-motion:no-preference)')
