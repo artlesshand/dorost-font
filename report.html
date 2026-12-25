@@ -17,6 +17,21 @@ td small{display:block;color:#475569}
 @media(max-width:520px){table{font-size:14px;table-layout:fixed}td small{font-size:12px}th:first-child{width:28%}}
 </style>
 <main>
+<span hidden id="loading" role="status" style="float:left;font:14px/2 Tahoma,sans-serif;color:#475569">در حال بارگیری قلم…</span>
+<script>
+if(document.fonts){
+ const note=document.querySelector('#loading')
+ const delay=setTimeout(()=>note.hidden=false,120)
+ document.fonts.load('24px DorostUnderline','درست').then(()=>{
+  clearTimeout(delay)
+  note.hidden=true
+ },()=>{
+  clearTimeout(delay)
+  note.textContent='گزارش با قلم جایگزین نمایش داده می‌شود.'
+  note.hidden=false
+ })
+}
+</script>
 <a href="index.html#accuracy">بازگشت به صفحهٔ درست</a>
 <h1>شش قابلیت «درست» را چطور سنجیدیم؟</h1>
 <p>پرسش اول این بود که از هشدارهای قلم چند مورد بجاست (دقت). پرسش دوم این بود که از میان خطاهای مشخص‌شده در متن، قلم چند مورد را با رنگ مناسب پیدا می‌کند (پوشش). برای هر پرسش نمونه‌ای جدا انتخاب کردیم. زیر هر درصد، تعداد موارد موفق و اندازهٔ نمونه آمده است.</p>

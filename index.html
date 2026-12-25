@@ -351,6 +351,18 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
 .latest dl{display:flex;gap:clamp(22px,6vw,74px);margin:24px 0}
 .latest dt{font-size:clamp(13px,2vw,16px)}
 .latest dd{font-size:clamp(24px,5vw,42px);font-weight:700;color:var(--ink);margin:0;line-height:1.5}
+.loading:not([hidden]),.transfer:not(:empty){display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--muted)}
+.loading::before,.transfer.busy::before{content:"";width:14px;height:14px;box-sizing:border-box;border:2px solid #ccd7e6;border-top-color:var(--accent);border-radius:50%;flex:none;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mode{position:relative}
+.mode [aria-busy=true]{color:var(--accent);background:#ffffffb0}
+.mode .loading{position:absolute;top:100%;margin-top:4px;white-space:nowrap;background:var(--bg);border-radius:8px;padding:2px 10px;z-index:2}
+.mode:has(.loading:not([hidden])){margin-bottom:40px}
+#film-loading:not([hidden]){position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;border-radius:24px;padding:6px 16px;background:#fff;box-shadow:0 1px 12px #0f172a20;pointer-events:none}
+#font-error button,#film-error button{color:var(--accent);margin-inline-start:10px}
+.transfer:not(:empty){justify-content:flex-start;margin:6px 0 12px}
+.transfer progress{accent-color:var(--accent);width:min(30%,140px)}
+@media(prefers-reduced-motion:reduce){.loading::before,.transfer.busy::before{animation:none;border-color:var(--accent)}}
 </style>
 <noscript><style>.mode,.tools,.legend,.hint,.switch,.bar,.snippet button{display:none!important}</style></noscript>
 <a class="skip" href="#play">رفتن به آزمایش قلم</a>
@@ -365,8 +377,8 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
  <div class="actions"><a class="primary row" href="#download">دریافت قلم</a><a class="score-link" href="#rating">آزمون شش قابلیت در نسخهٔ ۳٫۷ <b><!-- headline -->۹۳٫۱<!-- /headline --> از ۱۰۰</b> </a></div>
 </div>
 <section id="play" aria-label="آزمایش قلم">
- <p hidden id="font-error" role="alert">قلم بارگیری نشد و هشدارها در دسترس نیستند. متن خود را کپی کنید و صفحه را دوباره باز کنید.</p>
- <div class="mode" role="group" aria-label="شیوهٔ نمایش هشدارها"><button aria-pressed="true" data-mode="line">زیرخط</button><button aria-pressed="false" data-mode="highlight">زمینهٔ رنگی</button></div>
+ <p hidden id="font-error" role="alert"><span>قلم بارگیری نشد.</span><button>تلاش دوباره</button></p>
+ <div class="mode" role="group" aria-label="شیوهٔ نمایش هشدارها"><button aria-pressed="true" data-mode="line">زیرخط</button><button aria-pressed="false" data-mode="highlight">زمینهٔ رنگی</button><span hidden class="loading" role="status"></span></div>
  <div class="paper">
   <div class="tools">
    <div class="row"><label class="switch row"><input type="checkbox" role="switch" checked>نمایش هشدارها</label><span class="divider"></span>
@@ -398,7 +410,8 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
   <div class="screen">
  <figure class="film" aria-label="راهنمای شش قابلیت قلم درست">
   <video preload="metadata" controls playsinline muted aria-describedby="film-text" poster="media/poster.jpg" src="media/dorost.mp4" aria-label="آشنایی با املا، فاصله، نیم‌فاصله، نشانه‌گذاری، هکسره و حروف فارسی"></video>
-  <p hidden id="film-error" role="status">فیلم بارگیری نشد. <a href="media/dorost.mp4" download>دریافت فیلم</a></p>
+  <span hidden class="loading" role="status" id="film-loading">در حال بارگیری فیلم…</span>
+  <p hidden id="film-error" role="status">فیلم بارگیری نشد. <button>تلاش دوباره</button> · <a href="media/dorost.mp4" download>دریافت فیلم</a></p>
   <figcaption hidden id="film-text">قلم درست خطاهای احتمالی را با زیرخط یا زمینهٔ رنگی نشان می‌دهد. در جملهٔ «سارا ، می خواهم فیلم جدیده تو را از تلوزیون ببینم.» چهار خطا دیده می‌شود. ویرگول باید به «سارا» بچسبد. پس از پیشوند «می» نیم‌فاصله می‌آید. «جدید» با کسرهٔ اضافه به «تو» وصل می‌شود و «ه» نمی‌خواهد. در «تلویزیون» پیش از «ز» یک «ی» جا افتاده است. جملهٔ ویرایش‌شده را می‌خوانیم. «سارا، می‌خواهم فیلم جدیدِ تو را از تلویزیون ببینم.» در دو نمونهٔ بعد، «یکساعت» به «یک ساعت» و «كتاب علي» با حروف عربی به «کتاب علی» با حروف فارسی تبدیل می‌شود.</figcaption>
   <div class="bar" hidden>
    <button id="toggle" aria-label="پخش"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l13-8Z"/></svg></button>
@@ -407,7 +420,7 @@ textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
    <button id="full" aria-label="تمام‌صفحه"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
   </div>
  </figure>
- <div class="mode" role="group" aria-label="شیوهٔ نمایش هشدارها"><button aria-pressed="true" data-mode="line">زیرخط</button><button aria-pressed="false" data-mode="highlight">زمینهٔ رنگی</button></div>
+ <div class="mode" role="group" aria-label="شیوهٔ نمایش هشدارها"><button aria-pressed="true" data-mode="line">زیرخط</button><button aria-pressed="false" data-mode="highlight">زمینهٔ رنگی</button><span hidden class="loading" role="status"></span></div>
    <a class="row movie-demo" href="#play" data-demo="7">جملهٔ فیلم را امتحان کنید </a>
   </div>
   <ul class="features">
@@ -552,7 +565,25 @@ const $=s=>document.querySelector(s)
 const film=$('video'),seek=$('.bar input'),bar=$('.bar')
 film.controls=false
 bar.hidden=false
+const filmLoading=$('#film-loading')
+function updateFilm(){
+ filmLoading.hidden=!!film.error || film.hidden || !(film.readyState<1 || film.seeking || (!film.paused && film.readyState<3))
+ film.setAttribute('aria-busy',String(!filmLoading.hidden))
+}
+for(const event of ['loadstart','loadedmetadata','loadeddata','waiting','stalled','seeking','seeked','play','playing','pause','canplay','ended']){
+ film.addEventListener(event,updateFilm)
+}
+updateFilm()
+$('#film-error button').onclick=()=>{
+ $('#film-error').hidden=$('#film-text').hidden=true
+ film.hidden=bar.hidden=false
+ film.style.display=''
+ film.load()
+ updateFilm()
+}
 function filmError(){
+ filmLoading.hidden=true
+ film.setAttribute('aria-busy','false')
  bar.hidden=true
  film.hidden=true
  film.style.display='none'
@@ -598,25 +629,56 @@ function refreshPreview(){
  if(motionOK.matches)editor.animate([{opacity:.6},{opacity:1}],{duration:190,easing:'ease-out'})
 }
 const modes=document.querySelectorAll('[data-mode]')
+const toggle=$('.switch input')
+const failedFonts=new Set(),readyFonts=new Set()
 let modeRequest=0
-modes.forEach(button=>button.onclick=async()=>{
+async function chooseMode(button){
  const request=++modeRequest
  const highlight=button.dataset.mode==='highlight'
- if(highlight){
-  try{
-   if(!(await document.fonts.load('24px DorostHighlight','درست')).length)throw Error()
-  }catch{
-   if(request===modeRequest)message.textContent='نسخهٔ زمینهٔ رنگی بارگیری نشد.'
-   return
-  }
+ const family=highlight?'DorostHighlight':'DorostUnderline'
+ const status=highlight?'در حال بارگیری زمینهٔ رنگی…':'در حال بارگیری قلم…'
+ const labels=document.querySelectorAll('.mode .loading')
+ const error=$('#font-error')
+ error.hidden=true
+ function busy(on){
+  editor.setAttribute('aria-busy',String(on))
+  modes.forEach(b=>b.setAttribute('aria-busy',String(on && b.dataset.mode===button.dataset.mode)))
+  labels.forEach(el=>{el.hidden=!on;el.textContent=on?status:''})
+ }
+ busy(false)
+ const delay=setTimeout(()=>busy(true),120)
+ try{
+  if(failedFonts.has(family)){
+   const retry=new FontFace(family,'url("dist/'+family+'.woff2")')
+   await retry.load()
+   document.fonts.add(retry)
+   failedFonts.delete(family)
+  }else if(!readyFonts.has(family) && !(await document.fonts.load('24px '+family,'درست')).length)throw Error()
+  readyFonts.add(family)
+ }catch{
+  failedFonts.add(family)
+  if(request!==modeRequest)return
+  error.hidden=false
+  $('#font-error span').textContent=highlight?'قلم زمینهٔ رنگی بارگیری نشد.':'قلم زیرخط بارگیری نشد.'
+  $('#font-error button').onclick=()=>chooseMode(button)
+  if(!editor.dataset.ready)toggle.disabled=true
+  if(button.closest('.screen'))button.closest('.screen').append(error)
+  else $('#play').prepend(error)
+  return
+ }finally{
+  clearTimeout(delay)
+  if(request===modeRequest)busy(false)
  }
  if(request!==modeRequest)return
+ editor.dataset.ready='true'
+ toggle.disabled=false
  message.textContent=hint
  modes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===button.dataset.mode))
  editor.classList.toggle('highlight',highlight)
+ syncSize()
  refreshPreview()
  const src=highlight?'media/dorost-highlight.mp4':'media/dorost.mp4'
- if(film.getAttribute('src')===src&&!film.error)return
+ if(film.getAttribute('src')===src)return
  const resume=!film.paused
  const position=film.ended?0:film.currentTime
  film.pause()
@@ -633,7 +695,9 @@ modes.forEach(button=>button.onclick=async()=>{
  },{once:true})
  film.src=src
  film.load()
-})
+ updateFilm()
+}
+modes.forEach(button=>button.onclick=()=>chooseMode(button))
 function fitSample(){
  if(select.selectedIndex===samples.length-1)return
  editor.style.height='auto'
@@ -690,6 +754,7 @@ const cssCopy=$('#cssCopy')
 let timer
 cssCopy.onclick=async()=>{
  const code=$('.snippet code')
+ cssCopy.querySelector('span').textContent='در حال کپی…'
  let ok=false
  try{await navigator.clipboard.writeText(code.textContent);ok=true}
  catch{
@@ -707,19 +772,78 @@ cssCopy.onclick=async()=>{
  },2200)
 }
 $('#copy').onclick=async()=>{
+ message.textContent='در حال کپی…'
  try{await navigator.clipboard.writeText(editor.value);message.textContent='متن کپی شد.'}
  catch{editor.select();message.textContent=document.execCommand('copy')?'متن کپی شد.':'متن انتخاب شد. آن را کپی کنید.'}
 }
 
-function fontError(){
- $('#font-error').hidden=false
- $('.switch input').disabled=true
- $('.switch input').checked=false
+chooseMode(modes[0])
+
+// Preserve ordinary links for local files, modifier clicks and browsers without streams.
+if(location.protocol.startsWith('http') && window.ReadableStream && window.fetch){
+ for(const link of document.querySelectorAll('a[download]')){
+  const feedback=document.createElement('span')
+  feedback.className='transfer'
+  feedback.setAttribute('role','status')
+  link.after(feedback)
+  link.addEventListener('click',async event=>{
+   if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return
+   event.preventDefault()
+   if(link.getAttribute('aria-busy')==='true')return
+   link.setAttribute('aria-busy','true')
+   feedback.classList.add('busy')
+   feedback.textContent='در حال دریافت…'
+   const controller=new AbortController()
+   let timeout
+   function watchdog(){
+    clearTimeout(timeout)
+    timeout=setTimeout(()=>controller.abort(),45000)
+   }
+   try{
+    watchdog()
+    const response=await fetch(link.href,{signal:controller.signal})
+    if(!response.ok)throw Error()
+    const reader=response.body.getReader()
+    const total=Number(response.headers.get('content-length'))
+    const progress=document.createElement('progress')
+    progress.setAttribute('aria-label','پیشرفت دریافت فایل')
+    if(total>0){
+     progress.max=total
+     feedback.append(progress)
+    }
+    const chunks=[]
+    let length=0
+    while(true){
+     const {value,done}=await reader.read()
+     if(done)break
+     watchdog()
+     chunks.push(value)
+     length+=value.length
+     progress.value=length
+    }
+    if(!length)throw Error()
+    const save=document.createElement('a')
+    save.href=URL.createObjectURL(new Blob(chunks,{type:response.headers.get('content-type')||'application/octet-stream'}))
+    save.download=link.href.split('/').pop()
+    document.body.append(save)
+    save.click()
+    save.remove()
+    setTimeout(()=>URL.revokeObjectURL(save.href),60000)
+    feedback.textContent='فایل دریافت شد.'
+   }catch{
+    feedback.textContent='دریافت ناموفق بود. '
+    const direct=link.cloneNode(false)
+    direct.removeAttribute('aria-busy')
+    direct.className=''
+    direct.textContent='دریافت مستقیم'
+    feedback.append(direct)
+   }finally{
+    clearTimeout(timeout)
+    feedback.classList.remove('busy')
+    link.removeAttribute('aria-busy')
+   }
+  })
+ }
 }
-if(document.fonts)document.fonts.load('24px DorostUnderline','درست').then(faces=>{
- if(!faces.length)fontError()
- else syncSize()
-}).catch(fontError)
-else fontError()
 </script>
 </html>
