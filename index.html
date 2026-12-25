@@ -72,9 +72,12 @@ svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:r
 .switch input:checked{background:var(--accent)}
 .switch input:checked::before{transform:translateX(15px)}
 textarea{display:block;width:100%;text-align:center;font-size:clamp(24px,3.8vw,46px);line-height:2.1;padding:32px 20px;resize:vertical;font-feature-settings:"calt" 1;caret-color:var(--accent)}
-textarea.highlight{font-family:DorostHighlight,DorostUnderline,sans-serif}
+textarea.highlight,textarea.highlight~#corrected,body:has(textarea.highlight) .example{font-family:DorostHighlight,DorostUnderline,sans-serif}
 textarea:focus-visible{outline-offset:-3px;outline-color:#184fcc40}
 #play:has(input:not(:checked)) textarea{font-feature-settings:"calt" 0}
+#compare{margin:-8px auto 14px;color:var(--accent);font-size:14px}
+#compare:not([hidden]){display:block}
+#corrected{white-space:pre-wrap;text-align:center;color:var(--ink);line-height:2.1;padding:0 8px 18px;font-feature-settings:"calt" 1}
 .legend{justify-content:center;gap:32px;border-top:1px solid var(--line)}
 .legend button{display:flex;align-items:center;gap:8px;min-height:36px}
 .legend button::before{content:"";background:var(--tone);width:9px;height:9px;border-radius:50%}
@@ -99,9 +102,9 @@ time{font-size:12px}
 .features a{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink);padding:15px 0}
 .features a:hover,.file:hover{color:var(--accent)}
 .features .row:first-child{font-weight:600;font-size:16px}
-.example{font-size:19px;font-weight:600}
+.example{font-size:19px;font-weight:400;font-feature-settings:"calt" 1;white-space:nowrap}
 .example span,.file small{color:var(--muted)}
-.example span{font-weight:400;padding-inline-end:14px;border-inline-end:1px solid var(--line);line-height:1.35}
+.example span{font-weight:400;padding-inline-end:14px;border-inline-end:1px solid var(--line);line-height:1.7}
 #accuracy{align-items:center}
 .metric b{color:var(--accent);font-size:clamp(56px,6vw,76px);line-height:1.3}
 .overall p,#download p,#story p{margin:8px 0 14px}
@@ -204,8 +207,11 @@ footer a{color:inherit}
     <button id="copy" title="کپی متن" aria-label="کپی متن"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button>
    </div>
   </div>
-  <textarea autocomplete="off" aria-label="متن آزمایشی" rows="2" spellcheck="false" autocorrect="off" placeholder="متن خودتان را اینجا بنویسید…">سلام،امروز تلوزیون میبینم.
-این فیلم خیلی جالبِ!</textarea>
+  <textarea autocomplete="off" aria-label="متن آزمایشی" rows="2" spellcheck="false" autocorrect="off" placeholder="متن خودتان را اینجا بنویسید…">سارا،داری تلوزیون میبینی؟
+آره، فیلمش خیلی جالبِ!</textarea>
+  <button id="compare" aria-controls="corrected" aria-expanded="false" hidden>نمایش متن درست</button>
+  <p id="corrected" hidden>سارا، داری تلویزیون می‌بینی؟
+آره، فیلمش خیلی جالبه!</p>
  <div class="legend" role="group" aria-label="راهنمای رنگ‌ها و انتخاب نمونه">
   <button data-sample="2" aria-pressed="false" aria-label="املا و حروف فارسی، قرمز" title="نمونهٔ غلط املایی">املا و حروف فارسی</button>
   <button data-sample="1" aria-pressed="false" aria-label="فاصله و نیم‌فاصله، فیروزه‌ای" title="نمونهٔ فاصله و نیم‌فاصله">فاصله و نیم‌فاصله</button>
@@ -223,26 +229,26 @@ footer a{color:inherit}
   <video preload="metadata" controls playsinline muted aria-describedby="film-text" poster="media/poster.jpg" src="media/dorost.mp4" aria-label="داستان بادبادک و شش قابلیت قلم درست"></video>
   <span hidden class="loading" role="status" id="film-loading">در حال بارگیری فیلم…</span>
   <p hidden id="film-error" role="status">فیلم بارگیری نشد. <button>تلاش دوباره</button> · <a href="media/dorost.mp4" download>دریافت فیلم</a></p>
-  <figcaption hidden id="film-text">باد پردهٔ اتاقِ من را تکان داد. روی تپه بادبادک را هوا کردم. یک لحظه نخ از دستم رها شد. باد آن را با خود می‌برد. بالا، بالاتر!
+  <figcaption hidden id="film-text">باد پردهٔ اتاقِ من را تکان داد. روی تپه بادبادک را هوا کردم. یک لحظه نخ از دستم رها شد.
     گفتی: «تا غروب پیدایش می‌کنم.» تا غروب یک ساعت مانده بود. با بادبادکم برگشتی، درست سرِ وقت.
-    قلم «درست» در هر سطر یک خطا را نشان می‌دهد. مثلاً در «تا غروب یکساعت مانده بود.» فاصلهٔ بین «یک» و «ساعت» جا افتاده است.
-    در پایان، بادبادک لب پنجره است. «سرِ وقت» محو می‌شود و «درست» می‌ماند.</figcaption>
+    قلم «درست» هر بار یک خطا را نشان می‌دهد. مثلاً در «تا غروب یکساعت مانده بود.» فاصلهٔ بین «یک» و «ساعت» جا افتاده است.
+    در پایان، بادبادک لب پنجره است. بقیهٔ جمله محو می‌شود و «درست» می‌ماند.</figcaption>
   <div class="bar" hidden>
    <button id="toggle" aria-label="پخش"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l13-8Z"/></svg></button>
-   <input type="range" min="0" max="50" step=".1" value="0" aria-label="زمان فیلم">
-   <time>0:00 / 0:50</time>
+   <input type="range" min="0" max="42" step=".1" value="0" aria-label="زمان فیلم">
+   <time>0:00 / 0:42</time>
    <button id="full" aria-label="تمام‌صفحه"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
   </div>
  </figure>
  <div class="mode" role="group" aria-label="شیوهٔ نمایش هشدارها"><button aria-pressed="true" data-mode="line">زیرخط</button><button aria-pressed="false" data-mode="highlight">زمینهٔ رنگی</button><span hidden class="loading" role="status"></span></div>
   </div>
   <div><h2>نمونه‌ها را امتحان کنید</h2><ul class="features">
-   <li><a href="#play" data-demo="1"><span class="row">نیم‌فاصله</span><span class="example row"><span>می خواهم</span>می‌خواهم</span></a></li>
-   <li><a href="#play" data-demo="2"><span class="row">املا</span><span class="example row"><span>تلوزیون</span>تلویزیون</span></a></li>
-   <li><a href="#play" data-demo="3"><span class="row">نشانه‌گذاری</span><span class="example row"><span>سلام ، دنیا</span>سلام، دنیا</span></a></li>
-   <li><a href="#play" data-demo="4"><span class="row">هکسره</span><span class="example row"><span>پیرهن بزرگه من</span>پیرهن بزرگِ من</span></a></li>
-   <li><a href="#play" data-demo="5"><span class="row">فاصله‌گذاری</span><span class="example row"><span>یکساعت</span>یک ساعت</span></a></li>
-   <li><a href="#play" data-demo="6"><span class="row">حروف فارسی</span><span class="example row"><span>كتاب علي</span>کتاب علی</span></a></li>
+   <li><a href="#play" data-demo="1" data-sentence="{} کتاب بخوانم."><span class="row">نیم‌فاصله</span><span class="example row"><span>میخواهم</span>می‌خواهم</span></a></li>
+   <li><a href="#play" data-demo="2" data-sentence="{} روشن است."><span class="row">املا</span><span class="example row"><span>تلوزیون</span>تلویزیون</span></a></li>
+   <li><a href="#play" data-demo="3" data-sentence="{}"><span class="row">نشانه‌گذاری</span><span class="example row"><span>سلام،سارا!</span>سلام، سارا!</span></a></li>
+   <li><a href="#play" data-demo="4" data-sentence="پنجرهٔ {} باز است."><span class="row">هکسره</span><span class="example row"><span>اتاقه من</span>اتاقِ من</span></a></li>
+   <li><a href="#play" data-demo="5" data-sentence="{} وقت داریم."><span class="row">فاصله‌گذاری</span><span class="example row"><span>یکساعت</span>یک ساعت</span></a></li>
+   <li><a href="#play" data-demo="6" data-sentence="{} را هوا کردم."><span class="row">حروف فارسی</span><span class="example row"><span>بادبادك</span>بادبادک</span></a></li>
   </ul></div>
  </div>
 </section>
@@ -336,7 +342,25 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObser
  film.addEventListener('play',()=>observer.disconnect(),{once:true})
 }
 const editor=$('textarea'),select=$('select'),message=$('#feedback')
-const samples=[editor.value,'میخواهم کتاب ها را بخوانم.\nمی‌خواهم کتاب‌ها را بخوانم.','تلوزیون روشن است.\nتلویزیون روشن است.','سلام،دنیا!\nسلام، دنیا!','پیرهن بزرگه من. اون خیلی باهوشِ!\nپیرهن بزرگِ من. اون خیلی باهوشه!','یکساعت مانده است.\nیک ساعت مانده است.','كتاب علي\nکتاب علی','']
+const examples=[...document.querySelectorAll('[data-demo]')]
+const samples=[editor.value,...examples.map(link=>{
+ const pair=link.querySelector('.example')
+ return [pair.firstElementChild.textContent,pair.lastChild.textContent]
+  .map(text=>link.dataset.sentence.replace('{}',text)).join('\n')
+}),'']
+const compare=$('#compare'),corrected=$('#corrected')
+function resetComparison(){
+ compare.hidden=select.selectedIndex!==0 || editor.value!==samples[0]
+ corrected.hidden=true
+ compare.setAttribute('aria-expanded','false')
+ compare.textContent='نمایش متن درست'
+}
+compare.onclick=()=>{
+ corrected.hidden=!corrected.hidden
+ compare.setAttribute('aria-expanded',String(!corrected.hidden))
+ compare.textContent=corrected.hidden?'نمایش متن درست':'پنهان کردن متن درست'
+}
+resetComparison()
 const drafts=samples.slice()
 const motionOK=matchMedia('(prefers-reduced-motion:no-preference)')
 function refreshPreview(){
@@ -420,6 +444,7 @@ function fitSample(){
 let size
 function syncSize(){
  size=Math.round(parseFloat(getComputedStyle(editor).fontSize))
+ corrected.style.fontSize=size+'px'
  $('#size').textContent=size+' px'
  $('#grow').disabled=size===60
  $('#shrink').disabled=size===16
@@ -435,7 +460,7 @@ function resize(delta){
 syncSize()
 $('#grow').onclick=()=>resize(2)
 $('#shrink').onclick=()=>resize(-2)
-editor.oninput=()=>{drafts[select.selectedIndex]=editor.value;message.textContent=''}
+editor.oninput=()=>{resetComparison();drafts[select.selectedIndex]=editor.value;message.textContent=''}
 const legend=document.querySelectorAll('[data-sample]')
 const category=[0,1,2,3,4,1,2]
 legend.forEach(button=>button.onclick=()=>{
@@ -446,6 +471,7 @@ legend.forEach(button=>button.onclick=()=>{
 select.onchange=()=>{
  legend.forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.sample)===category[select.selectedIndex]))
  editor.value=drafts[select.selectedIndex]
+ resetComparison()
  refreshPreview()
  editor.style.height=""
  fitSample()
@@ -455,7 +481,7 @@ select.onchange=()=>{
  if($('#reset').disabled)editor.focus({preventScroll:true})
 }
 $('#reset').onclick=()=>{drafts[select.selectedIndex]=samples[select.selectedIndex];select.onchange()}
-document.querySelectorAll('[data-demo]').forEach(link=>link.onclick=()=>{
+examples.forEach(link=>link.onclick=()=>{
  const i=Number(link.dataset.demo)
  select.selectedIndex=i
  select.onchange()
