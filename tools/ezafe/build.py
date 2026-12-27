@@ -5,7 +5,9 @@
 
 The rules warn (purple) on the last letter of
   1. «پنجره‌ی باز» and «پنجره ی باز»: any word with final heh and a separate yeh
-  2. «پنجره باز»: a word from `heads` before a word from `modifiers`
+  2. «پنجره باز», «پارو بلند», «نما زیبا», «کتاب‌ها جدید»: a word from `heads`, or any plural with ها,
+     before a word from `modifiers`. A verb after an adjective stops the warning («پنجره باز است»).
+     The rarer adjectives count only before «را».
   3. «جلو بیمارستان»: جلو, پهلو, روبرو, روبه‌رو before a word from `places`
 
 The source of the released GSUB is not public and its offsets are near the 16-bit limit. Thus we do not
@@ -25,8 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, '..', '..', 'dist')
 WORDS = json.load(open(os.path.join(HERE, 'words.json'), encoding='utf-8'))
 FRONT = ['جلو', 'پهلو', 'روبرو', 'روبه‌رو']
-OPEN = ['باز', 'بسته']  # modifiers, but «باز هم» is an adverb
-VERB, MOD = 'edge96', 'edge64'
+OPEN = ['باز', 'بسته', 'پر']  # modifiers, but «باز هم» is an adverb
+VERB, MOD, RA = 'edge96', 'edge64', 'edge32'
 # Of the marks, skip only fatha, kasra and so on (GDEF class 1), as the other rules of the font do.
 FLAG = 0x100
 LETTERS = [chr(c) for c in range(0x620, 0x64B)] + list('پچژکگیۀەہۂٱ')
@@ -183,7 +185,7 @@ def rules(font, blob):
 
     cmap = font.getBestCmap()
     space, zwnj = gid[cmap[0x20]], gid[cmap[0x200C]]
-    marks = {s: {gid[n]: gid[n + '.' + s] for n in names if n + '.' + s in gid} for s in (VERB, MOD)}
+    marks = {s: {gid[n]: gid[n + '.' + s] for n in names if n + '.' + s in gid} for s in (VERB, MOD, RA)}
     # Every form of every letter. Forms of ZWNJ do not exist; it also continues a word.
     letters = {g for g in marks[MOD]} | {gid[cmap[ord(c)]] for c in LETTERS if ord(c) in cmap}
     letters |= {gid[n] for n in names if n.endswith('.warn') or '.warn.' in n or n.endswith('.wave')}
@@ -199,10 +201,10 @@ def rules(font, blob):
         in_calt.append(calt)
         return base + len(lookups) - 1
 
-    to_verb, to_mod = (add(single(marks[s]), False) for s in (VERB, MOD))
+    to_verb, to_mod, to_ra = (add(single(marks[s]), False) for s in (VERB, MOD, RA))
     restore = {v: k for s in marks for k, v in marks[s].items()}
 
-    def full_words(words, act, blockers=lambda w: []):
+    def full_words(words, act, blockers=lambda w: [], ahead=lambda w: []):
         """Rules for complete words. The longest are first."""
         out = []
         for w, seq in sorted(((w, shape(w)) for w in words), key=lambda x: (-len(x[1]), x[0])):
@@ -210,7 +212,7 @@ def rules(font, blob):
             assert all(seq) and gid['.notdef'] not in seq[0], w
             out.append((seq, [1], []))
             out += [(seq, la, []) for la in blockers(w)]
-            out.append((seq, [], [(0, act)]))
+            out.append((seq, ahead(w), [(0, act)]))
         return out
 
     heh = [g for n in ('uni0647', 'uniFEEA') for g in forms(n)]
@@ -235,7 +237,7 @@ def rules(font, blob):
     for w in ('این', 'آن'):
         subs.append(chain3([*shape(w), [space]], hame, [], [(0, to_verb)]))
     for w in OPEN:
-        for x in ('هم ', 'شدن', 'کردن', 'بودن', 'ماندن', 'نگه'):
+        for x in ('هم ', 'از ', 'شدن', 'کردن', 'بودن', 'ماندن', 'نگه'):
             subs.append(chain3([[space]], shape(w), [[space], *shape(x)], [(0, to_verb)]))
     add((6, subs))
     # 2b. mark the verbs
@@ -244,7 +246,8 @@ def rules(font, blob):
     verbs = [w for w in WORDS['verbs'] if not w.startswith(('می‌', 'نمی‌'))]
     add(chain2(full_words(verbs, to_verb) + prefixes, inside, inside))
 
-    after = {**inside, space: 2, **{v: 3 for v in marks[VERB].values()}, **{v: 4 for v in marks[MOD].values()}}
+    after = {**inside, space: 2, **{v: 3 for v in marks[VERB].values()}, **{v: 4 for v in marks[MOD].values()},
+             **{v: 5 for v in marks[RA].values()}}
     clean = single(restore)
     # A head can be a modifier too («در خانه ما»), and then its first letter has a mark.
     marked = lambda w: [tuple(s) + tuple(marks[MOD][g] for g in s if g in marks[MOD]) for s in shape(w)]
@@ -257,13 +260,24 @@ def rules(font, blob):
     add(chain2(front, inside, after))
     add(clean_mod)
 
-    # 2c. mark the modifiers, then warn on the word before
+    # 2c. mark «را», then the modifiers, then warn on the word before
+    add(chain2(full_words(['را'], to_ra), inside, after))
     free = set(WORDS['modifiers'])
     mods = free | set(WORDS['modifiers_no_verb']) | set(OPEN)
-    add(chain2(full_words(mods, to_mod, lambda w: [] if w in free else [[2, 3]]), inside, after))
-    heh_warn = add(single(warn(heh)), False)
+    rare = set(WORDS['modifiers_before_ra']) - mods
+    add(chain2(full_words(mods | rare, to_mod, lambda w: [] if w in free | rare else [[2, 3]],
+                          lambda w: [2, 5] if w in rare else []), inside, after))
+    alef = [g for g in marks[MOD] if names[g].split('.')[0] in ('uni0627', 'uniFE8D', 'uniFE8E')]
+    lam_alef = [g for g in marks[MOD] if names[g].split('.')[0] in ('uniFEFB', 'uniFEFC')]
+    end_warn = add(single(warn(heh + waw + alef + lam_alef)), False)
+    # Any plural. First take out the adverbs and pronouns with this ending («تنها», «آنها»).
+    out = [(seq, la, [(len(seq) - 1, to_verb)] if act else []) for seq, la, act in full_words(WORDS['not_ha'], to_verb)]
+    add(chain2(out, inside, inside))
+    ha = [list(s) for s in shape('ها')]
+    ha[0] += forms('uniFEEC')
+    add((6, [chain3([stop], ha, [[space], sorted(marks[MOD].values())], [(1, end_warn)])]))
     heads = sorted((marked(w) for w in WORDS['heads']), key=len, reverse=True)
-    add(chain2([(q, [2, 4], [(len(q) - 1, heh_warn)]) for q in heads], inside, after))
+    add(chain2([(q, [2, 4], [(len(q) - 1, end_warn)]) for q in heads], inside, after))
     add(clean)
     return lookups, in_calt
 

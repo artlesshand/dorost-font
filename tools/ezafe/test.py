@@ -14,7 +14,10 @@ CASES = '''پنجر[ه] باز|پنجر[ه] [ی] باز|پنجر[ه]‌[ی] با
 پنجره باز می‌شود|پنجر[ه] باز، در بسته|پنجر[ه] باز.|جل[و] بیمارستان|جلوی بیمارستان|جلو رفت|جلو آمد|از جل[و] خانه رد شد
 خان[ه] ما|خانهٔ ما|خانه را|خانه است|به ما|که من|خانه‌ها|خانه‌های ما|خانه‌ای بزرگ|بچه‌ها|این همه مردم|هم[ه] مردم
 خانه باز هم خالی بود|پنجر[هِ] باز|کلاه من|دانشگاه تهران|راه من|او راه من را دید|مدرس[ه] ما|بچه من‌من کرد
-سینه‌خیز|ه ی|اجازه باز شدن|در خان[ه] ما|به ویژه ایران|سه‌شنبه ساختمان|پنجره یک|پنجره یخ زد|پنجره‌یی|گزینه یک|پهل[و] پنجره|روبه‌ر[و] مدرسه|پیرو مدرسه|قهو[ه] تلخ'''
+سینه‌خیز|ه ی|اجازه باز شدن|در خان[ه] ما|به ویژه ایران|سه‌شنبه ساختمان|پنجره یک|پنجره یخ زد|پنجره‌یی|گزینه یک|پهل[و] پنجره|روبه‌ر[و] مدرسه|پیرو مدرسه|قهو[ه] تلخ|سیل[و] پر|سیلوی پر|سیلو پر است|سیلو پر از گندم
+خان[ه] فرهاد|خانهٔ فرهاد|پار[و] بلند|پاروی بلند|نم[ا] زیبا|نمای زیبا|نما زیبا است|نما زیبا شد|دعو[ا] مفصل|دعوا مفصل بود
+کتاب‌ه[ا] جدید|کتاب‌های جدید|کتابه[ا] جدید را خواندم|کتاب‌ها جدید هستند|آنها جدید|تنها فرهاد|گاو بزرگ|اما بزرگ|دانشج[و] ممتاز
+قهو[ه] خوب را|قهو[ه] خوب|قهوه خوب بود|کتاب‌ه[ا] من|هوا سرد شد|هوا امروز سرد است|چاق[و] تیز را بردار|غذ[ا] خوشمزه مادرم|هوا سرد می‌شود|غذ[ا] گرم را خوردم|غذا گرم شد|گروه بزرگ|خاله مریم|راه بلند'''
 
 
 def load(data):
@@ -67,13 +70,14 @@ def corpus(f):
     """Held-out text: precision and recall, no other change against 3.804, and shaping time."""
     import time
     sys.path.insert(0, HERE)
-    import learn
+    import json, learn
+    heads = {w for w in json.load(open(os.path.join(HERE, 'words.json')))['heads'] if w[-1] != 'ه'}
     new = load(open(os.path.join(DIST, FILES[0]), 'rb').read())
     old = load(zipfile.ZipFile(os.path.join(DIST, 'Dorost-3.804.zip')).read(FILES[0]))
-    tp = fp = fn = changed = 0
-    wrong, t = [], [0, 0]
+    changed, wrong, t, n = 0, [], [0, 0], {k: [0, 0, 0] for k in ('ه', 'ا', 'و', 'ها')}
     for s in learn.sentences(f):
-        s = [w for w in s if w[0]]
+        s = learn.drop_ye([w for w in s if w[0]], heads)
+        s = [(w[:-1], *r) if r[1] and w.endswith('های') else (w, *r) for w, *r in s]
         text, ends = '', {}
         for w, p, e, _ in s:
             text += '' if p == 'PUNCT' or not text else ' '
@@ -88,14 +92,15 @@ def corpus(f):
                               for i, q in zip(x.glyph_infos, x.glyph_positions)]
         changed += strip(a, old[1]) != strip(b, new[1])
         for i, (w, e) in ends.items():
-            if w[-1] != 'ه' or len(w) < 3 or i in was:
+            if w[-1] not in 'هاو' or len(w) < 3 or i in was:
                 continue
-            tp += i in got and e
-            fn += i not in got and e
+            c = n['ها' if w.endswith('ها') else w[-1]]
+            c[0] += bool(i in got and e)
+            c[2] += bool(i not in got and e)
             if i in got and not e:
-                fp += 1
+                c[1] += 1
                 wrong.append(text[max(0, i - 15):i + 25])
-    return tp, fp, fn, changed, t, wrong
+    return n, changed, t, wrong
 
 
 if __name__ == '__main__':
@@ -106,9 +111,11 @@ if __name__ == '__main__':
             print(r)
         c = [x.result() for x in c]
     if c:
-        tp, fp, fn, changed = (sum(x[i] for x in c) for i in range(4))
-        print('\n'.join(w for x in c for w in x[5]))
-        print('precision %.3f recall %.3f (tp %d, fp %d, fn %d), other glyph changes: %d, time %.2fs -> %.2fs' % (
-            tp / (tp + fp), tp / (tp + fn), tp, fp, fn, changed, *(sum(x[4][i] for x in c) for i in (0, 1))))
+        print('\n'.join(w for x in c for w in x[3]))
+        for k in c[0][0]:
+            tp, fp, fn = (sum(x[0][k][i] for x in c) for i in range(3))
+            print('%s: precision %.3f recall %.3f (tp %d, fp %d, fn %d)' % (k, tp / (tp + fp), tp / (tp + fn), tp, fp, fn))
+        print('other glyph changes: %d, time %.2fs -> %.2fs' % (
+            sum(x[1] for x in c), *(sum(x[2][i] for x in c) for i in (0, 1))))
     print('FAILED' if failed else 'all cases pass')
     sys.exit(bool(failed))
