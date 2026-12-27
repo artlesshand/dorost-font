@@ -18,8 +18,8 @@
 <meta name="description" content="با قلم درست، خطاهای رایج املایی، هکسره، نیم‌فاصله و نشانه‌گذاری را هنگام نوشتن ببینید.">
 
 <style>
-@font-face{font-family:DorostUnderline;src:url(dist/DorostUnderline.woff2);font-display:swap}
-@font-face{font-family:DorostHighlight;src:url(dist/DorostHighlight.woff2);font-display:swap}
+@font-face{font-family:DorostUnderline;src:url(dist/DorostUnderline.woff2?v=3.708);font-display:swap}
+@font-face{font-family:DorostHighlight;src:url(dist/DorostHighlight.woff2?v=3.708);font-display:swap}
 :root{--ink:#0f172a;--muted:#475569;--accent:#1d4ed8;--accent-hover:#1e40af;--wash:rgba(29,78,216,.08);--line:rgba(15,23,42,.12);--bg:#f2f5f8;scroll-padding:24px}
 *{box-sizing:border-box}
 body{margin:auto;max-width:1160px;padding:0 clamp(18px,4vw,48px);background:var(--bg);font:17px/1.9 DorostUnderline,Tahoma,sans-serif;font-feature-settings:"calt" 0;color:var(--ink)}
@@ -73,6 +73,8 @@ svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:r
 .switch input:checked::before{transform:translateX(15px)}
 textarea{display:block;width:100%;text-align:center;font-size:clamp(24px,3.8vw,46px);line-height:2.1;padding:32px 20px;resize:vertical;font-feature-settings:"calt" 1;caret-color:var(--accent)}
 textarea.highlight,textarea.highlight~#corrected,body:has(textarea.highlight) .example{font-family:DorostHighlight,DorostUnderline,sans-serif}
+/* WebKit can split pre-wrapped text into separate shaping runs at spaces. */
+textarea.flow{white-space:pre-line}
 textarea:focus-visible{outline-offset:-3px;outline-color:#184fcc40}
 #play:has(input:not(:checked)) textarea{font-feature-settings:"calt" 0}
 #compare{margin:-8px auto 14px;color:var(--accent);font-size:14px}
@@ -269,7 +271,7 @@ footer a{color:inherit}
  <div class="files">
  <a class="primary" download href="dist/Dorost-3.7.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg>دریافت بستهٔ کامل <bdi>ZIP</bdi></a>
  <div><h3>مک و ویندوز</h3><a class="file" download href="dist/DorostUnderline.ttf">زیرخط<small dir="ltr">TTF · 13.02 MB</small></a><a class="file" download href="dist/DorostHighlight.ttf">زمینهٔ رنگی<small dir="ltr">TTF · 13.19 MB</small></a></div>
- <div><h3>وب‌سایت</h3><a class="file" download href="dist/DorostUnderline.woff2">زیرخط<small dir="ltr">WOFF2 · 2.12 MB</small></a><a class="file" download href="dist/DorostHighlight.woff2">زمینهٔ رنگی<small dir="ltr">WOFF2 · 2.13 MB</small></a></div>
+ <div><h3>وب‌سایت</h3><a class="file" download href="dist/DorostUnderline.woff2">زیرخط<small dir="ltr">WOFF2 · 2.12 MB</small></a><a class="file" download href="dist/DorostHighlight.woff2">زمینهٔ رنگی<small dir="ltr">WOFF2 · 2.15 MB</small></a></div>
  </div>
 </section>
 <section id="story">
@@ -279,7 +281,7 @@ footer a{color:inherit}
  <a href="https://www.linkedin.com/in/artless/">فرزان بالکانی</a></div>
 </section>
 </main>
-<footer><bdi>Dorost 3.707</bdi><a href="NOTICES.txt">منابع و مجوزها</a></footer>
+<footer><bdi>Dorost 3.708</bdi><a href="NOTICES.txt">منابع و مجوزها</a></footer>
 <script>
 const $=s=>document.querySelector(s)
 const film=$('video'),seek=$('.bar input'),bar=$('.bar')
@@ -387,7 +389,7 @@ async function chooseMode(button){
  const delay=setTimeout(()=>busy(true),120)
  try{
   if(failedFonts.has(family)){
-   const retry=new FontFace(family,'url("dist/'+family+'.woff2")')
+   const retry=new FontFace(family,'url("dist/'+family+'.woff2?v=3.708")')
    await retry.load()
    document.fonts.add(retry)
    failedFonts.delete(family)
@@ -436,7 +438,13 @@ async function chooseMode(button){
  updateFilm()
 }
 modes.forEach(button=>button.onclick=()=>chooseMode(button))
+function syncWhitespace(){
+ // Preserve tabs, indentation, repeated spaces and the trailing space as
+ // someone types. Only layout changes. Dorost supplies all diagnostics.
+ editor.classList.toggle('flow',!/(?:^ | $| {2}|\t)/m.test(editor.value))
+}
 function fitSample(){
+ syncWhitespace()
  if(select.selectedIndex===samples.length-1)return
  editor.style.height='auto'
  editor.style.height=Math.min(560,editor.scrollHeight)+'px'
@@ -460,7 +468,9 @@ function resize(delta){
 syncSize()
 $('#grow').onclick=()=>resize(2)
 $('#shrink').onclick=()=>resize(-2)
-editor.oninput=()=>{resetComparison();drafts[select.selectedIndex]=editor.value;message.textContent=''}
+// Keep WebKit from substituting nonbreaking spaces during insertion.
+editor.addEventListener('beforeinput',()=>editor.classList.remove('flow'))
+editor.oninput=()=>{syncWhitespace();resetComparison();drafts[select.selectedIndex]=editor.value;message.textContent=''}
 const legend=document.querySelectorAll('[data-sample]')
 const category=[0,1,2,3,4,1,2]
 legend.forEach(button=>button.onclick=()=>{
