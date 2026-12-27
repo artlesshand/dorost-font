@@ -125,8 +125,10 @@ td,thead th:not(:first-child){text-align:center}td{white-space:nowrap}
 .file{font-size:16px;padding:10px 0;color:var(--accent);gap:6px}
 .file small{font-size:13px}
 .files>div{min-width:0}
-#making{align-items:center}
-#making p+p{margin-top:12px}
+#making{align-items:start}
+#making code{font: .9em ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+#making .trace{font-size:15px;max-width:38ch;margin-top:12px}
+#making .mechanism p+p{margin-top:18px}
 .proof-pair{display:flex;gap:clamp(24px,4vw,48px);margin:22px 0 0}
 .proof-pair dt{font-size:14px;color:var(--muted)}
 .proof-word{margin:0;font-size:clamp(26px,3vw,34px);line-height:2}
@@ -143,7 +145,7 @@ footer a{color:inherit}
 }
 @media(max-width:820px){
  .showcase,#accuracy,#download,#making,#story{display:block}
- .screen,.proof-pair{margin-bottom:24px}
+ .screen,#making .trace{margin-bottom:24px}
  .files,table{margin-top:24px}
  .legend{display:grid;grid-template-columns:auto auto;gap:4px 28px}
  .tools{padding:10px 12px}.tools>.row{gap:5px}
@@ -289,22 +291,23 @@ footer a{color:inherit}
 </section>
 <section id="making" aria-labelledby="making-title">
  <div>
-  <h2 id="making-title">«درست» چطور ساخته شد؟</h2>
+  <h2 id="making-title">داخل فایل قلم چه می‌گذرد؟</h2>
   <dl class="proof-pair">
-   <div><dt>متن اصلی</dt><dd class="proof-word">مینویسم</dd></div>
-   <div><dt>نمایش در «درست»</dt><dd class="proof-word" data-proof>مینویسم</dd></div>
+   <div><dt><code>calt</code> خاموش</dt><dd class="proof-word">مینویسم</dd></div>
+   <div><dt><code>calt</code> روشن</dt><dd class="proof-word" data-proof>مینویسم</dd></div>
   </dl>
+  <p class="trace">در هر دو نمونه، کد یونیکد «م» اول <code>U+0645</code> است. با روشن شدن <code>calt</code>، شناسهٔ شکل این حرف در «درست» از ۱۲۶۶ به ۳۷۲۷ تغییر می‌کند.</p>
  </div>
- <div>
-  <p>پایهٔ «درست» قلم <a href="https://github.com/aminabedi68/Estedad">استعداد</a>، اثر امین عابدی و همکارانش است. برای خوانایی بیشتر، نقطه‌ها کمی بزرگ‌تر شده‌اند و ارقام هم‌عرض‌اند. هر حرف فارسی، علاوه بر شکل معمولی، شکل‌هایی با زیرخط یا زمینهٔ رنگی دارد.</p>
-  <p>برای پیدا کردن الگوهای خطا، توییت‌ها، نظرهای خریداران و ویرایش‌های ویکی‌پدیا را بررسی کردم. بعد این الگوها را به قواعد <bdi>OpenType</bdi> تبدیل کردم و در خود قلم گنجاندم.</p>
-  <p>مثلاً وقتی «می» بدون نیم‌فاصله به «نویسم» می‌چسبد، یکی از این قواعد شکل رنگی حروف را جایگزین شکل معمولی می‌کند. متن اصلی دست‌نخورده می‌ماند. با نوشتن «می‌نویسم» هشدار برداشته می‌شود.</p>
+ <div class="mechanism">
+  <p><strong>ساخت شکل‌های جایگزین.</strong> در فایل قلم، هر شکلِ قابل نمایش یک «گلیف» است. هنگام ساخت «درست»، ابزار <code>fontTools</code> طرح حروف و نشانه‌های هشدار را در جدول <code>glyf</code> ذخیره می‌کند. در جدول <code>hmtx</code>، پهنای گلیف هشدار با پهنای گلیف اصلی برابر است تا جای حروف عوض نشود.</p>
+  <p><strong>انتخاب گلیف هنگام تایپ.</strong> قواعد نگارشی به دستورهای جایگزینی در جدول <code>GSUB</code> تبدیل می‌شوند. وقتی قابلیت <code>calt</code> فعال است، موتور حروف‌چینی برنامه توالی گلیف‌ها را با این قواعد می‌سنجد. مثلاً اگر «می» بدون نیم‌فاصله به «نویسم» بچسبد، گلیف‌های هشدار را برای نمایش انتخاب می‌کند.</p>
+  <p><strong>رسم هشدار.</strong> جدول <code>COLR</code> ترتیب لایه‌ها را مشخص می‌کند و جدول <code>CPAL</code> رنگ و شفافیت آن‌ها را. در نسخهٔ زیرخط، خط روی لایهٔ حروف رسم می‌شود. در نسخهٔ زمینهٔ رنگی، ابتدا زمینه و سپس حروف رسم می‌شوند. وقتی متن را کپی می‌کنید، همان نویسه‌هایی را می‌گیرید که تایپ کرده‌اید.</p>
  </div>
 </section>
 <section id="story">
  <h2>دربارهٔ درست</h2>
  <div><p>«درست» را ساختم تا با عوض کردن قلم، اشتباه‌هایم را در همان ویرایشگر ببینم. ایده‌اش از <a href="https://x.com/michael_chomsky/status/2135554079753711864">توییت مایکل</a> دربارهٔ <a href="https://github.com/context-dot-dev/slopsans"><bdi>Slop Sans</bdi></a> و <a href="https://geist-mono-highlight.vercel.app/#playground"><bdi>Geist Mono Highlight</bdi></a> آمد.</p>
-
+ <p>حروف فارسی «درست» بر پایهٔ قلم <a href="https://github.com/aminabedi68/Estedad">استعداد</a>، اثر امین عابدی و همکارانش، طراحی شده‌اند. نقطه‌ها کمی بزرگ‌تر و ارقام هم‌عرض شده‌اند.</p>
  <a href="https://www.linkedin.com/in/artless/">فرزان بالکانی</a></div>
 </section>
 </main>
