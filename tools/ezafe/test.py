@@ -17,7 +17,7 @@ CASES = '''پنجر[ه] باز|پنجر[ه] [ی] باز|پنجر[ه]‌[ی] با
 سینه‌خیز|ه ی|اجازه باز شدن|در خان[ه] ما|به ویژه ایران|سه‌شنبه ساختمان|پنجره یک|پنجره یخ زد|پنجره‌یی|گزینه یک|پهل[و] پنجره|روبه‌ر[و] مدرسه|پیرو مدرسه|قهو[ه] تلخ|سیل[و] پر|سیلوی پر|سیلو پر است|سیلو پر از گندم
 خان[ه] فرهاد|خانهٔ فرهاد|پار[و] بلند|پاروی بلند|نم[ا] زیبا|نمای زیبا|نما زیبا است|نما زیبا شد|دعو[ا] مفصل|دعوا مفصل بود
 کتاب‌ه[ا] جدید|کتاب‌های جدید|کتابه[ا] جدید را خواندم|کتاب‌ها جدید هستند|آنها جدید|تنها فرهاد|گاو بزرگ|اما بزرگ|دانشج[و] ممتاز
-قهو[ه] خوب را|قهو[ه] خوب|قهوه خوب بود|کتاب‌ه[ا] من|هوا سرد شد|هوا امروز سرد است|چاق[و] تیز را بردار|غذ[ا] خوشمزه مادرم|هوا سرد می‌شود|غذ[ا] گرم را خوردم|غذا گرم شد|گروه بزرگ|خاله مریم|راه بلند'''
+قهو[ه] خوب را|قهو[ه] خوب|قهوه خوب بود|کتاب‌ه[ا] من|کا[لا] ارزان|کالا ارزان است|کالای ارزان|ط[لا] زرد|بچ[ه] لاغر|بچه لاغر شد|هوا سرد شد|هوا امروز سرد است|چاق[و] تیز را بردار|غذ[ا] خوشمزه مادرم|هوا سرد می‌شود|غذ[ا] گرم را خوردم|غذا گرم شد|گروه بزرگ|خاله مریم|راه بلند'''
 
 
 def load(data):
@@ -53,14 +53,14 @@ def check(name):
                 on = c == '['
             else:
                 if on and c not in '\u0650':
-                    want.add(len(text))
+                    want.add(len(text) - (text[-1:] == 'ل' and c == 'ا' and '[لا]' in case))
                 text += c
         got = purple(new, text)
         if text == 'پنجره‌ی':
             want = {4, 6}
         if got != want:
             bad.append((case, sorted(got)))
-        left = [new[1][i.codepoint] for i in shape(new[0], text).glyph_infos if '.edge' in new[1][i.codepoint]]
+        left = [new[1][i.codepoint] for i in shape(new[0], text).glyph_infos if any(x in new[1][i.codepoint] for x in ('.edge', '.start', '.end'))]
         if left:
             bad.append((case, left))
     return name, bad
@@ -94,6 +94,7 @@ def corpus(f):
         for i, (w, e) in ends.items():
             if w[-1] not in 'هاو' or len(w) < 3 or i in was:
                 continue
+            i -= w.endswith('لا')  # one glyph, and its cluster is the lam
             c = n['ها' if w.endswith('ها') else w[-1]]
             c[0] += bool(i in got and e)
             c[2] += bool(i not in got and e)

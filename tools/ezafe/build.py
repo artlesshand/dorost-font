@@ -15,7 +15,7 @@ recompile the table. We put new lookups after the old ones and keep the bytes of
 The .edge32/.edge64/.edge96 glyphs are already in the font as temporary marks. We use them on the first
 letter of a word, and the last lookup changes them back.
 """
-import io, json, os, sys, zipfile
+import copy, io, json, os, zipfile
 from concurrent.futures import ProcessPoolExecutor
 from struct import pack, unpack_from
 
@@ -31,6 +31,7 @@ OPEN = ['باز', 'بسته', 'پر']  # modifiers, but «باز هم» is an ad
 VERB, MOD, RA = 'edge96', 'edge64', 'edge32'
 # Of the marks, skip only fatha, kasra and so on (GDEF class 1), as the other rules of the font do.
 FLAG = 0x100
+LAM_ALEF = ('uniFEFB', 'uniFEFC')
 LETTERS = [chr(c) for c in range(0x620, 0x64B)] + list('پچژکگیۀەہۂٱ')
 
 
@@ -114,6 +115,24 @@ def chain2(rules, back, ahead, limit=60000):
     return 6, out + [table(chunk)]
 
 
+def add_purple_lam_alef(font):
+    """The font has only red and teal warnings for the «لا» glyphs. Copy the red ones and change the color."""
+    text, purple = 0xFFFF, 3  # palette indexes
+    glyf, order = font['glyf'], list(font.getGlyphOrder())
+    font['hmtx'], font['post'], font['GDEF']  # load them with the old glyph order
+    for base in LAM_ALEF:
+        old, new = base + '.warn', base + '.ezafe.warn'
+        order.append(new)
+        font.setGlyphOrder(order)
+        glyf.setGlyphOrder(order)
+        glyf.glyphs[new] = copy.deepcopy(glyf.glyphs[old])
+        font['hmtx'].metrics[new] = font['hmtx'].metrics[old]
+        layers = copy.deepcopy(font['COLR'].ColorLayers[old])
+        for layer in layers:
+            layer.colorID = text if layer.colorID == text else purple
+        font['COLR'].ColorLayers[new] = layers
+
+
 def splice(gsub, lookups, flags):
     """Append lookups to a compiled GSUB. The ones with flags[i] = True also go in calt.
 
@@ -186,6 +205,10 @@ def rules(font, blob):
     cmap = font.getBestCmap()
     space, zwnj = gid[cmap[0x20]], gid[cmap[0x200C]]
     marks = {s: {gid[n]: gid[n + '.' + s] for n in names if n + '.' + s in gid} for s in (VERB, MOD, RA)}
+    # «لا» has no .edge glyphs, but it has .start and .end for the same purpose.
+    for b in LAM_ALEF:
+        marks[MOD][gid[b]] = gid[b + '.start']
+        marks[VERB][gid[b]] = gid[b + '.end']
     # Every form of every letter. Forms of ZWNJ do not exist; it also continues a word.
     letters = {g for g in marks[MOD]} | {gid[cmap[ord(c)]] for c in LETTERS if ord(c) in cmap}
     letters |= {gid[n] for n in names if n.endswith('.warn') or '.warn.' in n or n.endswith('.wave')}
@@ -291,7 +314,7 @@ def build(name):
     with zipfile.ZipFile(os.path.join(DIST, 'Dorost-3.804.zip')) as z:
         src = z.read(name)
     font = TTFont(io.BytesIO(src), recalcTimestamp=False, recalcBBoxes=False)
-    font.getGlyphOrder()
+    add_purple_lam_alef(font)
     blob = src
     if font.flavor:  # HarfBuzz cannot read WOFF2
         plain, out = TTFont(io.BytesIO(src), recalcTimestamp=False, recalcBBoxes=False), io.BytesIO()
