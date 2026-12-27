@@ -1,0 +1,226 @@
+{
+  "sources": {
+    "reviews": 150000,
+    "recall": 120000,
+    "precision": 30000
+  },
+  "3.8": {
+    "spell": {
+      "precision": [
+        99,
+        100
+      ],
+      "recall": [
+        1048,
+        1055
+      ]
+    },
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4958,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        259,
+        272
+      ],
+      "recall": [
+        20359,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        41,
+        41
+      ],
+      "recall": [
+        156,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  },
+  "3.801": {
+    "spell": {
+      "precision": [
+        99,
+        100
+      ],
+      "recall": [
+        1048,
+        1055
+      ]
+    },
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4958,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        259,
+        272
+      ],
+      "recall": [
+        20359,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        41,
+        41
+      ],
+      "recall": [
+        156,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  },
+  "tweets": {
+    "recall_pool": {
+      "lscp5": 145553,
+      "lscp2": 145248,
+      "lscp1": 145488,
+      "lscp3": 145493,
+      "lscp0": 145557,
+      "day29": 51577,
+      "lscp4": 145578,
+      "day28": 59984,
+      "lscp6": 145871,
+      "day27": 61384
+    },
+    "precision_pool": {
+      "spell": 10000,
+      "he": 60000
+    },
+    "labels": "External candidates with AI context review. No independent human tweet labels.",
+    "3.8": {
+      "precision": {
+        "spell": [
+          131,
+          150
+        ],
+        "he": [
+          60,
+          72
+        ]
+      },
+      "recall": {
+        "spell": [
+          3,
+          71
+        ],
+        "swap": [
+          0,
+          35
+        ],
+        "ez": [
+          118,
+          175
+        ],
+        "kasra": [
+          56,
+          58
+        ],
+        "unseen": [
+          3,
+          106
+        ],
+        "he": [
+          174,
+          233
+        ]
+      }
+    },
+    "3.801": {
+      "precision": {
+        "spell": [
+          131,
+          150
+        ],
+        "he": [
+          62,
+          74
+        ]
+      },
+      "recall": {
+        "spell": [
+          3,
+          71
+        ],
+        "swap": [
+          1,
+          35
+        ],
+        "ez": [
+          123,
+          175
+        ],
+        "kasra": [
+          56,
+          58
+        ],
+        "unseen": [
+          4,
+          106
+        ],
+        "he": [
+          179,
+          233
+        ]
+      }
+    }
+  }
+}
