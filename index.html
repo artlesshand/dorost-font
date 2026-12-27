@@ -119,9 +119,9 @@ th,td{padding:11px 0}
 thead,tbody th{font-size:15px}
 thead{color:var(--muted)}
 td,thead th:not(:first-child){text-align:center}td{white-space:nowrap}
-.files{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-.files>.primary,.files>.transfer{grid-column:1/-1}
-.files>.primary{padding:13px 24px;justify-content:center;font-size:18px}.files>.primary bdi{font-size:12px;opacity:.9;border:1px solid #ffffff60;border-radius:6px;padding:1px 6px}
+.files{display:grid;align-self:center;grid-template-columns:1fr 1fr;gap:0 28px}
+.files>.primary{grid-column:1/-1;justify-self:start;width:fit-content;max-width:100%;font-size:16px;line-height:1.9}
+.files>.primary bdi{font-size:12px;opacity:.9;border:1px solid #ffffff60;border-radius:6px;padding:1px 6px}
 .file{font-size:16px;padding:10px 0;color:var(--accent);gap:6px}
 .file small{font-size:13px}
 .files>div{min-width:0}
@@ -186,7 +186,7 @@ footer a{color:inherit}
  .features a{flex-wrap:wrap}.example{font-size:15px}
  .tools>.row:last-child{gap:6px}
  thead,tbody th{font-size:12px}td{font-size:14px}
- .hero h1{font-size:31px}.files>.primary{font-size:16px;padding:11px 18px}.legend{gap:0 9px}
+ .hero h1{font-size:31px}.legend{gap:0 9px}
 }
 @media(prefers-reduced-motion:no-preference){
  :root{scroll-behavior:smooth}
