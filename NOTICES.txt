@@ -20,6 +20,15 @@ The pairs were filtered, deduplicated, adapted and supplemented for Dorost.
 The adapted lexical data is provided under CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
 
+The word lists of the ezafe-ye rules (tools/ezafe/words.json) come from
+UD Persian PerDT · https://github.com/UniversalDependencies/UD_Persian-PerDT
+UD Persian Seraji · https://github.com/UniversalDependencies/UD_Persian-Seraji
+Both are CC BY-SA 4.0. The word tags of rarer words come from the dictionary of
+Hazm · https://github.com/roshan-research/hazm
+Copyright (c) 2013 Alireza Nourian, MIT License.
+The lists were filtered and supplemented, and are
+provided under the same license.
+
 Design inspiration
 Geist Mono Highlight · https://geist-mono-highlight.vercel.app/
 Slop Sans · https://github.com/context-dot-dev/slopsans
