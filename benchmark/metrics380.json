@@ -1,0 +1,157 @@
+{
+  "sources": {
+    "reviews": 150000,
+    "recall": 120000,
+    "precision": 30000
+  },
+  "3.710": {
+    "spell": {
+      "precision": [
+        99,
+        100
+      ],
+      "recall": [
+        1001,
+        1055
+      ]
+    },
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4919,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        257,
+        270
+      ],
+      "recall": [
+        19732,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        41,
+        41
+      ],
+      "recall": [
+        156,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  },
+  "3.8": {
+    "spell": {
+      "precision": [
+        99,
+        100
+      ],
+      "recall": [
+        1048,
+        1055
+      ]
+    },
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4958,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        259,
+        272
+      ],
+      "recall": [
+        20359,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        41,
+        41
+      ],
+      "recall": [
+        156,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  },
+  "changes": {
+    "spell": [
+      0,
+      110
+    ],
+    "half": [
+      0,
+      822
+    ],
+    "join": [
+      0,
+      46
+    ],
+    "punct": [
+      0,
+      0
+    ],
+    "he": [
+      0,
+      0
+    ],
+    "letter": [
+      0,
+      0
+    ]
+  }
+}
