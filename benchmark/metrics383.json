@@ -1,0 +1,218 @@
+{
+  "sources": {
+    "reviews": 150000,
+    "recall": 120000,
+    "precision": 30000
+  },
+  "3.803": {
+    "spell": {
+      "precision": [
+        99,
+        100
+      ],
+      "recall": [
+        1048,
+        1055
+      ]
+    },
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4958,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        259,
+        272
+      ],
+      "recall": [
+        20359,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        41,
+        41
+      ],
+      "recall": [
+        156,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  },
+  "3.802": {
+    "spell": {
+      "precision": [
+        99,
+        100
+      ],
+      "recall": [
+        1048,
+        1055
+      ]
+    },
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4958,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        259,
+        272
+      ],
+      "recall": [
+        20359,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        41,
+        41
+      ],
+      "recall": [
+        156,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  },
+  "tweets": {
+    "recall_sources": {
+      "lscp6": 186664,
+      "lscp5": 187289,
+      "lscp0": 134827,
+      "lscp1": 186845,
+      "lscp2": 187257,
+      "lscp3": 126137
+    },
+    "precision_posts": 10000,
+    "labels": "AI context review with external spelling evidence. No independent human tweet labels.",
+    "3.802": {
+      "recall": {
+        "wiki": [
+          3,
+          49
+        ],
+        "swaps": [
+          11,
+          42
+        ],
+        "missing": [
+          7,
+          48
+        ],
+        "extra": [
+          1,
+          19
+        ],
+        "primary": [
+          14,
+          91
+        ],
+        "supplement": [
+          8,
+          67
+        ]
+      },
+      "precision": [
+        172,
+        200
+      ]
+    },
+    "3.803": {
+      "recall": {
+        "wiki": [
+          3,
+          49
+        ],
+        "swaps": [
+          14,
+          42
+        ],
+        "missing": [
+          7,
+          48
+        ],
+        "extra": [
+          4,
+          19
+        ],
+        "primary": [
+          17,
+          91
+        ],
+        "supplement": [
+          11,
+          67
+        ]
+      },
+      "precision": [
+        172,
+        200
+      ]
+    }
+  },
+  "lam_alef": {
+    "generated": 4575,
+    "previously_detected": 139,
+    "newly_detected": 4409,
+    "protected": 27,
+    "review_screen": 105313,
+    "new_review_alerts": [
+      4,
+      4
+    ]
+  }
+}
