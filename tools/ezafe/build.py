@@ -260,7 +260,7 @@ def rules(font, blob):
     for w in ('این', 'آن'):
         subs.append(chain3([*shape(w), [space]], hame, [], [(0, to_verb)]))
     for w in OPEN:
-        for x in ('هم ', 'از ', 'شدن', 'کردن', 'بودن', 'ماندن', 'نگه'):
+        for x in ('هم ', 'شدن', 'کردن', 'بودن', 'ماندن', 'نگه') + (() if w == 'پر' else ('از ',)):
             subs.append(chain3([[space]], shape(w), [[space], *shape(x)], [(0, to_verb)]))
     add((6, subs))
     # 2b. mark the verbs
@@ -271,6 +271,16 @@ def rules(font, blob):
 
     after = {**inside, space: 2, **{v: 3 for v in marks[VERB].values()}, **{v: 4 for v in marks[MOD].values()},
              **{v: 5 for v in marks[RA].values()}}
+    # Mark «را» first: «سیلو پر از گندم را دیدم» keeps its warning.
+    add(chain2(full_words(['را'], to_ra), inside, after))
+    # «سیلو پر از گندم است»: a verb one or two words after «پر از» makes «پر» a predicate.
+    # ponytail: words of 14 glyphs at most; a longer phrase before the verb keeps its warning.
+    full = [tuple(s) for s in shape('پر از')]
+    sizes = range(1, 15)
+    gaps = [[2] + [1] * a + [2] for a in sizes]
+    gaps += [g + [1] * b + [2] for g in gaps for b in sizes]
+    add(chain2([(full, g + [3], [(0, to_verb)]) for g in gaps], inside, after))
+
     clean = single(restore)
     # A head can be a modifier too («در خانه ما»), and then its first letter has a mark.
     marked = lambda w: [tuple(s) + tuple(marks[MOD][g] for g in s if g in marks[MOD]) for s in shape(w)]
@@ -283,8 +293,7 @@ def rules(font, blob):
     add(chain2(front, inside, after))
     add(clean_mod)
 
-    # 2c. mark «را», then the modifiers, then warn on the word before
-    add(chain2(full_words(['را'], to_ra), inside, after))
+    # 2c. mark the modifiers, then warn on the word before
     free = set(WORDS['modifiers'])
     mods = free | set(WORDS['modifiers_no_verb']) | set(OPEN)
     rare = set(WORDS['modifiers_before_ra']) - mods
