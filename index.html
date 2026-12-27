@@ -73,8 +73,8 @@ svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:r
 .switch input:checked{background:var(--accent)}
 .switch input:checked::before{transform:translateX(15px)}
 textarea{display:block;width:100%;text-align:center;font-size:clamp(24px,3.8vw,46px);line-height:2.1;padding:32px 20px;resize:vertical;font-feature-settings:"calt" 1;caret-color:var(--accent)}
-textarea,#corrected,.example,.proof-word{font-family:DorostUnderline,DorostPreview,Tahoma,sans-serif}
-textarea.highlight,textarea.highlight~#corrected,body:has(textarea.highlight) :is(.example,.proof-word){font-family:DorostHighlight,DorostUnderline,DorostPreview,sans-serif}
+textarea,#corrected,.example,.proof-word[data-proof]{font-family:DorostUnderline,DorostPreview,Tahoma,sans-serif}
+textarea.highlight,textarea.highlight~#corrected,body:has(textarea.highlight) :is(.example,.proof-word[data-proof]){font-family:DorostHighlight,DorostUnderline,DorostPreview,sans-serif}
 /* WebKit can split pre-wrapped text into separate shaping runs at spaces. */
 textarea.flow{white-space:pre-line}
 textarea:focus-visible{outline-offset:-3px;outline-color:#184fcc40}
@@ -132,6 +132,8 @@ td,thead th:not(:first-child){text-align:center}td{white-space:nowrap}
 .proof-pair{display:flex;gap:clamp(24px,4vw,48px);margin:22px 0 0}
 .proof-pair dt{font-size:14px;color:var(--muted)}
 .proof-word{margin:0;font-size:clamp(26px,3vw,34px);line-height:2}
+/* The embedded preview omits calt and color layers, even on iOS. */
+.proof-word:not([data-proof]){font-family:DorostPreview,Tahoma,sans-serif;font-feature-settings:"calt" 0}
 .proof-word[data-proof]{font-feature-settings:"calt" 1}
 #story{font-size:16px}
 #story p:first-child{margin-top:0}
