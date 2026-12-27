@@ -1,0 +1,226 @@
+{
+  "sources": {
+    "tweet": 51920,
+    "review": 8494
+  },
+  "3.709": {
+    "spell": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        256,
+        296
+      ],
+      "strata": {
+        "spell": [
+          241,
+          242
+        ],
+        "rare": [
+          15,
+          54
+        ]
+      }
+    },
+    "join": {
+      "precision": [
+        74,
+        78
+      ],
+      "recall": [
+        836,
+        836
+      ],
+      "strata": {
+        "join": [
+          836,
+          836
+        ]
+      }
+    },
+    "half": {
+      "precision": [
+        122,
+        122
+      ],
+      "recall": [
+        996,
+        1000
+      ],
+      "strata": {
+        "half": [
+          996,
+          1000
+        ]
+      }
+    },
+    "punct": {
+      "precision": [
+        97,
+        100
+      ],
+      "recall": [
+        1000,
+        1000
+      ],
+      "strata": {
+        "punct": [
+          1000,
+          1000
+        ]
+      }
+    },
+    "he": {
+      "precision": [
+        36,
+        83
+      ],
+      "recall": [
+        27,
+        41
+      ],
+      "strata": {
+        "heh": [
+          22,
+          29
+        ],
+        "other_heh": [
+          3,
+          10
+        ],
+        "kasra": [
+          2,
+          2
+        ]
+      }
+    },
+    "letter": {
+      "precision": [
+        95,
+        100
+      ],
+      "recall": [
+        153,
+        153
+      ],
+      "strata": {
+        "letter": [
+          153,
+          153
+        ]
+      }
+    }
+  },
+  "3.710": {
+    "spell": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        264,
+        296
+      ],
+      "strata": {
+        "spell": [
+          242,
+          242
+        ],
+        "rare": [
+          22,
+          54
+        ]
+      }
+    },
+    "join": {
+      "precision": [
+        74,
+        78
+      ],
+      "recall": [
+        836,
+        836
+      ],
+      "strata": {
+        "join": [
+          836,
+          836
+        ]
+      }
+    },
+    "half": {
+      "precision": [
+        122,
+        122
+      ],
+      "recall": [
+        996,
+        1000
+      ],
+      "strata": {
+        "half": [
+          996,
+          1000
+        ]
+      }
+    },
+    "punct": {
+      "precision": [
+        97,
+        100
+      ],
+      "recall": [
+        1000,
+        1000
+      ],
+      "strata": {
+        "punct": [
+          1000,
+          1000
+        ]
+      }
+    },
+    "he": {
+      "precision": [
+        36,
+        44
+      ],
+      "recall": [
+        28,
+        41
+      ],
+      "strata": {
+        "heh": [
+          23,
+          29
+        ],
+        "other_heh": [
+          3,
+          10
+        ],
+        "kasra": [
+          2,
+          2
+        ]
+      }
+    },
+    "letter": {
+      "precision": [
+        95,
+        100
+      ],
+      "recall": [
+        153,
+        153
+      ],
+      "strata": {
+        "letter": [
+          153,
+          153
+        ]
+      }
+    }
+  }
+}
