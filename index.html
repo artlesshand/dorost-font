@@ -62,7 +62,7 @@ section{padding:58px 0;border-top:1px solid var(--line)}
 .tools button,.bar button{display:grid;place-items:center;width:34px;height:36px}
 .tools button:disabled{opacity:.4}
 .tools>.row:last-child{gap:4px}
-#size,time,.file small,footer bdi,.primary bdi{font:14px/1.5 Helvetica,Arial,sans-serif}
+#size,.bar time,.file small,footer bdi,.primary bdi{font:14px/1.5 Helvetica,Arial,sans-serif}
 #size{min-width:42px;text-align:center}
 svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .divider{height:20px;border-inline-start:1px solid var(--line);margin-inline:6px}
@@ -96,7 +96,9 @@ video{display:block;width:100%;cursor:pointer;aspect-ratio:16/9}
 .bar{direction:ltr;gap:9px;background:white;padding:4px 14px;border-top:1px solid var(--line)}
 .bar[hidden]{display:none}
 .bar input{width:0;flex:1;accent-color:var(--accent);cursor:pointer;height:4px}
-time{font-size:12px}
+.bar time{font-size:12px}
+.release{font-size:15px;line-height:1.8}
+.release span{white-space:nowrap}
 #film-error,#film-text,#font-error{padding:14px;font-size:15px}
 .screen .mode{margin-top:12px;margin-bottom:6px}
 .features{list-style:none}
@@ -266,6 +268,7 @@ footer a{color:inherit}
 </section>
 <section id="download">
  <div><h2>دریافت قلم</h2>
+ <p class="release"><span>نسخهٔ <bdi dir="ltr">۳٫۷۰۹</bdi></span> · <span>آخرین به‌روزرسانی <time datetime="2026-12-27">۶ دی ۱۴۰۵</time></span></p>
  <p>پس از نصب، در ویرایشگر خود <bdi>Dorost Underline</bdi> یا <bdi>Dorost Highlight</bdi> را انتخاب کنید.</p>
  <a class="more" href="guide.html">راهنمای نصب و استفاده</a></div>
  <div class="files">
@@ -325,7 +328,7 @@ film.onloadedmetadata=film.ontimeupdate=()=>{
  if(!Number.isFinite(film.duration))return
  seek.max=film.duration
  seek.value=film.currentTime
- $('time').textContent=clock(film.currentTime)+' / '+clock(film.duration)
+ $('.bar time').textContent=clock(film.currentTime)+' / '+clock(film.duration)
 }
 seek.oninput=()=>film.currentTime=Number(seek.value)
 $('#full').onclick=()=>{
