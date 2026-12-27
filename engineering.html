@@ -33,16 +33,42 @@ nav{justify-content:start;gap:8px 24px;flex-wrap:wrap;margin:22px 0 8px}
 section{border-top:1px solid var(--line);margin-top:40px;padding-top:34px}
 figure{margin:22px 0}figcaption{margin-top:12px}
 .lab{background:white;border-radius:20px;padding:clamp(14px,3.4vw,30px);text-align:center}
-.choices{gap:4px;max-width:395px;margin:auto;background:var(--bg);border-radius:28px;padding:4px}
-button{cursor:pointer;background:transparent;border:none;border-radius:24px;font:inherit;flex:1;min-height:44px;padding:3px 0;color:var(--muted)}
-button:hover{color:var(--blue)}button[aria-pressed=true]{color:white;background:var(--blue)}
-.chain{display:grid;grid-template-columns:1fr 1fr 1fr;margin:28px 0 18px;position:relative}
-.chain:before{content:"";position:absolute;top:16px;left:16%;right:16%;height:1px;background:var(--line)}
-.chain div{z-index:1}.chain dt{font-size:14px;color:var(--muted)}
-.chain dd{width:fit-content;padding:0 12px;margin:auto;background:white;font:600 20px/32px ui-monospace,monospace;color:var(--blue)}
-.chain div{display:flex;flex-direction:column-reverse}
+button{cursor:pointer;font:inherit;border:0;background:transparent;min-height:44px;padding:0;color:var(--muted);border-radius:24px}
+button:hover{color:var(--blue)}
+button[aria-pressed=true]{color:white;background:var(--blue)}
+.diagram{max-width:480px;margin:auto}
+.diagram svg{display:block;width:100%;height:42px;fill:none;stroke:var(--line);stroke-width:1.5}
+.diagram path{vector-effect:non-scaling-stroke}
+#sample{display:block;font:clamp(40px,7vw,58px)/1.7 DorostPreview,Tahoma,sans-serif}
+#sample.on{font-family:DorostUnderline,DorostPreview,Tahoma,sans-serif;font-feature-settings:"calt" 1}
+.toggle{background:var(--bg);border-radius:28px;display:flex;padding:4px;max-width:250px;margin:20px auto 0}
+.toggle button{flex:1;font-size:15px}
+.toggle button code{color:inherit}
+.readout,.choices,.nodes{display:grid;align-items:center}
+.readout{grid-template-columns:1fr 1fr}
+.readout dt,.nodes span,.numbers{font-size:14px;color:var(--muted)}
+.readout dd,.nodes b,.numbers b{font:500 17px/1.65 ui-monospace,monospace;direction:ltr}
+.readout dd{color:var(--ink)}
+#gid,.nodes .active,.numbers .active{color:var(--blue);font-weight:700}
+#switchboard svg{stroke:#93ace5}
+.choices,.numbers{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.choices button{width:94%;justify-self:center;background:var(--bg)}
+.choices button[aria-pressed=true]{background:var(--blue)}
+.numbers{display:grid;margin-top:8px}
+.nodes{grid-template-columns:2fr 1fr}
+.nodes b,.nodes span{display:block}
+.nodes b,.numbers b{color:var(--muted)}
+.nodes div:last-child{grid-column:2}
+.diagram .active path,.diagram path.active{stroke:var(--blue);stroke-width:2.25}
+.finish{color:var(--muted);font-size:14px}
+.finish b{font:600 17px ui-monospace,monospace;color:var(--blue);margin-inline-start:6px}
+@media(prefers-reduced-motion:no-preference){
+ .diagram path.active{animation:draw .36s ease-out backwards}
+ .diagram .second path.active{animation-delay:.22s}
+ @keyframes draw{from{stroke-dasharray:220;stroke-dashoffset:220}to{stroke-dasharray:220;stroke-dashoffset:0}}
+}
 #output{font:clamp(34px,6vw,48px)/1.85 DorostUnderline,DorostPreview,Tahoma,sans-serif;font-feature-settings:"calt" 1;display:block;min-height:1.85em}
-#status{font-size:14px;min-height:2em}
+#route,#load-note{font-size:14px}#route{max-width:460px;margin:auto}#load-note{color:var(--blue)}
 .pair{font-size:clamp(18px,3vw,23px);margin:18px 0;flex-wrap:wrap;justify-content:start;gap:10px 36px}
 .pair span{font-family:DorostUnderline,DorostPreview,Tahoma,sans-serif;font-feature-settings:"calt" 1}
 pre{font-size:clamp(12px,2vw,15px);line-height:1.9;background:#e8eef6;border-radius:12px;padding:14px 18px;overflow:auto;text-align:left;tab-size:2}
@@ -52,7 +78,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;marg
 th,td{text-align:right;padding:9px 0;border-bottom:1px solid var(--line)}
 td:last-child,th:last-child{text-align:left}td:first-child{direction:ltr;text-align:right;font-family:ui-monospace,monospace;font-size:.9em}
 tr:first-child td{color:var(--blue)}
-@media(max-width:480px){body{font-size:16px}header{padding:16px 0}nav{gap:6px 18px}.chain dd{padding:0 7px}table{font-size:14px}.pair{display:block}.pair span{display:block}footer{font-size:14px}pre{padding:12px}}
+@media(max-width:480px){body{font-size:16px}header{padding:16px 0}nav{gap:6px 18px}.choices button{font-size:15px}.nodes span{font-size:13px}table{font-size:14px}.pair{display:block}.pair span{display:block}footer{font-size:14px}pre{padding:12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.change{animation:reveal .24s ease-out}@keyframes reveal{from{opacity:.4;transform:translateY(3px)}}}
 #glyphs{border-top:1px solid var(--line);padding-top:18px;margin-top:16px}
 #glyphs p{font-size:15px}
@@ -77,42 +103,68 @@ tr:first-child td{color:var(--blue)}
 <h2><bdi>GSUB</bdi> چیست؟</h2>
 <p>به «م» در «من» و «قلم» نگاه کنید. هر دو بار یک حرف را تایپ کرده‌اید، ولی شکل آن در آغاز و پایان واژه فرق می‌کند. در حروف‌چینی به هر کدام از این شکل‌ها «گلیف» می‌گویند.</p>
 <p><strong><bdi>GSUB</bdi> کوتاه‌شدهٔ <bdi lang="en">Glyph Substitution</bdi>، یعنی «جایگزینی گلیف» است.</strong> این جدول در فایل قلم اُپن‌تایپ به موتور حروف‌چینی می‌گوید در چه شرایطی یک یا چند گلیف را با گلیف‌های دیگری عوض کند. مثلاً وقتی «م» از سمت چپ به «ن» می‌چسبد، موتور می‌تواند شکل ابتدایی «م» را از همین راه انتخاب کند.</p>
-<p>در «درست» از همین سازوکار برای بازخوانی استفاده کردم. برای هر حرف شکل‌هایی با زیرخط هم ساختم. وقتی موتور حروف‌چینی الگوی «مینویسم» را پیدا می‌کند، به کمک قواعد <code>GSUB</code> شکل‌های زیرخط‌دار را انتخاب می‌کند. به همین دلیل اگر واژه را کپی کنید، هنوز «مینویسم» را بدون نیم‌فاصله می‌گیرید.</p>
-<h3>فرق <bdi>GSUB</bdi> و <bdi>calt</bdi> چیست؟</h3>
-<p><code>GSUB</code> جدولِ دستورهای جایگزینی است. <code>calt</code> نام کوتاه یکی از قابلیت‌های اُپن‌تایپ است که شکل جایگزین را با توجه به حروف اطراف انتخاب می‌کند. در «درست»، قواعد بازخوانی را به این قابلیت وصل کرده‌ام. با خاموش کردن آن، هشدارها از بین می‌روند و اتصال معمول حروف فارسی همچنان برقرار می‌ماند. می‌توانید این تفاوت را در <a href="index.html#making">دو نمونهٔ کنار هم</a> ببینید.</p>
+<p>در «درست» از همین سازوکار برای نمایش هشدار استفاده کردم. قواعد بازخوانی را به قابلیت <code>calt</code> وصل کردم که به موتور حروف‌چینی اجازه می‌دهد بر اساس حروف اطراف، شکل دیگری از یک حرف را انتخاب کند.</p>
+<figure>
+<div class="lab">
+<div class="diagram" id="switchboard">
+<output id="sample" class="on">مینویسم</output>
+<svg viewBox="0 0 300 42" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0V7Q150 20 137 20H88Q75 20 75 33V42 M150 7Q150 20 163 20H212Q225 20 225 33V42"/></svg>
+<dl class="readout">
+<div><dt>نویسهٔ «م» اول</dt><dd>U+0645</dd></div>
+<div><dt>گلیف «م» اول</dt><dd id="gid" aria-live="polite">3727</dd></div>
+</dl>
+<div class="toggle" role="group" aria-label="هشدارهای قلم">
+<button aria-pressed="true" data-calt="1"><code>calt</code> روشن</button>
+<button aria-pressed="false" data-calt="0"><code>calt</code> خاموش</button>
+</div>
+<p id="load-note" role="status" hidden></p>
+</div>
+</div>
+<figcaption>هشدار را خاموش و روشن کنید. زیرخط و شناسهٔ گلیف تغییر می‌کنند، اما کد «م» ثابت می‌ماند. حتی اگر واژهٔ زیرخط‌دار را کپی کنید، «مینویسم» را بدون نیم‌فاصله می‌گیرید.</figcaption>
+</figure>
 <p>برای تنظیم جای گلیف‌ها، مثلاً نشاندن کسره زیر حرف، جدول دیگری به نام <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/gpos"><bdi>GPOS</bdi></a> به کار می‌رود. در ادامه می‌بینیم که رنگ و طرح زیرخط هم هر کدام کجای فایل ذخیره شده‌اند.</p>
 </section>
 
 <section id="trace">
-<h2>از «مینویسم» تا زیرخط فیروزه‌ای</h2>
-<p>«مینویسم» و «میخواهم» هر دو هفت حرف دارند و در هر دو، نیم‌فاصلهٔ بعد از «می» جا افتاده است. قلم برای تشخیص این دو واژه از دو قاعدهٔ جداگانه استفاده می‌کند، ولی برای کشیدن زیرخط می‌تواند یک مجموعه‌دستور را دوباره به کار ببرد.</p>
-<p>در جدول <code>GSUB</code> به هر مجموعه‌دستور <code>Lookup</code> می‌گویند. در نمونهٔ زیر، از «مینویسم» به «میخواهم» بروید. شمارهٔ تشخیص واژه عوض می‌شود، اما دو شمارهٔ بعدی ثابت می‌مانند. حالا «میبینم» را انتخاب کنید و ببینید با یک حرف کمتر چه تغییری می‌کند.</p>
+<h2>سه واژه، دو مسیر، یک زیرخط</h2>
+<p>در جدول <code>GSUB</code> هر مجموعه‌دستور را <code>Lookup</code> می‌نامند. یکی از واژه‌ها را انتخاب کنید و مسیر آبی را از بالا به پایین دنبال کنید. عدد زیر هر واژه شمارهٔ دستور تشخیص آن است.</p>
 <figure>
 <div class="lab">
+<div class="diagram" id="flow">
 <div class="choices" role="group" aria-label="انتخاب واژه برای ردیابی">
 <button aria-pressed="true" data-match="167" data-action="233" data-length="7">مینویسم</button>
 <button aria-pressed="false" data-match="166" data-action="233" data-length="7">میخواهم</button>
 <button aria-pressed="false" data-match="170" data-action="232" data-length="6">میبینم</button>
 </div>
+<div class="numbers" aria-hidden="true"><b data-id="167" class="active">167</b><b data-id="166">166</b><b data-id="170">170</b></div>
+<svg viewBox="0 0 300 42" preserveAspectRatio="none" aria-hidden="true">
+<path class="active" data-id="167" d="M250 0C250 26 200 16 200 42"/>
+<path data-id="166" d="M150 0C150 26 200 16 200 42"/>
+<path data-id="170" d="M50 0V42"/>
+</svg>
+<div class="nodes" aria-hidden="true">
+<div><b class="active" data-id="233">233</b><span>۷ جایگزینی</span></div>
+<div><b data-id="232">232</b><span>۶ جایگزینی</span></div>
+</div>
+<svg class="second" viewBox="0 0 300 42" preserveAspectRatio="none" aria-hidden="true">
+<path class="active" data-id="233" d="M200 0C200 27 150 15 150 42"/>
+<path data-id="232" d="M50 0C50 27 150 15 150 42"/>
+</svg>
+<div class="finish">انتخاب گلیف هشدار <b>38</b></div>
+</div>
 <div aria-live="polite" aria-atomic="true">
-<dl class="chain">
-<div><dt>تشخیص واژه</dt><dd id="match">167</dd></div>
-<div><dt id="length">۷ جایگزینی</dt><dd id="action">233</dd></div>
-<div><dt>گلیف هشدار</dt><dd>38</dd></div>
-</dl>
 <output id="output">مینویسم</output>
 </div>
-<p id="status" role="status">خروجی قلم زیرخط</p>
+<p id="route" aria-live="polite"></p>
 <div id="glyphs" hidden>
 <p>هر ردیف یک حرف است. عددها شناسهٔ گلیف‌ها در فایل <code>TTF</code> هستند.</p>
 <table aria-label="مسیر گلیف‌های واژهٔ انتخابی">
 <thead><tr><th scope="col">حرف</th><th scope="col">ورودی</th><th scope="col">با هشدار</th><th scope="col">پس از اتصال</th></tr></thead>
 <tbody id="steps"></tbody>
 </table>
-<p id="route"></p>
 </div>
 </div>
-<figcaption>شماره‌های بالای واژه به دستورهای <code>LookupList</code> اشاره دارند. شناسه‌های جدول پایین از فایل <code>TTF</code> نسخهٔ ۳٫۷۱۰ استخراج شده‌اند. نمونهٔ زیرخط را مرورگر با فایل <code>WOFF2</code> رسم می‌کند. شماره‌ها ممکن است در ساخت بعدی تغییر کنند.</figcaption>
+<figcaption>شماره‌های نمودار و شناسه‌های گلیف‌ها از فایل <code>TTF</code> نسخهٔ ۳٫۷۱۰ استخراج شده‌اند. نمونهٔ زیرخط را مرورگر با فایل <code>WOFF2</code> رسم می‌کند. شماره‌ها ممکن است در ساخت بعدی تغییر کنند.</figcaption>
 </figure>
 <h3>چرا «م» سه شناسه دارد؟</h3>
 <p>در هر سه نمونه، «م» اول با کد <code>U+0645</code> در متن می‌ماند، اما شکل آن در سه مرحله تغییر می‌کند.</p>
@@ -259,6 +311,15 @@ print(fields[-2:])</pre>
 </main>
 <footer><a href="index.html#play">آزمایش قلم در مرورگر</a><bdi>Dorost 3.710</bdi></footer>
 <script>
+const sample=document.querySelector('#sample')
+const toggles=document.querySelectorAll('[data-calt]')
+for(const toggle of toggles)toggle.addEventListener('click',()=>{
+  const on=toggle.dataset.calt==='1'
+  for(const option of toggles)option.setAttribute('aria-pressed',String(option===toggle))
+  // The preview omits warning lookups even on platforms that force calt.
+  sample.classList.toggle('on',on)
+  document.querySelector('#gid').textContent=on?'3727':'1266'
+})
 const controls=document.querySelectorAll('.choices button')
 const output=document.querySelector('#output')
 // Snapshot of the desktop TTF, checked against GSUB during release.
@@ -274,32 +335,37 @@ function inspect(button){
     return row
   })
   document.querySelector('#steps').replaceChildren(...rows)
-  document.querySelector('#route').textContent=button.dataset.action==='233'
-    ?'هر دو واژهٔ هفت‌حرفی از دستور ۲۳۳ استفاده می‌کنند.'
-    :'«میبینم» شش حرف دارد و دستور ۲۳۲ را فراخوانی می‌کند.'
+  const {match,action}=button.dataset
+  for(const node of document.querySelectorAll('#flow [data-id]')){
+    node.classList.toggle('active', [match,action].includes(node.dataset.id))
+  }
+  document.querySelector('#route').textContent=action==='233'
+    ?'«مینویسم» و «میخواهم» هر دو هفت حرف دارند و به دستور ۲۳۳ می‌رسند.'
+    :'«میبینم» شش حرف دارد. دستور ۲۳۲ هم مثل ۲۳۳ برای هر حرف دستور ۳۸ را اجرا می‌کند.'
   document.querySelector('#glyphs').hidden=false
+}
+for(const option of controls){
+  option.setAttribute('aria-label',option.textContent+'، دستور '+option.dataset.match+'، سپس '+option.dataset.action+' و 38')
 }
 inspect(controls[0])
 for(const button of controls)button.addEventListener('click',()=>{
   if(button.getAttribute('aria-pressed')==='true')return
   for(const option of controls)option.setAttribute('aria-pressed',String(option===button))
-  document.querySelector('#match').textContent=button.dataset.match
-  document.querySelector('#action').textContent=button.dataset.action
-  document.querySelector('#length').textContent=Number(button.dataset.length).toLocaleString('fa-IR')+' جایگزینی'
   inspect(button)
   output.textContent=button.textContent
   output.classList.remove('change')
   void output.offsetWidth
   output.classList.add('change')
 })
-const note=document.querySelector('#status')
+const note=document.querySelector('#load-note')
 if(document.fonts){
-  const timer=setTimeout(()=>note.textContent='در حال بارگیری قلم…',120)
+  const timer=setTimeout(()=>{note.hidden=false;note.textContent='در حال بارگیری قلم…'},120)
   document.fonts.load('40px DorostUnderline','مینویسم').then(()=>{
     clearTimeout(timer)
-    note.textContent='خروجی قلم زیرخط'
+    note.hidden=true
   },()=>{
     clearTimeout(timer)
+    note.hidden=false
     note.textContent='قلم بارگیری نشد. نمونه‌ها بدون هشدار نمایش داده می‌شوند.'
   })
 }
