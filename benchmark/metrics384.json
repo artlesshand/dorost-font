@@ -1,0 +1,294 @@
+{
+  "sources": {
+    "reviews": 150000,
+    "recall": 120000,
+    "precision": 30000
+  },
+  "3.804": {
+    "spell": {
+      "precision": [
+        99,
+        100
+      ],
+      "recall": [
+        1048,
+        1055
+      ]
+    },
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4958,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        259,
+        272
+      ],
+      "recall": [
+        20359,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        41,
+        41
+      ],
+      "recall": [
+        156,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  },
+  "3.803": {
+    "spell": {
+      "precision": [
+        99,
+        100
+      ],
+      "recall": [
+        1048,
+        1055
+      ]
+    },
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4958,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        259,
+        272
+      ],
+      "recall": [
+        20359,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        41,
+        41
+      ],
+      "recall": [
+        156,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  },
+  "blogs": {
+    "screen": [
+      161853,
+      91114642
+    ],
+    "confirmation": [
+      94512,
+      43435482
+    ],
+    "additional_precision": [
+      184,
+      200
+    ],
+    "3.803": {
+      "recall": {
+        "wiki": [
+          7,
+          91
+        ],
+        "swap": [
+          1,
+          50
+        ],
+        "omit": [
+          1,
+          44
+        ],
+        "repeat": [
+          1,
+          13
+        ],
+        "insert": [
+          1,
+          41
+        ],
+        "sub": [
+          3,
+          20
+        ],
+        "all": [
+          14,
+          259
+        ],
+        "confirmation": [
+          2,
+          66
+        ],
+        "primary": [
+          8,
+          141
+        ]
+      },
+      "control_flags": 2
+    },
+    "3.804": {
+      "recall": {
+        "wiki": [
+          15,
+          91
+        ],
+        "swap": [
+          24,
+          50
+        ],
+        "omit": [
+          4,
+          44
+        ],
+        "repeat": [
+          10,
+          13
+        ],
+        "insert": [
+          37,
+          41
+        ],
+        "sub": [
+          8,
+          20
+        ],
+        "all": [
+          98,
+          259
+        ],
+        "confirmation": [
+          19,
+          66
+        ],
+        "primary": [
+          39,
+          141
+        ]
+      },
+      "control_flags": 2
+    },
+    "shared_alerts": 250
+  },
+  "tweets": {
+    "3.803": {
+      "recall": {
+        "wiki": [
+          3,
+          49
+        ],
+        "swaps": [
+          14,
+          42
+        ],
+        "missing": [
+          7,
+          48
+        ],
+        "extra": [
+          4,
+          19
+        ],
+        "primary": [
+          17,
+          91
+        ],
+        "supplement": [
+          11,
+          67
+        ]
+      },
+      "precision": [
+        172,
+        200
+      ]
+    },
+    "3.804": {
+      "recall": {
+        "wiki": [
+          3,
+          49
+        ],
+        "swaps": [
+          18,
+          42
+        ],
+        "missing": [
+          9,
+          48
+        ],
+        "extra": [
+          8,
+          19
+        ],
+        "primary": [
+          21,
+          91
+        ],
+        "supplement": [
+          17,
+          67
+        ]
+      },
+      "precision": [
+        172,
+        200
+      ]
+    }
+  }
+}
