@@ -28,6 +28,8 @@ DIST = os.path.join(HERE, '..', '..', 'dist')
 WORDS = json.load(open(os.path.join(HERE, 'words.json'), encoding='utf-8'))
 FRONT = ['جلو', 'پهلو', 'روبرو', 'روبه‌رو']
 OPEN = ['باز', 'بسته', 'پر']  # modifiers, but «باز هم» is an adverb
+TITLES = ['خاله', 'عمه', 'ننه', 'عمو', 'بابا']
+PRONOUNS = 'من تو او ما شما ایشان خودم خودت خودش خودمان خودتان خودشان'.split()
 VERB, MOD, RA = 'edge96', 'edge64', 'edge32'
 # Of the marks, skip only fatha, kasra and so on (GDEF class 1), as the other rules of the font do.
 FLAG = 0x100
@@ -281,6 +283,15 @@ def rules(font, blob):
     gaps += [g + [1] * b + [2] for g in gaps for b in sizes]
     add(chain2([(full, g + [3], [(0, to_verb)]) for g in gaps], inside, after))
 
+    alef = [g for g in marks[MOD] if names[g].split('.')[0] in ('uni0627', 'uniFE8D', 'uniFE8E')]
+    lam_alef = [g for g in marks[MOD] if names[g].split('.')[0] in ('uniFEFB', 'uniFEFC')]
+    end_warn = add(single(warn(heh + waw + alef + lam_alef)), False)
+    # «خاله من» needs ezafe, but «خاله مریم» and «خاله من را دید» do not.
+    titles = [([tuple(g) for g in shape(t + ' ' + p)], len(shape(t))) for t in TITLES for p in PRONOUNS]
+    titles.sort(key=lambda x: -len(x[0]))
+    add(chain2([r for q, n in titles for r in ((q, [1], []), (q, [2, 5], []), (q, [], [(n - 1, end_warn)]))],
+               inside, after))
+
     clean = single(restore)
     # A head can be a modifier too («در خانه ما»), and then its first letter has a mark.
     marked = lambda w: [tuple(s) + tuple(marks[MOD][g] for g in s if g in marks[MOD]) for s in shape(w)]
@@ -299,9 +310,6 @@ def rules(font, blob):
     rare = set(WORDS['modifiers_before_ra']) - mods
     add(chain2(full_words(mods | rare, to_mod, lambda w: [] if w in free | rare else [[2, 3]],
                           lambda w: [2, 5] if w in rare else []), inside, after))
-    alef = [g for g in marks[MOD] if names[g].split('.')[0] in ('uni0627', 'uniFE8D', 'uniFE8E')]
-    lam_alef = [g for g in marks[MOD] if names[g].split('.')[0] in ('uniFEFB', 'uniFEFC')]
-    end_warn = add(single(warn(heh + waw + alef + lam_alef)), False)
     # Any plural. First take out the adverbs and pronouns with this ending («تنها», «آنها»).
     out = [(seq, la, [(len(seq) - 1, to_verb)] if act else []) for seq, la, act in full_words(WORDS['not_ha'], to_verb)]
     add(chain2(out, inside, inside))
