@@ -35,8 +35,8 @@ a,#font-error button,#film-error button{color:var(--accent);text-decoration:none
 a:hover,button:hover{color:var(--accent-hover)}
 :focus-visible{outline:3px solid #558afa;outline-offset:3px}
 .skip{position:absolute;top:-100px}.skip:focus{top:4px;background:white}
-header,nav,footer,.row,.tools,.bar,.legend,.mode,.file,.primary{display:flex;align-items:center;gap:14px}
-header,footer,.tools,.file,.primary{justify-content:space-between}
+header,nav,footer,.row,.tools,.bar,.legend,.mode,.primary{display:flex;align-items:center;gap:14px}
+header,footer,.tools,.primary{justify-content:space-between}
 header{padding:22px 0}header img{display:block}
 nav{gap:28px;font-size:16px;white-space:nowrap}nav a{color:inherit}
 .primary{background:var(--accent);border-radius:999px;color:white;padding:8px 21px;font-weight:650;min-height:44px;gap:10px;justify-content:center}
@@ -104,7 +104,7 @@ video{display:block;width:100%;cursor:pointer;aspect-ratio:16/9}
 #film-error,#film-text,#font-error{padding:14px;font-size:15px}
 .screen .mode{margin-top:12px;margin-bottom:6px}
 .features{list-style:none}
-.features li+li,.file,tbody tr{border-top:1px solid var(--line)}
+.features li+li,tbody tr{border-top:1px solid var(--line)}
 .features a{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink);padding:15px 0}
 .features a:hover,.file:hover{color:var(--accent)}
 .features .row:first-child{font-weight:600;font-size:16px}
@@ -113,18 +113,27 @@ video{display:block;width:100%;cursor:pointer;aspect-ratio:16/9}
 .example span{font-weight:400;padding-inline-end:14px;border-inline-end:1px solid var(--line);line-height:1.7}
 #accuracy{align-items:center}
 .metric b{color:var(--accent);font-size:clamp(56px,6vw,76px);line-height:1.3}
-.overall p,#download p,#story p{margin:8px 0 14px}
+.overall p,#story p{margin:8px 0 14px}
 table{border-collapse:collapse;width:100%;text-align:right}
 th,td{padding:11px 0}
 thead,tbody th{font-size:15px}
 thead{color:var(--muted)}
 td,thead th:not(:first-child){text-align:center}td{white-space:nowrap}
-.files{display:grid;align-self:center;grid-template-columns:1fr 1fr;gap:0 28px}
-.files>.primary{grid-column:1/-1;justify-self:start;width:fit-content;max-width:100%;font-size:16px;line-height:1.9}
-.files>.primary bdi{font-size:12px;opacity:.9;border:1px solid #ffffff60;border-radius:6px;padding:1px 6px}
-.file{font-size:16px;padding:10px 0;color:var(--accent);gap:6px}
+#download{align-items:center}
+.bundle h2{margin-bottom:6px}
+.download-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
+.download-actions .primary{font-size:16px}
+.download-actions .primary bdi{font-size:12px;border:1px solid #ffffff60;border-radius:6px;padding:1px 6px}
+.download-actions .more{font-size:15px}
+.files{table-layout:fixed}
+.files thead th{font-weight:400;padding:0 0 10px}
+.files tbody th{font-size:18px;font-weight:500;padding:15px 0}
+.files th bdi{display:block;font:13px/1.5 Helvetica,Arial,sans-serif;color:var(--muted);margin-top:4px}
+.sample-line{border-bottom:2px solid #008b93}
+.sample-highlight{background:#008b9330;box-shadow:3px 0 #008b9330,-3px 0 #008b9330;border-radius:2px}
+.files td{padding:0}
+.file{display:inline-flex;flex-direction:column;align-items:center;min-width:76px;padding:6px 0;font:600 15px/1.6 Helvetica,Arial,sans-serif}
 .file small{font-size:13px}
-.files>div{min-width:0}
 #making{align-items:center}
 #making .more{margin-top:10px}
 #making h2{text-wrap:balance}
@@ -149,16 +158,24 @@ td,thead th:not(:first-child){text-align:center}td{white-space:nowrap}
 #story p:first-child{margin-top:0}
 footer{padding:24px 0;border-top:1px solid var(--line)}
 footer a{color:inherit}
+@media(max-width:1040px){
+ .download-actions{gap:6px 14px}.download-actions .primary{padding-inline:14px;gap:7px}
+}
+@media(max-width:370px),(min-width:821px) and (max-width:900px){
+ .download-actions .primary bdi{display:none}
+ .download-actions .more{font-size:14px}
+}
 @media(max-width:950px){
  .showcase,#accuracy,#download,#making,#story{gap:32px}
  .showcase{grid-template-columns:1fr 1fr}
  .features a{padding:10px 0}.example{font-size:16px;gap:6px}.example span{padding-inline-end:6px}
- .files{gap:0 14px}
+
 }
 @media(max-width:820px){
  .showcase,#accuracy,#download,#making,#story{display:block}
  .screen{margin-bottom:24px}.proof{margin-top:18px}
- .files,table{margin-top:24px}
+ table{margin-top:24px}
+ .files{margin-top:32px}
  .legend{display:grid;grid-template-columns:auto auto;gap:4px 28px}
  .tools{padding:10px 12px}.tools>.row{gap:5px}
  section{padding:38px 0}
@@ -173,7 +190,10 @@ footer a{color:inherit}
  select{max-width:44vw}.legend{padding:8px;gap:0 16px;font-size:13px}.legend button{gap:5px}
  textarea{padding:20px 8px;line-height:2.1;font-size:clamp(19px,6vw,28px)}
  .bar{padding:2px 8px}
- .files{display:block}
+ .files th:first-child{width:39%}
+ .files tbody th{font-size:16px}
+ .files th bdi,.file small{font-size:12px}
+ .file{font-size:14px;min-width:68px}
  .features .row:first-child,thead,tbody th{font-size:14px}
  td{font-size:16px}.features a{gap:6px}.example{font-size:16px}
  #play{padding-bottom:32px}
@@ -292,16 +312,26 @@ footer a{color:inherit}
 <tbody><tr><th scope="row">املا</th><td>۱٬۰۴۸ از ۱٬۰۵۵</td><td>۹۹ از ۱۰۰</td></tr><tr><th scope="row">فاصلهٔ واژه‌ها</th><td>۴٬۹۵۸ از ۴٬۹۸۲</td><td>۵۸ از ۵۸</td></tr><tr><th scope="row">نیم‌فاصله</th><td>۲۰٬۳۵۹ از ۲۰٬۵۸۹</td><td>۲۵۹ از ۲۷۲</td></tr><tr><th scope="row">نشانه‌گذاری</th><td>۱۶٬۷۸۵ از ۱۶٬۷۹۳</td><td>۹۸ از ۱۰۰</td></tr><tr><th scope="row">هکسره</th><td>۱۵۶ از ۱۹۴</td><td>۴۱ از ۴۱</td></tr><tr><th scope="row">حروف فارسی</th><td>۹٬۶۲۴ از ۹٬۶۲۴</td><td>۱۰۰ از ۱۰۰</td></tr></tbody></table><!-- /reports -->
 </section>
 <section id="download">
- <div><h2>دریافت قلم</h2>
+ <div class="bundle"><h2>دریافت قلم</h2>
  <p class="release"><span>نسخهٔ <bdi dir="ltr">۳٫۸۰۴</bdi></span> · <span>آخرین به‌روزرسانی <time datetime="2026-12-27">۶ دی ۱۴۰۵</time></span></p>
- <p>در این نسخه، قلم بعضی از غلط‌های ناشی از جابه‌جایی، جاافتادن یا تکرار حروف را هم نشان می‌دهد.</p>
- <p>پس از نصب، از فهرست قلم‌های ویرایشگر، <bdi>Dorost Underline</bdi> یا <bdi>Dorost Highlight</bdi> را انتخاب کنید.</p>
- <a class="more" href="guide.html">راهنمای نصب و استفاده</a></div>
- <div class="files">
- <a class="primary" download data-bytes="16470189" data-sha256="7c70d5769354585c64633d08a4dd7ef1bb7d9fa608ceb0f7aaa3c06f8c46e1ea" href="dist/Dorost-3.804.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg>دریافت هر دو قلم <bdi>ZIP</bdi></a>
- <div><h3>مک و ویندوز</h3><a class="file" download data-bytes="16245548" data-sha256="2984ddea8b8ed52d1eb82b7fdd6bb8021aecaa600438e45261dbd09c64f83050" href="dist/DorostUnderline.ttf">زیرخط<small dir="ltr">TTF · 16.25 MB</small></a><a class="file" download data-bytes="16413040" data-sha256="2d23e5614b35c62490ce156274cf40b18e223ced2fc614f45b5d7a6e38f1aad9" href="dist/DorostHighlight.ttf">زمینهٔ رنگی<small dir="ltr">TTF · 16.41 MB</small></a></div>
- <div><h3>وب‌سایت</h3><a class="file" download data-bytes="2799692" data-sha256="c21d75e92d1c5a0da612d670be85fc5d2c43a19ba501e41ca1453a991d37c50d" href="dist/DorostUnderline.woff2">زیرخط<small dir="ltr">WOFF2 · 2.80 MB</small></a><a class="file" download data-bytes="2816952" data-sha256="b1040fac218838b942b2efe0bfc282f854e9ad288514c72a3ca5ab560ad20544" href="dist/DorostHighlight.woff2">زمینهٔ رنگی<small dir="ltr">WOFF2 · 2.82 MB</small></a></div>
+ <div class="download-actions">
+ <a class="primary" aria-label="دریافت هر دو قلم، ZIP" download data-bytes="16470189" data-sha256="7c70d5769354585c64633d08a4dd7ef1bb7d9fa608ceb0f7aaa3c06f8c46e1ea" href="dist/Dorost-3.804.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg>دریافت هر دو قلم <bdi>ZIP</bdi></a>
+ <a class="more" href="guide.html">راهنمای نصب</a>
  </div>
+ </div>
+ <table class="files" aria-label="دریافت جداگانهٔ قلم‌ها">
+  <thead><tr><th scope="col">شیوهٔ نمایش</th><th scope="col">مک و ویندوز</th><th scope="col">وب‌سایت</th></tr></thead>
+  <tbody>
+   <tr><th scope="row"><span class="sample-line">زیرخط</span><bdi>Dorost Underline</bdi></th>
+    <td><a class="file" dir="ltr" aria-label="Dorost Underline TTF, 16.25 MB" download data-bytes="16245548" data-sha256="2984ddea8b8ed52d1eb82b7fdd6bb8021aecaa600438e45261dbd09c64f83050" href="dist/DorostUnderline.ttf">TTF<small dir="ltr">16.25 MB</small></a></td>
+    <td><a class="file" dir="ltr" aria-label="Dorost Underline WOFF2, 2.80 MB" download data-bytes="2799692" data-sha256="c21d75e92d1c5a0da612d670be85fc5d2c43a19ba501e41ca1453a991d37c50d" href="dist/DorostUnderline.woff2">WOFF2<small dir="ltr">2.80 MB</small></a></td>
+   </tr>
+   <tr><th scope="row"><span class="sample-highlight">زمینهٔ رنگی</span><bdi>Dorost Highlight</bdi></th>
+    <td><a class="file" dir="ltr" aria-label="Dorost Highlight TTF, 16.41 MB" download data-bytes="16413040" data-sha256="2d23e5614b35c62490ce156274cf40b18e223ced2fc614f45b5d7a6e38f1aad9" href="dist/DorostHighlight.ttf">TTF<small dir="ltr">16.41 MB</small></a></td>
+    <td><a class="file" dir="ltr" aria-label="Dorost Highlight WOFF2, 2.82 MB" download data-bytes="2816952" data-sha256="b1040fac218838b942b2efe0bfc282f854e9ad288514c72a3ca5ab560ad20544" href="dist/DorostHighlight.woff2">WOFF2<small dir="ltr">2.82 MB</small></a></td>
+   </tr>
+  </tbody>
+ </table>
 </section>
 <section id="making" aria-labelledby="making-title">
  <div>
