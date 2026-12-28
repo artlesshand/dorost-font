@@ -1,0 +1,116 @@
+Dorost Spelling 1.300 · Desktop evaluation
+
+                        1.201 TTF     1.300 TTF (bytes)
+Underline               112367532     161813776
+Highlight               112535064     161981308
+
+The desktop compiler indexes rules by the first three glyph classes.
+The files grew by about 44%. Every one of the 5,397,943 previous
+sequence/action records was recovered in each compiled font. There are
+18,746 additional forms, including repeated letter pairs, letter swaps,
+omissions and inflections. The same 33,039 suggestions are available.
+
+HarfBuzz shaping time in milliseconds for 1,000 characters
+                         1.201 median / p95      1.300 median / p95
+Underline ordinary           40.29 / 42.47           22.26 / 23.84
+Highlight ordinary           40.09 / 40.92           21.66 / 22.71
+Underline typo-heavy         35.62 / 37.01           13.73 / 13.90
+Highlight typo-heavy         35.77 / 36.99           14.99 / 16.48
+
+One Mac, five warmups and 60 measurements per repeated passage.
+This measures shaping alone. Startup, rendering, memory and editor
+keystroke latency were not measured.
+
+Regression and limits
+
+Both fonts matched 1.201 on all 907 annotated positions and all 922
+audit warnings in 3,600 posts, including the proposed corrections.
+The historical estimate below is reused. The full tweet and review
+archive informed the final ambiguity guard, so this is a regression
+check and cannot estimate precision on new data.
+
+Results were unchanged on 417 development cases, 949 Wikipedia types
+(603 detected, 534 suggestions, 487 exact), and the control panels.
+A separate Virastman comparison retained 1,420 unique word substitutions
+in equal-length sentences with one change and one reference target per
+source. Both versions flagged 302 in isolation and supplied 232 notes,
+179 exact. This includes valid words and editorial changes as well as
+typos. It is not a spelling-only recall estimate. No measured increase
+in broad recall is claimed.
+
+With ss02 on, HarfBuzz hid 1,061 notes per style in 911 texts. All
+other glyphs and positions matched. Core Text detected 823/907 as
+before. macOS RTF import and Core Text produced all four expected
+suggestion glyphs per sample. Direct app automation timed out. Word,
+Pages, TextEdit, LibreOffice and Windows compatibility is unconfirmed.
+
+Dorost Spelling 1.200 · Evaluation
+
+                            1.100               1.200
+Tweets and replies          528/624   84.6%     567/624   90.9%
+Customer reviews            245/283   86.6%     258/283   91.2%
+Combined recall             773/907   85.2%     825/907   91.0%
+Exact suggestions / shown   706/715   98.7%     745/754   98.8%
+Estimated alert precision             88.7%               91.3%
+
+HarfBuzz gave identical warning positions and proposals across styles.
+The two Core Text tests on macOS gave 771/907 and 823/907 respectively.
+Both versions missed two additional initial lam-alef cases in Core Text.
+The 1.200 files contain 5,232,926 spelling entries, 165,018 contextual
+entries and 33,039 distinct suggestions. These counts describe compiled
+data, not how many mistakes will be caught in arbitrary writing.
+
+How recall was measured
+
+429,372 original tweet/reply texts from PeQa and 134,851 Snappfood
+reviews remained after filtering and deduplication. These are new to this
+spelling evaluation. The review archive was used in earlier work, including
+a previous lam-alef screen. Prior sampled posts and the matches from that
+screen were excluded by text hash or lexical filtering.
+https://github.com/ZahraArshia/PeQa
+https://huggingface.co/datasets/fibonacciai/SnappFood-comments-vendors
+
+We reserved a separate hash partition for alert auditing. On the remaining
+posts, the reference script found 4,924 unfamiliar word forms with one
+frequent candidate a single edit away. It did not read either font.
+A screen for common ambiguous endings and edge insertions left 2,696
+candidates. The assistant reviewed word pairs and selected contexts before
+examining detection results. 907 likely real errors were retained, one
+occurrence per distinct spelling. This is assistant annotation, not an
+independently adjudicated linguistic gold standard. No errors were inserted.
+
+Unseen means absent from the development vocabulary screens, earlier
+benchmark candidates and Wikipedia typo lists checked by spell_reference.py.
+The candidate vocabulary and compiler share frequency sources. The fonts
+can already encode generated patterns for unseen forms. Of the 134 cases
+missed by 1.100, 1.200 detected 52 (38.8%) and retained all 773 prior hits.
+This benchmark targets recognizable single edits. It cannot estimate recall
+for arbitrary text, context-dependent real words or multiple simultaneous
+letter changes. A pilot was evaluated before the final guard adjustment.
+The approximate 95% Wilson interval for 825/907 is 88.9% to 92.7%. It does
+not account for selection, annotation or model iteration.
+
+1.200 results by screened edit family
+Substitution 419/464, extra letter 167/198, repeated letter 106/109,
+missing letter 65/67, adjacent swap 68/69. Some reference targets were
+corrected during annotation. Counts use the original screening groups.
+
+How precision was estimated
+
+A separate final audit used 1,800 tweets and 1,800 reviews. In those
+posts 922 warning locations were shared, 28 appeared only in 1.100 and
+none only in 1.200. The assistant reviewed all changes plus 300 random
+shared warnings with version labels and proposed corrections hidden.
+274/300 shared and 1/28 removed alerts were judged justified. We weighted
+each group by its actual count. The audit counts standard Persian hamza,
+madda and missing adverbial tanwin as spelling issues. Ambiguous alerts,
+intentional emphasis and colloquial suffixes count against precision.
+The sample supports an improvement, not a guarantee for other texts.
+Proposed spellings are scored separately by exact match on the recall set.
+
+Other checks
+
+Original 417 development cases: 376 vs 377 hits. The separate Wikipedia
+diagnostic remained 603/949 (63.5%). Isolated alerts in 40,551 UD tokens
+rose from 34 to 35. Real-world recall will vary with genre and input.
+Desktop comparison used Core Text and HarfBuzz.
