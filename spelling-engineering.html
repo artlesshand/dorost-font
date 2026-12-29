@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<link rel="preload" href="media/type/Estedad.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/icon.svg">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<title>پیشنهاد املایی چطور زیر واژه می‌آید؟</title>
+<link rel="stylesheet" href="media/type.css">
+<body class="document spelling-doc">
+<header class="site-header">
+ <a href="index.html" class="brand"><img src="media/icon.svg" width="88" height="36" alt="درست"></a>
+ <nav aria-label="صفحه‌های اصلی">
+  <a href="index.html">مقایسه<span>ٔ دو نسخه</span></a>
+  <a href="dorost.html"><span>نسخهٔ </span>نگارش</a>
+  <a href="spelling.html"><span>نسخهٔ </span>املا</a>
+  <a href="guide.html">راهنما<span>ی نصب</span></a>
+ </nav>
+</header>
+<main>
+<a class="breadcrumb" href="spelling.html#making">نسخهٔ املا · ساخت قلم</a>
+<h1>پیشنهاد املایی چطور زیر واژه می‌آید؟</h1>
+<p>وقتی «تلیزون» می‌نویسید، «درست · املا» می‌تواند «تلویزیون» را زیر آن نشان دهد. هر دو را می‌بینید، اما فقط «تلیزون» در متن ذخیره می‌شود.</p>
+<nav class="contents" aria-label="فهرست"><a href="#match">پیدا کردن الگو</a><a href="#note">رسم پیشنهاد</a><a href="#context">واژهٔ بعدی</a><a href="#size">حجم فایل</a></nav>
+<section id="match">
+ <h2>قلم چطور الگو را پیدا می‌کند؟</h2>
+ <p>موتور حروف‌چینی برای هر حرف، شکل مناسب آن را در واژه انتخاب می‌کند. به هر شکل «گلیف» می‌گویند. جدول <bdi>GSUB</bdi> در فایل قلم مشخص می‌کند که چه گلیف‌هایی در چه شرایطی جایگزین شوند.</p>
+ <p>در نسخهٔ ۱٫۳۰۰، شکل‌های مشابه در گروه‌هایی به نام «کلاس» قرار می‌گیرند. سه کلاس اول مسیر جست‌وجو را تعیین می‌کنند. بعد، موتور حروف‌چینی ادامهٔ الگو را در همان شاخه بررسی می‌کند.</p>
+ <figure class="route"><bdi>ت ل ی</bdi><span>انتخاب شاخه</span><bdi>ز و ن</bdi><span>بررسی ادامهٔ واژه</span></figure>
+ <p>این شکل مسیر را با حروف نشان می‌دهد. در فایل، قاعده‌ها با شناسهٔ گلیف و کلاس کار می‌کنند. یکسان بودن سه حرف اول برای هشدار کافی نیست.</p>
+</section>
+<section id="note">
+ <h2>یک پیشنهاد، یک گلیف</h2>
+ <p>هنگام ساخت قلم، حروف هر پیشنهاد کنار هم چیده می‌شوند. یک گلیف مرکب به همین شکل‌ها ارجاع می‌دهد و آن‌ها را با ۵۳٪ اندازهٔ اصلی، پایین‌تر از خط زمینه می‌کشد. قلم ۳۳٬۰۳۹ پیشنهاد متفاوت دارد.</p>
+ <p>با فعال بودن <bdi>calt</bdi>، اگر قاعده‌ای پیشنهاد داشته باشد، موتور حروف‌چینی گلیف پیشنهاد را کنار گلیف هشدار قرار می‌دهد. پهنای پیشروی پیشنهاد صفر است، یعنی حرف بعدی را جابه‌جا نمی‌کند.</p>
+ <figure class="diagram">
+  <img src="media/spelling.svg" alt="تلیزون با پیشنهاد تلویزیون">
+  <div class="toggle" role="group" aria-label="نمایش پیشنهاد" hidden><button aria-pressed="true">با پیشنهاد</button><button aria-pressed="false">فقط هشدار</button></div>
+  <figcaption>با روشن کردن <bdi>ss02</bdi>، یک گلیف خالی جای پیشنهاد را می‌گیرد. زیرخط باقی می‌ماند.</figcaption>
+ </figure>
+ <p>پیشنهاد زیر واژه به فضای عمودی نیاز دارد. اگر با سطر بعد تداخل داشت، فاصلهٔ سطرها را روی ۲٫۵ بگذارید.</p>
+</section>
+<section id="context">
+ <h2>چه وقت واژهٔ بعدی اثر دارد؟</h2>
+ <p>برای «مراقبس» چند خوانش ممکن است. در این مثال‌ها، قاعده‌ای برای ترکیب دو واژه وجود دارد. جمله را عوض کنید تا پیشنهاد را ببینید.</p>
+ <figure class="diagram">
+  <img src="media/careful.svg" alt="مراقبس خودت باش، با پیشنهاد مراقب">
+  <div class="toggle" role="group" aria-label="واژهٔ بعدی" hidden><button aria-pressed="true">خودت</button><button aria-pressed="false">کن</button></div>
+ </figure>
+ <p>اگر فقط «مراقبس» بنویسید، هشدار می‌گیرید و پیشنهادی نمی‌بینید. این قابلیت به عبارت‌های ثبت‌شده محدود است.</p>
+</section>
+<section id="size">
+ <h2>چرا هر فایل حدود ۱۶۲ مگابایت است؟</h2>
+ <p>در هر دو فایل، جدول <bdi>GSUB</bdi> به‌تنهایی ۱۵۸٬۰۸۵٬۷۸۰ بایت است. این یعنی حدود ۹۸٪ حجم قلم صرف قاعده‌های جایگزینی می‌شود. جدول طرح گلیف‌ها (<bdi>glyf</bdi>) در نسخهٔ زیرخط ۲٫۴۳ و در نسخهٔ زمینهٔ رنگی ۲٫۴۹ مگابایت است.</p>
+ <p>شاخه‌بندی قاعده‌ها حجم فایل را بیشتر کرد، اما زمان حروف‌چینی را در آزمون ما کاهش داد. برای نمونه، میانهٔ زمان پردازش هزار نویسهٔ عادی در قلم زیرخط از ۴۰٫۲۹ به ۲۲٫۲۶ میلی‌ثانیه رسید. این زمان شامل باز کردن فایل و رسم متن نیست.</p>
+ <a href="spelling-report.html#speed">جزئیات آزمون سرعت</a>
+</section>
+<script>
+const cases=[
+ [['spelling','تلیزون با پیشنهاد تلویزیون'],['spelling-hidden','تلیزون فقط با زیرخط']],
+ [['careful','مراقبس خودت باش، با پیشنهاد مراقب'],['care','از او مراقبس کن، با پیشنهاد مراقبت']]
+]
+document.querySelectorAll('.diagram').forEach((figure,n)=>{
+ const group=figure.querySelector('.toggle'),image=figure.querySelector('img')
+ group.hidden=false
+ Array.from(group.children).forEach((button,i)=>button.onclick=()=>{
+  const [file,alt]=cases[n][i]
+  image.src='media/'+file+'.svg'
+  image.alt=alt
+  for(const el of group.children)el.setAttribute('aria-pressed',String(el===button))
+ })
+})
+</script>
+</main>
+<footer class="site-footer">
+ <a href="index.html#story">دربارهٔ درست</a>
+ <a href="spelling-engineering.html">ساخت قلم</a>
+ <a href="spelling-report.html">گزارش آزمون</a>
+ <a href="guide.html#licenses">مجوزها</a>
+ <a href="https://github.com/artlesshand/dorost-font">گیت‌هاب</a>
+</footer>
