@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <link rel="preload" href="media/type/Estedad.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="media/icon.svg">
+<link rel="icon" href="media/favicon.svg">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://artlesshand.github.io/dorost-font/spelling.html">
@@ -22,7 +22,7 @@
 <body id="spelling">
 <a class="skip" href="#play">رفتن به نمونه‌ها</a>
 <header class="site-header">
- <a href="index.html" class="brand"><img src="media/icon.svg" width="88" height="36" alt="درست"></a>
+ <a href="index.html" class="brand"><img src="media/icon.svg?v=800" width="88" height="36" alt="درست"></a>
  <nav aria-label="صفحه‌های اصلی">
   <a href="index.html">مقایسه<span>ٔ دو نسخه</span></a>
   <a href="dorost.html"><span>نسخهٔ </span>نگارش</a>
@@ -33,10 +33,10 @@
 <main>
 <div class="product-intro">
  <div class="intro-copy">
-  <p class="meta">نسخهٔ <bdi>۱٫۳۰۰</bdi> · فقط دسکتاپ</p>
+  <p class="meta">پیش‌نمایش ویندوز <bdi>۱٫۳۱۲</bdi> · مک <bdi>۱٫۳۰۰</bdi></p>
   <h1><img class="edition-icon" src="media/edition-spelling.svg" width="44" height="44" alt="">درست · املا</h1>
  </div>
- <p class="intro-description">قلم ۳۳٬۰۳۹ پیشنهاد املایی دارد. در بعضی عبارت‌ها، واژهٔ بعدی مشخص می‌کند کدام پیشنهاد زیر واژه بیاید.</p>
+ <p class="intro-description">اگر حرفی جا بیفتد، قلم واژه را علامت می‌زند و در صورت امکان املای پیشنهادی را زیر آن نشان می‌دهد. متن شما تغییر نمی‌کند.</p>
  <a class="primary" href="#download">دریافت قلم</a>
 </div>
 <section id="play" aria-label="نمونه‌های قلم">
@@ -99,21 +99,13 @@
 </section>
 <section id="accuracy" aria-label="نتایج آزمون">
  <div class="overall">
-  <h2>نتایج آزمون <span>«درست · املا»</span> نسخهٔ ۱٫۳۰۰</h2>
+  <h2>آزمون حروف جاافتاده در <span>املا برای ویندوز</span> ۱٫۳۱۲</h2>
   <div class="metrics">
-   <div class="metric"><b>۹۱٪</b><h3>پوشش غلط‌های منتخب</h3><p>۸۲۵ مورد از ۹۰۷ غلط در توییت‌ها و نظرهای کاربران</p></div>
-   <div class="metric"><b>۹۸٫۸٪</b><h3>پیشنهادهای مطابق با پاسخ مرجع</h3><p>۷۴۵ مورد از ۷۵۴ پیشنهاد</p></div>
+   <div class="metric"><b>۹۱٫۵٪</b><h3>تشخیص حرف جاافتاده</h3><p>۸٬۵۵۳ هشدار در ۹٬۳۴۹ نمونه</p></div>
+   <div class="metric"><b>۷۳٫۱٪</b><h3>پیشنهاد دقیق</h3><p>در ۶٬۸۳۸ نمونه، قلم همان واژهٔ اصلی را پیشنهاد داد.</p></div>
   </div>
  </div>
- <table><caption>پوشش در سه مجموعهٔ متفاوت</caption>
-  <thead><tr><th scope="col">منبع</th><th scope="col">تشخیص از کل</th><th scope="col">پوشش</th></tr></thead>
-  <tbody>
-   <tr><th scope="row">توییت و پاسخ</th><td>۵۶۷ از ۶۲۴</td><td>۹۰٫۹٪</td></tr>
-   <tr><th scope="row">نظر کاربران</th><td>۲۵۸ از ۲۸۳</td><td>۹۱٫۲٪</td></tr>
-   <tr><th scope="row">ویکی‌پدیا</th><td>۶۰۳ از ۹۴۹</td><td>۶۳٫۵٪</td></tr>
-  </tbody>
- </table>
- <p>در دو مجموعهٔ اول، بیشتر غلط‌ها فقط یک حرف با املای درست فاصله داشتند.</p>
+ <p>از ۱۰٬۰۰۰ جملهٔ تازه در نظرهای کاربران دیجی‌کالا، ۹٬۳۴۹ جمله برای آزمون مناسب بود. در هر جمله یک حرف از میان یک واژه حذف کردیم. این اعداد فقط به همین آزمون مربوط‌اند.</p>
  <a class="more" href="spelling-report.html">روش آزمون و نتایج کامل</a>
 </section>
 <section id="making" aria-labelledby="making-title">
@@ -130,12 +122,23 @@
 <section id="download">
  <div class="bundle">
   <h2>دریافت درست · املا</h2>
-  <p class="release">نسخهٔ <bdi>۱٫۳۰۰</bdi> · آخرین به‌روزرسانی <time datetime="2026-12-28">۷ دی ۱۴۰۵</time></p>
+  <div id="windows" style="margin-block:1.5rem;padding-block:1.25rem;border-block:1px solid var(--line);scroll-margin-top:6rem">
+   <h3>املا برای ورد ویندوز · پیش‌نمایش ۱٫۳۱۲</h3>
+   <p class="summary">فایل مجموعهٔ قلم‌ها را یک‌بار نصب کنید تا هم زیرخط و هم زمینهٔ رنگی را داشته باشید. اگر عبارت در دو سطر قرار بگیرد، ممکن است فقط هشدار را ببینید. نام‌های تجاری و واژه‌های گفتاری را پیش از اصلاح بررسی کنید.</p>
+   <div class="download-actions">
+    <a download href="dist/Dorost-Windows-Spelling-1.312-RC.zip" data-bytes="50426047" data-sha256="510902cf20269d9440df784ea1a4c293c02817d871fd526a0fa35e9a5850c699" class="primary">دریافت برای ویندوز <small dir="ltr">ZIP · 50.4 MB</small></a>
+    <a class="more" href="guide.html#windows">راهنمای نصب در ورد</a>
+   </div>
+
+  </div>
+  <h3>املا برای مک و ویندوز · ۱٫۳۰۰</h3>
+  <p class="release">ورد ویندوز · پیش‌نمایش ۱٫۳۱۲ &nbsp; / &nbsp; نسخهٔ عمومی دسکتاپ · ۱٫۳۰۰</p>
   <p class="summary">بسته شامل دو قلم و فایل‌های نمونه است. این نسخه فقط برای نصب روی رایانه است.</p>
   <div class="download-actions">
-   <a class="primary" download data-bytes="97182621" data-sha256="3170d8f5a14cffd96c9f3bb3a16b12ab5e09cef6f72ba92f8f5e381c6e1c8e5e" href="dist/Dorost-Spelling-1.300.zip">دریافت بسته <small dir="ltr">ZIP · 97.2 MB</small></a>
+   <a class="primary" download data-bytes="97182621" data-sha256="3170d8f5a14cffd96c9f3bb3a16b12ab5e09cef6f72ba92f8f5e381c6e1c8e5e" href="dist/Dorost-Spelling-1.300.zip">دریافت نسخهٔ ۱٫۳۰۰ <small dir="ltr">ZIP · 97.2 MB</small></a>
    <a class="more" href="guide.html#spelling">راهنمای نصب</a>
   </div>
+
  </div>
  <table class="files" aria-label="قلم‌های داخل بسته">
   <thead><tr><th scope="col">شیوهٔ نمایش</th><th scope="col">فایل دسکتاپ</th></tr></thead>
@@ -182,4 +185,4 @@ groups.forEach(group=>group.querySelectorAll('button').forEach((button,i)=>{
  }
 }))
 </script>
-<script src="media/download.js"></script>
+<script src="media/download.js?v=6"></script>

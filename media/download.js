@@ -3,14 +3,14 @@ if(location.protocol.startsWith('http') && window.ReadableStream && window.fetch
  const transfers=document.createElement('div')
  transfers.className='transfers'
  document.body.append(transfers)
- for(const link of document.querySelectorAll('a[download]')){
+ for(const link of document.querySelectorAll('a[download],button[data-url]')){
   const feedback=document.createElement('span')
   feedback.className='transfer'
   feedback.setAttribute('role','status')
   transfers.append(feedback)
   let dismiss
   link.addEventListener('click',async event=>{
-   if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return
+   if(!link.dataset.parts && (event.metaKey||event.ctrlKey||event.altKey||event.shiftKey))return
    event.preventDefault()
    if(link.getAttribute('aria-busy')==='true')return
    link.setAttribute('aria-busy','true')
@@ -26,22 +26,28 @@ if(location.protocol.startsWith('http') && window.ReadableStream && window.fetch
    }
    try{
     watchdog()
-    const file=new URL(link.href)
+    const file=new URL(link.dataset.url || link.href,document.baseURI)
     const digest=link.dataset.sha256
     if(digest)file.searchParams.set('v',digest.slice(0,16))
-    const response=await fetch(file,{signal:controller.signal,cache:'no-cache'})
+    const count=Number(link.dataset.parts||1)
+    const expected=Number(link.dataset.bytes)
+    const chunks=[]
+    let length=0
+    let mime
+    const progress=document.createElement('progress')
+    for(let i=1;i<=count;i++){
+    const url=new URL(file)
+    if(count>1)url.pathname+='.'+i
+    const response=await fetch(url,{signal:controller.signal,cache:'no-cache'})
+    mime=count>1?'application/zip':response.headers.get('content-type')
     if(!response.ok)throw Error()
     const reader=response.body.getReader()
-    const expected=Number(link.dataset.bytes)
     const total=expected || Number(response.headers.get('content-length'))
-    const progress=document.createElement('progress')
     progress.setAttribute('aria-label','پیشرفت دریافت فایل')
     if(total>0){
      progress.max=total
      feedback.append(progress)
     }
-    const chunks=[]
-    let length=0
     while(true){
      const {value,done}=await reader.read()
      if(done)break
@@ -51,9 +57,10 @@ if(location.protocol.startsWith('http') && window.ReadableStream && window.fetch
      chunks.push(value)
      progress.value=length
     }
+    }
     clearTimeout(timeout)
     if(!length || (expected && length!==expected))throw invalid
-    const blob=new Blob(chunks,{type:response.headers.get('content-type')||'application/octet-stream'})
+    const blob=new Blob(chunks,{type:mime||'application/octet-stream'})
     chunks.length=0
     if(digest && window.crypto?.subtle){
      const hash=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())
@@ -61,7 +68,7 @@ if(location.protocol.startsWith('http') && window.ReadableStream && window.fetch
     }
     const save=document.createElement('a')
     save.href=URL.createObjectURL(blob)
-    save.download=link.href.split('/').pop()
+    save.download=file.pathname.split('/').pop()
     document.body.append(save)
     save.click()
     save.remove()
@@ -72,14 +79,14 @@ if(location.protocol.startsWith('http') && window.ReadableStream && window.fetch
     const damaged=reason===invalid
     feedback.textContent=damaged?'فایل با نسخهٔ اصلی یکسان نیست. ':'دریافت ناموفق بود. '
     const direct=link.cloneNode(false)
-    if(link.dataset.sha256)direct.href=link.href+'?v='+link.dataset.sha256.slice(0,16)
+    if(!link.dataset.parts && link.dataset.sha256)direct.href=link.href+'?v='+link.dataset.sha256.slice(0,16)
     direct.removeAttribute('aria-busy')
     direct.className=''
     direct.textContent='دریافت مستقیم'
     const close=document.createElement('button')
     close.textContent='بستن'
     close.onclick=()=>{feedback.replaceChildren();link.focus()}
-    if(damaged){
+    if(damaged || link.dataset.parts){
      const retry=document.createElement('button')
      retry.textContent='تلاش دوباره'
      retry.onclick=()=>link.click()
