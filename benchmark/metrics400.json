@@ -1,0 +1,59 @@
+{
+  "sources": {
+    "reviews": 150000,
+    "recall": 120000,
+    "precision": 30000
+  },
+  "4.000": {
+    "join": {
+      "precision": [
+        58,
+        58
+      ],
+      "recall": [
+        4958,
+        4982
+      ]
+    },
+    "half": {
+      "precision": [
+        259,
+        272
+      ],
+      "recall": [
+        20359,
+        20589
+      ]
+    },
+    "punct": {
+      "precision": [
+        98,
+        100
+      ],
+      "recall": [
+        16785,
+        16793
+      ]
+    },
+    "he": {
+      "precision": [
+        42,
+        42
+      ],
+      "recall": [
+        176,
+        194
+      ]
+    },
+    "letter": {
+      "precision": [
+        100,
+        100
+      ],
+      "recall": [
+        9624,
+        9624
+      ]
+    }
+  }
+}

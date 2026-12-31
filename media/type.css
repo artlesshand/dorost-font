@@ -59,8 +59,8 @@ small,.download-actions .primary bdi{font:450 13px/1.5 var(--reading)}
 .mode button,.modes button,.toggle button{color:var(--muted);font-size:inherit;font-weight:550;min-height:36px;padding-block:4px;border-radius:9px}
 :is(.mode,.modes,.toggle) button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 3px #101a2d18}
 .modes:not([hidden]){font-size:14px}
-#home #story{max-width:var(--measure);margin:var(--space) auto}
-#home #story{padding-top:var(--space)}
+#home :is(#story,#word){max-width:var(--measure);margin:var(--space) auto}
+#home :is(#story,#word){padding-top:var(--space)}
 .release{font-size:15px;margin:6px 0}
 #general #download,#spelling #download{padding-bottom:0}
 
