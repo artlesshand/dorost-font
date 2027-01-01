@@ -53,7 +53,7 @@ textarea:focus-visible{outline-offset:-3px;outline-color:#184fcc40}
 .legend button{display:flex;align-items:center;gap:8px;min-height:36px}
 .legend button::before{content:"";background:var(--tone);width:9px;height:9px;border-radius:50%}
 .legend button[aria-pressed=true]::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 15%,transparent)}
-[data-sample="1"]{--tone:#008b93}[data-sample="5"]{--tone:#db2955}[data-sample="2"]{--tone:#c67800}[data-sample="3"]{--tone:#8152db}
+[data-sample="1"]{--tone:#ec5435}[data-sample="5"]{--tone:#d51d61}[data-sample="2"]{--tone:#2556ee}[data-sample="3"]{--tone:#873dce}
 #feedback:not(:empty){margin-top:8px;color:var(--muted);font-size:14px}
 #download,#making{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8%}
 .showcase,#features{max-width:852px;margin:auto}
@@ -106,8 +106,8 @@ td,thead th:not(:first-child){text-align:center}td{white-space:nowrap}
 .files thead th{font-weight:400;padding:0 0 10px}
 .files tbody th{font-size:18px;font-weight:500;padding:15px 0}
 .files th bdi{display:block;font:13px/1.5 Helvetica,Arial,sans-serif;color:var(--muted);margin-top:4px}
-.sample-line{border-bottom:2px solid #008b93}
-.sample-highlight{background:#008b9330;box-shadow:3px 0 #008b9330,-3px 0 #008b9330;border-radius:2px}
+.sample-line{border-bottom:2px solid #ec5435}
+.sample-highlight{background:#ec543530;box-shadow:3px 0 #ec543530,-3px 0 #ec543530;border-radius:2px}
 .files td{padding:0}
 .file{display:inline-flex;flex-direction:column;align-items:center;min-width:76px;padding:6px 0;font:600 15px/1.6 Helvetica,Arial,sans-serif}
 .file small{font-size:13px}
@@ -222,8 +222,8 @@ td,thead th:not(:first-child){text-align:center}td{white-space:nowrap}
 #spelling .proof img{display:block;width:min(85%,355px);aspect-ratio:17062/4255;margin:12px auto 28px}
 #spelling .files th:first-child{width:55%}
 #spelling .files td{font-size:14px}
-#spelling .sample-line{border-color:#db2955}
-#spelling .sample-highlight{background:#db295530;box-shadow:none}
+#spelling .sample-line{border-color:#d51d61}
+#spelling .sample-highlight{background:#d51d6130;box-shadow:none}
 @media(max-width:480px){
  #spelling .tools .mode{width:100%}
  #spelling .tools .mode button{flex:1}
