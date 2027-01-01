@@ -4,7 +4,7 @@
 
 برای گزارش خطا نیازی به نصب ابزار یا ساختن فورک ندارید. [یک گزارش باز کنید](https://github.com/artlesshand/dorost-font/issues/new/choose) و نمونه را به صورت متن بفرستید تا نیم‌فاصله و شکل دقیق حروف حفظ شود. اگر پیشنهاد قلم به جمله بستگی دارد، چند کلمهٔ قبل و بعد را هم بنویسید. گزارش‌ها عمومی‌اند.
 
-برای تغییر سایت یا افزودن آزمون، [مخزن را فورک کنید](https://github.com/artlesshand/dorost-font/fork). فایل‌های سایت و قلم‌های آماده اینجا هستند. ساخت قلم از ابتدا به ابزار و قواعدی نیاز دارد که در این مخزن منتشر نشده‌اند. افزودن آزمون، رفتار قلم را تغییر نمی‌دهد.
+برای تغییر سایت یا افزودن آزمون، [مخزن را فورک کنید](https://github.com/artlesshand/dorost-font/fork). برای تغییر قواعد و ساخت هر دو قلم، [راهنمای ساخت](compiler/README.md) را بخوانید. برای هر تغییر، یک نمونهٔ غلط و یک نمونهٔ درست اضافه کنید.
 
 </div>
 
@@ -27,6 +27,12 @@ Open [the homepage](http://127.0.0.1:8000/) or [the writing playground](http://1
 - Check changes on a narrow and wide screen, including right-to-left text and keyboard navigation.
 - For any release file listed in [SHA256SUMS.txt](SHA256SUMS.txt), refresh its entry after editing. Pass only the paths you changed, for example `python3 tests/update_hashes.py index.html`. Review the diff before committing.
 - Keep generated downloads, historical scores and license notices intact. Check the applicable [font license](OFL.txt) before distributing modified fonts. It covers the fonts only.
+
+## Build the fonts from source
+
+Follow the [compiler guide](compiler/README.md) for the stable releases. Run the reference comparison before making changes. Edit the [Writing rules](compiler/src/) or [Spelling data](compiler/data/), then rebuild and run `tests/check.py --local` with the compiler environment. Include both a triggering example and a clean control. Describe the origin and license of any new lexical data. Do not commit generated fonts, private messages or review datasets.
+
+For changes that require a new font release, include the proposed regression pair in the pull request description. The default CI suite checks the published downloads, so keep unreleased cases separate until the matching fonts ship.
 
 ## Test the released fonts
 

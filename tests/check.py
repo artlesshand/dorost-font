@@ -1,5 +1,6 @@
 """Check the released desktop fonts without installing them or rebuilding GSUB."""
 import json
+import argparse
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -7,10 +8,14 @@ import uharfbuzz as hb
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
+LOCAL = False
 
 
 def load_font(edition, style):
-    if edition == "writing":
+    if LOCAL:
+        prefix = "Dorost" if edition == "writing" else "DorostSpelling"
+        data = (ROOT / "build" / f"{prefix}{style}.ttf").read_bytes()
+    elif edition == "writing":
         data = (DIST / f"Dorost{style}.ttf").read_bytes()
     else:
         package = DIST / "Dorost-Spelling-1.300.zip"
@@ -49,6 +54,9 @@ def check(edition, style, pairs):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--local", action="store_true", help="test the files in build/")
+    LOCAL = parser.parse_args().local
     examples = json.loads((ROOT / "tests/examples.json").read_text(encoding="utf-8"))
     if set(examples) != {"writing", "spelling"} or not all(examples.values()):
         raise ValueError("Include examples for both editions")

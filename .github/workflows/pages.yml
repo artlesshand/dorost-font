@@ -32,8 +32,12 @@ jobs:
           for file in spelling.html media/spelling-poster.jpg media/spelling.mp4 media/spelling-highlight.mp4; do
             grep -F "  $file" SHA256SUMS.txt | shasum -a 256 -c -
           done
+      - name: Stage only the public website and downloads
+        run: |
+          mkdir site
+          cp -R .nojekyll *.html *.txt media dist benchmark spelling site/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: .
+          path: site
       - id: publish
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

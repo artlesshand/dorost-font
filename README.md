@@ -2,9 +2,9 @@
 
 # درست · Dorost
 
-Persian proofreading built into OpenType fonts
+**فارسی** · [English](README.en.md) · [العربية](README.ar.md)
 
-[وب‌سایت](https://artlesshand.github.io/dorost-font/) · [راهنمای نصب](https://artlesshand.github.io/dorost-font/guide.html) · [مشارکت](CONTRIBUTING.md) · [گزارش خطا](https://github.com/artlesshand/dorost-font/issues/new/choose)
+[وب‌سایت](https://artlesshand.github.io/dorost-font/) · [راهنمای نصب](https://artlesshand.github.io/dorost-font/guide.html) · [ساخت قلم](compiler/README.md) · [مشارکت](CONTRIBUTING.md) · [گزارش خطا](https://github.com/artlesshand/dorost-font/issues/new/choose)
 
 </div>
 
@@ -34,13 +34,15 @@ Persian proofreading built into OpenType fonts
 
 [ساختار نگارش](https://artlesshand.github.io/dorost-font/engineering.html) · [ساختار املا](https://artlesshand.github.io/dorost-font/spelling-engineering.html)
 
-## مشارکت
+## ساخت قلم و مشارکت
 
-برای گزارش یک خطا، [یک نمونهٔ کوتاه و شکل درستش را بفرستید](https://github.com/artlesshand/dorost-font/issues/new/choose). متن خصوصی را از نمونه حذف کنید.
+[مخزن را فورک کنید](https://github.com/artlesshand/dorost-font/fork) و با [راهنمای ساخت](compiler/README.md) هر دو قلم را بسازید. کد کامپایلر و همهٔ قواعد نسخه‌های پایدار نگارش ۴٫۰۰۲ و املا ۱٫۳۰۰ در مخزن هستند. ساخت نسخهٔ آزمایشی و جداگانهٔ املا ۱٫۳۱۲ برای ویندوز به فایل‌های دیگری نیاز دارد که اینجا در دسترس نیستند.
 
-این مخزن شامل وب‌سایت، فایل‌های منتشرشدهٔ قلم‌ها، نتایج ارزیابی و آزمون‌های نمونه است. ابزار ساخت قلم و مجموعهٔ کامل قواعد در این مخزن نیستند. برای اجرای سایت، افزودن نمونه و آزمایش هر دو قلم، [راهنمای مشارکت](CONTRIBUTING.md) را بخوانید.
+برای افزودن آزمون یا تغییر قواعد، [راهنمای مشارکت](CONTRIBUTING.md) را بخوانید. برای گزارش خطا، [یک نمونهٔ کوتاه و شکل درستش را بفرستید](https://github.com/artlesshand/dorost-font/issues/new/choose). اطلاعات شخصی را از نمونه حذف کنید.
 
-## مجوز قلم‌ها
+## مجوزها
+
+کد کامپایلر با مجوز [MIT](compiler/LICENSE) و داده‌های واژگانی اقتباس‌شده با مجوز [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) منتشر می‌شوند.
 
 «درست» بر پایهٔ [استعداد](https://github.com/aminabedi68/Estedad) و [وزیرمتن](https://github.com/rastikerdar/vazirmatn) ساخته شده است. فایل‌های قلم با مجوز [SIL OFL 1.1](OFL.txt) منتشر می‌شوند. هنگام بازنشر، [مجوز استعداد](Estedad-OFL.txt) و توضیحات [نگارش](NOTICES.txt) و [املا](spelling/NOTICES.txt) را هم حفظ کنید.
 
