@@ -15,7 +15,10 @@
 <meta property="og:title" content="قلم درست | دو نسخه برای بازخوانی فارسی">
 <meta property="og:description" content="«درست · نگارش» پنج نوع خطای نگارشی را نشان می‌دهد. «درست · املا» روی رایانه املای پیشنهادی را زیر واژه نشان می‌دهد.">
 <link rel="stylesheet" href="media/family.css">
-<link rel="stylesheet" href="media/type.css">
+<link rel="stylesheet" href="media/type.css"><!-- locale --><link rel="alternate" hreflang="fa" href="https://artlesshand.github.io/dorost-font/index.html">
+<link rel="alternate" hreflang="en" href="https://artlesshand.github.io/dorost-font/index-en.html">
+<link rel="alternate" hreflang="ar" href="https://artlesshand.github.io/dorost-font/index-ar.html">
+<link rel="stylesheet" href="media/locales.css"><!-- /locale -->
 
 
 <script>
@@ -36,11 +39,11 @@ addEventListener('hashchange',followOldLink)
   <a href="spelling.html"><span>نسخهٔ </span>املا</a>
   <a href="guide.html">راهنما<span>ی نصب</span></a>
  </nav>
-</header>
+<!-- locale --><div class="languages" dir="ltr"><a href="index.html" lang="fa" hreflang="fa" aria-current="page">فارسی</a> <a href="index-en.html" lang="en" hreflang="en">English</a> <a href="index-ar.html" lang="ar" hreflang="ar">العربية</a></div><!-- /locale --></header>
 <main>
  <div class="opening">
   <div>
-   <h1>درست بنویسید<span>.</span></h1>
+   <!-- locale --><a class="source-link" href="https://github.com/artlesshand/dorost-font/tree/main/compiler">متن‌باز در گیت‌هاب</a><!-- /locale --><h1>درست بنویسید<span>.</span></h1>
    <p>یک جمله، پنج خطای نگارشی و یک غلط املایی</p>
   </div>
  </div>
@@ -112,7 +115,11 @@ styles.forEach((button,index)=>button.onclick=()=>{
  <p>برای حروف فارسی «درست» از قلم <a href="https://github.com/aminabedi68/Estedad">استعداد</a>، اثر امین عابدی و همکارانش، استفاده کردم. نقطه‌ها را کمی بزرگ‌تر و رقم‌های فارسی را هم‌عرض کردم.</p>
  <a href="https://www.linkedin.com/in/artless/">فرزان بالکانی</a></div>
 </section>
-</main>
+<!-- locale --><section class="source-info" id="source">
+ <h2>درست متن‌باز است</h2>
+ <div><p>کد کامپایلر و همهٔ قواعد نسخه‌های پایدار نگارش ۴٫۰۰۲ و املا ۱٫۳۰۰ در گیت‌هاب منتشر شده‌اند. می‌توانید قواعد را تغییر دهید و هر دو قلم را بسازید.</p>
+ <a href="https://github.com/artlesshand/dorost-font/tree/main/compiler">راهنمای ساخت</a> · <a href="https://github.com/artlesshand/dorost-font/blob/main/CONTRIBUTING.md">مشارکت</a></div>
+</section><!-- /locale --></main>
 <footer class="site-footer">
  <a href="index.html#story">دربارهٔ درست</a>
  <a href="engineering.html">ساخت قلم</a>

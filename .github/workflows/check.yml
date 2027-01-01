@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - run: python3 i18n/build.py && git diff --exit-code && python3 tests/locales.py
       - run: sha256sum --check SHA256SUMS.txt
       - run: python3 -m venv .venv && .venv/bin/python -m pip install -r tests/requirements.txt
       - run: .venv/bin/python tests/check.py

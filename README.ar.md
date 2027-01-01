@@ -4,7 +4,7 @@
 
 [فارسی](README.fa.md) · [English](README.en.md) · **العربية**
 
-[الموقع](https://artlesshand.github.io/dorost-font/) · [دليل التثبيت](https://artlesshand.github.io/dorost-font/guide.html) · [بناء الخطوط](compiler/README.md) · [المساهمة](CONTRIBUTING.md) · [الإبلاغ عن مشكلة](https://github.com/artlesshand/dorost-font/issues/new/choose)
+[الموقع](https://artlesshand.github.io/dorost-font/index-ar.html) · [دليل التثبيت](https://artlesshand.github.io/dorost-font/guide-ar.html) · [بناء الخطوط](compiler/README.md) · [المساهمة](CONTRIBUTING.md) · [الإبلاغ عن مشكلة](https://github.com/artlesshand/dorost-font/issues/new/choose)
 
 </div>
 
@@ -18,13 +18,13 @@
 
 يتحقق من المسافات وأنصاف المسافات وعلامات الترقيم والخلط بين الهاء في آخر الكلمة والكسرة. وينبّه إلى استعمال الحرفين «ي» و«ك» والأرقام «٤٥٦» بأشكالها العربية في النص الفارسي. مثلًا، يضع علامة على «مینویسم» لتكتبها «می‌نویسم».
 
-[تنزيل خط الكتابة](https://artlesshand.github.io/dorost-font/dorost.html#download) · [التجربة في المتصفح](https://artlesshand.github.io/dorost-font/dorost.html#play) · [نتائج الاختبار](https://artlesshand.github.io/dorost-font/report.html)
+[تنزيل خط الكتابة](https://artlesshand.github.io/dorost-font/dorost-ar.html#download) · [التجربة في المتصفح](https://artlesshand.github.io/dorost-font/dorost-ar.html#play) · [نتائج الاختبار](https://artlesshand.github.io/dorost-font/report.html)
 
 ### <img src="media/edition-spelling.svg" width="26" alt=""> املا · الإملاء
 
 خطّ أكبر حجمًا مخصّص للحاسوب. يحدّد الأخطاء الإملائية ويعرض التصحيح المقترح تحت الكلمة. مثلًا، يظهر «تلویزیون» تحت «تلیزون». تراعي بعض القواعد الكلمات المجاورة، لكن الخط لا يحلّل معنى الجملة.
 
-[تنزيل خط الإملاء](https://artlesshand.github.io/dorost-font/spelling.html#download) · [نتائج الاختبار](https://artlesshand.github.io/dorost-font/spelling-report.html)
+[تنزيل خط الإملاء](https://artlesshand.github.io/dorost-font/spelling-ar.html#download) · [نتائج الاختبار](https://artlesshand.github.io/dorost-font/spelling-report.html)
 
 لكل خط أسلوبان لعرض الأخطاء. يضع **Underline** خطًا تحت الخطأ، ويلوّن **Highlight** خلفيته. اختر الملف المناسب لنظام التشغيل والبرنامج. إذا كنت تستخدم Word على جهاز ماك، ابدأ بنسخة من المستند المرفق.
 

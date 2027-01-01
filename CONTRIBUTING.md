@@ -61,3 +61,7 @@ Use 0 for Arabic characters or spelling, 1 for spacing, 2 for punctuation and 3 
 Commit the relevant files on your branch, then run `git push -u origin improve-example`. Open a pull request against `artlesshand/dorost-font:main`. Describe the change, how you tested it and any related issue. Include before and after screenshots for layout changes.
 
 Pull requests run read-only checks for release checksums and font examples. A fork can preview locally without enabling Pages. To publish your own copy, enable GitHub Actions as the Pages source in your fork and manually run **Publish Dorost** on its main branch. Check links and redistribution permissions before publishing.
+
+## Translate the website
+
+Edit the Persian HTML outside the generated locale blocks and update the corresponding English and Arabic strings in [messages.json](i18n/messages.json). Keep the Persian proofreading examples in their original script. Run `python3 i18n/build.py` to regenerate the localized pages and player scripts, then `python3 tests/locales.py` to check navigation and downloads. Refresh the changed release checksums and commit the generated files alongside the source.

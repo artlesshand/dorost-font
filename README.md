@@ -16,7 +16,7 @@
 
 Dorost is a pair of OpenType fonts for proofreading Persian as you type. **Writing** flags spacing, punctuation, common mix-ups between final ه and kasra, and selected Arabic letters and digits. **Spelling** shows suggested corrections below misspelled words. Both leave your text unchanged.
 
-[English guide](README.en.md) · [Download Writing](https://artlesshand.github.io/dorost-font/dorost.html#download) · [Download Spelling](https://artlesshand.github.io/dorost-font/spelling.html#download)
+[English guide](README.en.md) · [Download Writing](https://artlesshand.github.io/dorost-font/dorost-en.html#download) · [Download Spelling](https://artlesshand.github.io/dorost-font/spelling-en.html#download)
 
 <div dir="rtl">
 
@@ -24,7 +24,7 @@ Dorost is a pair of OpenType fonts for proofreading Persian as you type. **Writi
 
 «درست» خطّان لتدقيق النصوص الفارسية أثناء الكتابة. ينبّه خط **نگارش** إلى أخطاء المسافات والترقيم والخلط بين الهاء في آخر الكلمة والكسرة، وإلى استخدام بعض الحروف والأرقام بأشكالها العربية. يعرض خط **املا** التصحيح المقترح تحت الكلمة. يبقى النص كما كتبته في الحالتين.
 
-[الدليل بالعربية](README.ar.md) · [تنزيل خط الكتابة](https://artlesshand.github.io/dorost-font/dorost.html#download) · [تنزيل خط الإملاء](https://artlesshand.github.io/dorost-font/spelling.html#download)
+[الدليل بالعربية](README.ar.md) · [تنزيل خط الكتابة](https://artlesshand.github.io/dorost-font/dorost-ar.html#download) · [تنزيل خط الإملاء](https://artlesshand.github.io/dorost-font/spelling-ar.html#download)
 
 </div>
 

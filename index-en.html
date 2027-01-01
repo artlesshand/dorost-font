@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<link rel="preload" href="media/type/Estedad.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/icon.svg">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://artlesshand.github.io/dorost-font/index-en.html">
+<meta property="og:url" content="https://artlesshand.github.io/dorost-font/index-en.html">
+<title>Dorost | Open-source fonts for Persian proofreading</title>
+<meta name="description" content="Compare two open-source fonts for Persian. Writing flags five types of writing errors. Spelling suggests corrections below words.">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dorost | Open-source fonts for Persian proofreading">
+<meta property="og:description" content="Compare two open-source fonts for Persian. Writing flags five types of writing errors. Spelling suggests corrections below words.">
+<link rel="stylesheet" href="media/family.css">
+<link rel="stylesheet" href="media/type.css"><!-- locale --><link rel="alternate" hreflang="fa" href="https://artlesshand.github.io/dorost-font/index.html">
+<link rel="alternate" hreflang="en" href="https://artlesshand.github.io/dorost-font/index-en.html">
+<link rel="alternate" hreflang="ar" href="https://artlesshand.github.io/dorost-font/index-ar.html">
+<link rel="stylesheet" href="media/locales.css"><!-- /locale -->
+
+
+<script>
+function followOldLink(){
+ const id=location.hash.slice(1)
+ if(id==='spelling'||id==='spelling-title')location.replace('spelling-en.html')
+ else if(['play','editor','film','features','accuracy','making','download','proof-switch','making-title','watch','compare','corrected'].includes(id))location.replace('dorost-en.html#'+id)
+}
+followOldLink()
+addEventListener('hashchange',followOldLink)
+</script>
+<body id="home">
+<header class="site-header">
+ <a href="index-en.html" class="brand"><img src="media/icon.svg" width="88" height="36" alt="Dorost"></a>
+ <nav aria-label="Main navigation">
+  <a href="index-en.html" aria-current="page">Compare</a>
+  <a href="dorost-en.html">Writing</a>
+  <a href="spelling-en.html">Spelling</a>
+  <a href="guide-en.html">Setup</a>
+ </nav>
+<!-- locale --><div class="languages" dir="ltr"><a href="index.html" lang="fa" hreflang="fa">فارسی</a> <a href="index-en.html" lang="en" hreflang="en" aria-current="page">English</a> <a href="index-ar.html" lang="ar" hreflang="ar">العربية</a></div><!-- /locale --></header>
+<main>
+ <div class="opening">
+  <div>
+   <!-- locale --><a class="source-link" href="https://github.com/artlesshand/dorost-font/tree/main/compiler">Open source on GitHub</a><!-- /locale --><h1>Proofread your Persian<span>.</span></h1>
+   <p>One sentence, five writing errors and one misspelling</p>
+  </div>
+ </div>
+ <div class="style-picker">
+  <div class="mode" role="group" aria-label="Display style for both examples" hidden>
+   <button type="button" aria-pressed="true">Underline</button>
+   <button type="button" aria-pressed="false">Highlight</button>
+   <button type="button" aria-pressed="false" aria-label="Example after manual correction">Corrected</button>
+  </div>
+ </div>
+ <div class="choices">
+  <article>
+   <div class="edition">
+    <h2><img class="edition-icon" src="media/edition-general.svg" width="44" height="44" alt="">Dorost Writing</h2>
+    <span>Version 4.002</span>
+   </div>
+   <p class="purpose">Checks spaces, half-spaces, punctuation and confusion between final ه and kasra. Also flags the Arabic forms <bdi>ي</bdi> and <bdi>ك</bdi> and the digits <bdi>٤٥٦</bdi> in Persian text.</p>
+   <p class="result">It detected <strong><!-- recall -->97.8%<!-- /recall --></strong> of common errors on average across five test categories.</p>
+   <div class="specimen">
+    <img src="media/general.svg" alt="بابك،میخواهی یکساعت توی اتاقه من تلوزیون تماشا کنیم؟">
+    <img src="media/general-highlight.svg" alt="">
+    <img src="media/correct.svg" alt="">
+   </div>
+   <div class="actions">
+    <a class="primary" href="dorost-en.html" aria-label="Learn about Dorost Writing">Learn more</a>
+    <p class="facts">Web and desktop<span>About 7 MB per desktop font</span></p>
+   </div>
+  </article>
+  <article>
+   <div class="edition">
+    <h2><img class="edition-icon" src="media/edition-spelling.svg" width="44" height="44" alt="">Dorost Spelling</h2>
+    <span>Windows preview 1.312 · Mac 1.300</span>
+   </div>
+   <p class="purpose">Suggests spellings below flagged words. In some phrases, the next word determines which suggestion appears.</p>
+   <p class="result">The Windows preview detected <strong>91.5%</strong> of simulated single-letter omissions.</p>
+   <div class="specimen">
+    <img src="media/suggestion.svg" alt="بابك،میخواهی یکساعت توی اتاقه من تلوزیون تماشا کنیم؟">
+    <img src="media/suggestion-highlight.svg" alt="">
+    <img src="media/correct.svg" alt="">
+   </div>
+   <div class="actions">
+    <a class="primary" href="spelling-en.html" aria-label="Learn about Dorost Spelling">Learn more</a>
+    <p class="facts">Desktop only<span>Windows package · 50.3 MB</span></p>
+   </div>
+  </article>
+ </div>
+<script>
+const picker=document.querySelector('.style-picker .mode')
+picker.hidden=false
+const styles=Array.from(picker.children)
+const choices=document.querySelector('.choices')
+const examples=Array.from(choices.querySelectorAll('.specimen'))
+const original=examples[0].firstElementChild.alt
+const corrected='بابک، می‌خواهی یک ساعت توی اتاق من تلویزیون تماشا کنیم؟'
+styles.forEach((button,index)=>button.onclick=()=>{
+ choices.dataset.view=['line','highlight','correct'][index]
+ examples.forEach(link=>link.firstElementChild.alt=index===2?corrected:original)
+ styles.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+})
+</script>
+<section id="word">
+ <h2>Dorost in Word</h2>
+ <div><p>On Mac, open the <a href="dorost-en.html#mac-word">Writing</a> or <a href="spelling-en.html#mac-word">Spelling</a> document. The font is embedded, so there’s nothing to install.</p>
+ <p>On Windows, install the <a href="dorost-en.html#windows">Writing 4.002</a> or <a href="spelling-en.html#windows">Spelling 1.312 preview</a> package.</p></div>
+</section>
+<section id="story">
+ <h2>About Dorost</h2>
+ <div><p>I built Dorost to catch mistakes in my own editor. I took inspiration from <a href="https://x.com/michael_chomsky/status/2135554079753711864">Michael’s post</a>, <a href="https://github.com/context-dot-dev/slopsans"><bdi>Slop Sans</bdi></a> and <a href="https://geist-mono-highlight.vercel.app/#playground"><bdi>Geist Mono Highlight</bdi></a>.</p>
+ <p>I based the Persian letterforms on <a href="https://github.com/aminabedi68/Estedad">Estedad</a> by Amin Abedi and contributors. I enlarged the dots slightly and made all Persian digits the same width.</p>
+ <a href="https://www.linkedin.com/in/artless/">Farzan Balkani</a></div>
+</section>
+<!-- locale --><section class="source-info" id="source">
+ <h2>Open source</h2>
+ <div><p>The compiler and complete rules for Writing 4.002 and Spelling 1.300 are on GitHub. Fork the project, edit the rules and build both fonts.</p>
+ <a href="https://github.com/artlesshand/dorost-font/tree/main/compiler">Build the fonts</a> · <a href="https://github.com/artlesshand/dorost-font/blob/main/CONTRIBUTING.md">Contribute</a></div>
+</section><!-- /locale --></main>
+<footer class="site-footer">
+ <a href="index-en.html#story">About Dorost</a>
+ <a href="engineering.html">Engineering (Persian)</a>
+ <a href="report.html">Test report (Persian)</a>
+ <a href="guide-en.html#licenses">Licenses</a>
+ <a href="https://github.com/artlesshand/dorost-font">GitHub</a>
+</footer>
+<script>
+const tilt = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)')
+for(const cover of document.querySelectorAll('.book')){
+ cover.addEventListener('pointermove',event=>{
+  if(!tilt.matches)return
+  const box=cover.getBoundingClientRect()
+  cover.style.setProperty('--pitch', (0.5-(event.clientY-box.top)/box.height)*12+'deg')
+  cover.style.setProperty('--yaw', ((event.clientX-box.left)/box.width-0.5)*16+'deg')
+ })
+ cover.addEventListener('pointerleave',()=>{
+  cover.style.removeProperty('--pitch')
+  cover.style.removeProperty('--yaw')
+ })
+}
+</script>
+</body>
+</html>

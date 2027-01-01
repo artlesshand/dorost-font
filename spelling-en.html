@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<link rel="preload" href="media/type/Estedad.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/favicon.svg">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://artlesshand.github.io/dorost-font/spelling-en.html">
+<meta property="og:url" content="https://artlesshand.github.io/dorost-font/spelling-en.html">
+<title>Dorost Spelling – Persian spelling suggestions for desktop</title>
+<meta name="description" content="Dorost Spelling is an open-source desktop font that marks Persian misspellings and suggests corrections below the word.">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dorost Spelling – Persian spelling suggestions for desktop">
+<meta property="og:description" content="Dorost Spelling is an open-source desktop font that marks Persian misspellings and suggests corrections below the word.">
+<link rel="stylesheet" href="media/product.css">
+<link rel="stylesheet" href="media/type.css"><!-- locale --><link rel="alternate" hreflang="fa" href="https://artlesshand.github.io/dorost-font/spelling.html">
+<link rel="alternate" hreflang="en" href="https://artlesshand.github.io/dorost-font/spelling-en.html">
+<link rel="alternate" hreflang="ar" href="https://artlesshand.github.io/dorost-font/spelling-ar.html">
+<link rel="stylesheet" href="media/locales.css"><!-- /locale -->
+
+
+<noscript><style>.mode,.switch,.bar{display:none!important}</style></noscript>
+<body id="spelling">
+<a class="skip" href="#play">Skip to examples</a>
+<header class="site-header">
+ <a href="index-en.html" class="brand"><img src="media/icon.svg?v=800" width="88" height="36" alt="Dorost"></a>
+ <nav aria-label="Main navigation">
+  <a href="index-en.html">Compare</a>
+  <a href="dorost-en.html">Writing</a>
+  <a href="spelling-en.html" aria-current="page">Spelling</a>
+  <a href="guide-en.html">Setup</a>
+ </nav>
+<!-- locale --><div class="languages" dir="ltr"><a href="spelling.html" lang="fa" hreflang="fa">فارسی</a> <a href="spelling-en.html" lang="en" hreflang="en" aria-current="page">English</a> <a href="spelling-ar.html" lang="ar" hreflang="ar">العربية</a></div><!-- /locale --></header>
+<main>
+<div class="product-intro">
+ <div class="intro-copy">
+  <p class="meta">Windows preview <bdi>1.312</bdi> · Mac <bdi>1.300</bdi><!-- locale --><span class="source-dot"> · </span><a class="source-link" href="https://github.com/artlesshand/dorost-font/tree/main/compiler">Open source on GitHub</a><!-- /locale --></p>
+  <h1><img class="edition-icon" src="media/edition-spelling.svg" width="44" height="44" alt="">Dorost Spelling</h1>
+ </div>
+ <p class="intro-description">When a letter is missing, the font can flag the word and suggest a spelling below it. Your text stays unchanged.</p>
+ <a class="primary" href="#download">Download</a>
+</div>
+<section id="play" aria-label="Font samples">
+ <div class="examples">
+  <div class="tools" hidden>
+   <label>Sample <select aria-label="Choose an example">
+    <option lang="fa" dir="rtl">تلویزیون</option><option lang="fa" dir="rtl">مراقب خودت باش</option><option lang="fa" dir="rtl">از او مراقبت کن</option>
+   </select></label>
+   <div class="modes mode" role="group" aria-label="Mark style">
+    <button aria-pressed="true">Underline</button><button aria-pressed="false">Highlight</button>
+   </div>
+  </div>
+  <div class="samples" aria-live="polite">
+   <div class="stage">
+   <img src="media/spelling.svg" alt="In تلیزون را روشن کن. the font suggests تلویزیون.">
+   <img src="media/spelling-highlight.svg" alt="" aria-hidden="true">
+  </div>
+   <div class="stage">
+    <img src="media/careful.svg" alt="In مراقبس خودت باش. the font suggests مراقب.">
+    <img src="media/careful-highlight.svg" alt="" aria-hidden="true">
+   </div>
+   <div class="stage">
+    <img src="media/care.svg" alt="In از او مراقبس کن. the font suggests مراقبت.">
+    <img src="media/care-highlight.svg" alt="" aria-hidden="true">
+   </div>
+  </div>
+  <p>These are static samples. Install the font on your computer to check your own text.</p>
+ </div>
+</section>
+<section id="film" aria-label="Dorost Spelling film in Persian">
+
+ <div class="showcase">
+  <div class="screen">
+ <figure class="film" aria-label="Dorost Spelling film in Persian">
+  <video preload="metadata" controls playsinline muted aria-describedby="film-text" poster="media/spelling-poster.jpg" src="media/spelling.mp4" aria-label="One spelling error, two suggestions"></video>
+  <button id="watch" hidden aria-label="Play Dorost Spelling film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></button>
+  <span hidden class="loading" role="status" id="film-loading">Loading video…</span>
+  <p hidden id="film-error" role="status">Video unavailable. <button>Retry</button> · <a href="media/spelling.mp4" download>Download video</a></p>
+  <figcaption hidden id="film-text">The same typo, مراقبس, appears twice. The font suggests مراقب before خودت باش and مراقبت before کن.</figcaption>
+  <div class="bar" hidden>
+   <button id="toggle" aria-label="Play"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M6 4v16l13-8Z"/></svg></button>
+   <input type="range" min="0" max="27" step=".1" value="0" aria-label="Video position">
+   <time>0:00 / 0:27</time>
+   <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </div>
+ </figure>
+ <div class="mode" role="group" aria-label="Mark style"><button aria-pressed="true" data-mode="line">Underline</button><button aria-pressed="false" data-mode="highlight">Highlight</button><span hidden class="loading" role="status"></span></div>
+  </div>
+ </div>
+</section>
+<section id="features">
+ <h2>Examples</h2>
+ <div class="example-head"><span>Sentence</span><span>Misspelling</span><span>Suggestion</span></div>
+ <ul class="features">
+  <li><a href="#play"><span class="row" lang="fa" dir="rtl">… را روشن کن.</span><span lang="fa" class="example row"><span>تلیزون</span>تلویزیون</span></a></li>
+  <li><a href="#play"><span class="row" lang="fa" dir="rtl">… خودت باش.</span><span lang="fa" class="example row"><span>مراقبس</span>مراقب</span></a></li>
+  <li><a href="#play"><span class="row" lang="fa" dir="rtl">از او … کن.</span><span lang="fa" class="example row"><span>مراقبس</span>مراقبت</span></a></li>
+ </ul>
+ <p>In the last two examples the next word determines the suggestion. On its own, مراقبس gets a warning only. The font does not interpret meaning.</p>
+</section>
+<section id="accuracy" aria-label="Test results">
+ <div class="overall">
+  <h2>Missing letters in <span>Spelling for Windows</span> 1.312</h2>
+  <div class="metrics">
+   <div class="metric"><b>91.5%</b><h3>Omissions detected</h3><p>8,553 warnings in 9,349 examples</p></div>
+   <div class="metric"><b>73.1%</b><h3>Exact suggestions</h3><p>The font suggested the original word in 6,838 cases.</p></div>
+  </div>
+ </div>
+ <p>Of 10,000 new sentences from Digikala reviews, 9,349 qualified for this test. We removed one letter from inside a word in each sentence. These scores apply only to that experiment.</p>
+ <a class="more" href="spelling-report.html">Method and full results (Persian)</a>
+</section>
+<section id="making" aria-labelledby="making-title">
+ <div>
+  <h2 id="making-title">Inside the font</h2>
+  <p>The font draws the suggestion as a small glyph below the word. The suggestion stays out of copied text.</p>
+  <a class="more" href="spelling-engineering.html">Spelling technical guide (Persian)</a>
+ </div>
+ <figure class="proof">
+  <img src="media/spelling.svg" alt="تلیزون را روشن کن. Suggested spelling is تلویزیون.">
+  <label class="switch row"><input id="proof-switch" type="checkbox" role="switch" checked>Show suggestion</label>
+ </figure>
+</section>
+<section id="download">
+ <div class="bundle">
+  <h2>Download Dorost Spelling</h2>
+  <p class="release word-links">Word for <a href="#mac-word">Mac</a> or <a href="#windows">Windows</a></p>
+  <h3>Spelling for Mac and Windows · 1.300</h3>
+
+  <p class="summary">Includes both styles and sample files. For desktop installation only.</p>
+  <div class="download-actions">
+   <a class="primary" download data-bytes="96650907" data-sha256="cfefacbdbc32000fdd246dc6db63cee943e6adc3b20b62836e4855fe28977327" href="dist/Dorost-Spelling-1.300.zip">Download 1.300 <small dir="ltr">ZIP · 96.7 MB</small></a>
+   <a class="more" href="guide-en.html#spelling">Setup guide</a>
+  </div>
+
+ </div>
+ <table class="files" aria-label="Fonts in this package">
+  <thead><tr><th scope="col">Style</th><th scope="col">Desktop file</th></tr></thead>
+  <tbody>
+   <tr><th scope="row"><span class="sample-line">Underline</span><bdi>Dorost Spelling Underline</bdi></th><td dir="ltr">TTF · 161.81 MB</td></tr>
+   <tr><th scope="row"><span class="sample-highlight">Highlight</span><bdi>Dorost Spelling Highlight</bdi></th><td dir="ltr">TTF · 161.98 MB</td></tr>
+  </tbody>
+ </table>
+ <div class="word-options">
+  <div id="mac-word" class="word-download">
+   <h3>Spelling for Word on Mac · 1.300</h3>
+   <p>The font is embedded. Make a copy and replace the sample text. Each <bdi>DOCX</bdi> is about 45 MB.</p>
+   <div class="download-actions">
+    <a class="more" download data-bytes="44808611" data-sha256="19013d38670c594233cb33e6b2297147ed7c7e01572efb82d409e5c4b3761809" href="dist/word/DorostSpellingUnderline-Word.docx">Download Underline</a>
+    <a class="more" download data-bytes="44817195" data-sha256="afc20c7ed05a82171538e5cc88b247f8530175687172143bd30686f0c7af08ab" href="dist/word/DorostSpellingHighlight-Word.docx">Download Highlight</a>
+   </div>
+   <a class="more" href="guide-en.html#mac-word">Using Word on Mac</a>
+  </div>
+  <div id="windows" class="word-download">
+   <h3>Spelling for Word on Windows · Preview 1.312</h3>
+   <p class="summary">Install the font collection once for both styles. If a phrase wraps onto another line, you may see only a warning. Check brand names and informal words before editing.</p>
+   <div class="download-actions">
+    <a download href="dist/Dorost-Windows-Spelling-1.312-RC.zip" data-bytes="50273982" data-sha256="b291c8b3a5e5d71fb012c3c30b307585179db15354167e0325c083b9446c5916" class="primary">Download for Windows <small dir="ltr">ZIP · 50.3 MB</small></a>
+    <a class="more" href="guide-en.html#windows">Word setup guide</a>
+   </div>
+
+  </div>
+ </div>
+</section>
+</main>
+<footer class="site-footer">
+ <a href="index-en.html#story">About Dorost</a>
+ <a href="spelling-engineering.html">Engineering (Persian)</a>
+ <a href="spelling-report.html">Test report (Persian)</a>
+ <a href="guide-en.html#licenses">Licenses</a>
+ <a href="https://github.com/artlesshand/dorost-font">GitHub</a>
+</footer>
+<script src="media/film-en.js"></script>
+<script>
+const switchFilm=createFilmPlayer('media/spelling')
+const select=document.querySelector('#play select')
+const stages=document.querySelectorAll('.stage')
+const proof=document.querySelector('.proof img')
+const toggle=document.querySelector('#proof-switch')
+function showSample(index){
+ select.selectedIndex=index
+ stages.forEach((stage,i)=>stage.hidden=i!==index)
+}
+select.onchange=()=>showSample(select.selectedIndex)
+document.querySelectorAll('.features a').forEach((a,i)=>a.onclick=()=>showSample(i))
+showSample(0)
+document.querySelector('#play .tools').hidden=false
+toggle.onchange=()=>{
+ proof.src=stages[0].children[document.querySelector('.examples').classList.contains('highlight')?1:0].src.replace('.svg',toggle.checked?'.svg':'-hidden.svg')
+ proof.alt='تلیزون را روشن کن.'+(toggle.checked?' Suggested spelling is تلویزیون.':'')
+}
+const groups=document.querySelectorAll('.mode')
+groups.forEach(group=>group.querySelectorAll('button').forEach((button,i)=>{
+ button.onclick=()=>{
+  document.querySelector('.examples').classList.toggle('highlight',i===1)
+  groups.forEach(g=>g.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j))))
+  toggle.onchange()
+  switchFilm(i===1)
+ }
+}))
+</script>
+<script src="media/download-en.js?v=6"></script>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><link rel="preload" href="media/type/Estedad.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/favicon.svg"><title>دليل تثبيت درست</title>
+<style>
+body{max-width:760px;padding:32px 20px 72px;margin:auto;font:17px/2 Estedad,Tahoma,sans-serif;font-feature-settings:"calt" 0;color:#0f172a;background:#f2f5f8}
+a,button{color:#1d4ed8;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:none}a:hover,button:hover{text-decoration:underline}
+h1{font-size:clamp(28px,5vw,42px)}h2{margin-top:40px;border-top:1px solid #dce1e9;padding-top:24px}h3{margin-bottom:0}p{margin:8px 0 16px}li{margin-bottom:10px}bdi{overflow-wrap:anywhere}
+pre{font:14px/1.7 monospace;overflow:auto;padding:16px;background:#edf1f6;border-radius:10px}
+</style>
+<link rel="stylesheet" href="media/type.css"><!-- locale --><link rel="alternate" hreflang="fa" href="https://artlesshand.github.io/dorost-font/guide.html">
+<link rel="alternate" hreflang="en" href="https://artlesshand.github.io/dorost-font/guide-en.html">
+<link rel="alternate" hreflang="ar" href="https://artlesshand.github.io/dorost-font/guide-ar.html">
+<link rel="canonical" href="https://artlesshand.github.io/dorost-font/guide-ar.html">
+<link rel="stylesheet" href="media/locales.css"><!-- /locale -->
+<body class="document">
+<header class="site-header">
+ <a href="index-ar.html" class="brand"><img src="media/icon.svg?v=800" width="88" height="36" alt="درست"></a>
+ <nav aria-label="التنقل الرئيسي">
+  <a href="index-ar.html">مقارنة</a>
+  <a href="dorost-ar.html">الكتابة</a>
+  <a href="spelling-ar.html">الإملاء</a>
+  <a href="guide-ar.html" aria-current="page">التثبيت</a>
+ </nav>
+<!-- locale --><div class="languages" dir="ltr"><a href="guide.html" lang="fa" hreflang="fa">فارسی</a> <a href="guide-en.html" lang="en" hreflang="en">English</a> <a href="guide-ar.html" lang="ar" hreflang="ar" aria-current="page">العربية</a></div><!-- /locale --></header>
+<main>
+<h1>دليل التثبيت والاستخدام</h1><!-- locale --><a class="source-link" href="https://github.com/artlesshand/dorost-font/tree/main/compiler">مفتوح المصدر على غيت هب</a><!-- /locale -->
+<nav class="contents" aria-label="محتويات الدليل">
+ <a href="#download">الكتابة</a><a href="#web">التثبيت على الويب</a><a href="#spelling">الإملاء</a><a href="#mac-word">وورد على ماك</a><a href="#windows">وورد على ويندوز</a>
+</nav>
+<section id="download">
+ <h2 class="edition-heading"><img class="edition-icon" src="media/edition-general.svg" width="44" height="44" alt="">تثبيت خط الكتابة</h2>
+ <p class="bundle"><a href="dorost-ar.html#download">نزّل حزمة الكتابة</a> وفكّ ضغطها. استخدم ملف <bdi>TTF</bdi> للحاسوب وملف <bdi>WOFF2</bdi> للويب.</p>
+ <div class="guides">
+  <article>
+   <h3>ماك وويندوز</h3>
+   <ol>
+    <li>افتح ملف الخط على ماك أو ويندوز واضغط على زر التثبيت.</li>
+    <li>أعد فتح المحرّر واختر <bdi>Dorost Underline</bdi> أو <bdi>Dorost Highlight</bdi> للنص الفارسي.</li>
+    <li>إذا لم تظهر العلامات، افتح إعدادات <bdi>OpenType</bdi> وفعّل <bdi>Contextual Alternates</bdi> أو <bdi>calt</bdi>.</li>
+   </ol>
+   <h3>التجربة على ماك وويندوز</h3>
+    <p>على ماك افتح <bdi>TextEdit</bdi> ومن قائمة <bdi>Format</bdi> اختر <bdi>Make Rich Text</bdi> ثم اضغط على <bdi>⌘T</bdi> لاختيار الخط.</p>
+    <p>افتح ملف <bdi>RTF</bdi> المرفق مع النمط الذي اخترته في حزمة الكتابة. يجب أن تظهر العلامات في المثال الأيمن فقط من كل صف. قد تعرضها بعض البرامج بلون واحد.</p>
+
+   <p>لتصدير ملف <bdi>PDF</bdi> دون علامات، غيّر الخط قبل الحفظ.</p>
+  </article>
+  <article>
+   <h2 id="web">التثبيت على الويب</h2>
+   <p>ضع ملف الخط بجوار ملف <bdi>CSS</bdi> ثم أضف الشيفرة التالية إلى ورقة الأنماط وطبّق الفئة <bdi>dorost</bdi> على حقل النص.</p>
+   <p>للتظليل، غيّر اسم الخط في الموضعين إلى <bdi>Dorost Highlight</bdi> واسم الملف إلى <bdi>DorostHighlight.woff2</bdi>.</p>
+   <div class="snippet"><pre dir="ltr"><code>@font-face {
+  font-family: "Dorost Underline";
+  src: url("./DorostUnderline.woff2")
+       format("woff2");
+}
+.dorost {
+  font-family: "Dorost Underline", sans-serif;
+  font-feature-settings: "calt" 1;
+}</code></pre>
+    <button class="row" id="cssCopy"><span aria-live="polite">نسخ CSS</span></button>
+   </div>
+   <h3>مثال HTML</h3>
+    <pre dir="ltr">&lt;textarea class="dorost"
+  lang="fa" dir="rtl"
+  spellcheck="false"&gt;كتاب&lt;/textarea&gt;</pre>
+
+  </article>
+ </div>
+ <div class="test"><h3>اختبار التثبيت</h3>
+ <p>اكتب «<span>كتاب</span>». يجب أن تظهر علامة بلون توتي. غيّر الكلمة إلى «کتاب» لتختفي العلامة. <a href="dorost-ar.html#play">جرّب في المتصفح</a></p></div>
+</section>
+<h3>لماذا لا تظهر بعض العلامات؟</h3>
+  <p>تعالج بعض التطبيقات، ومنها سفاري، كل كلمة على حدة. قد لا ترصد أخطاء مثل «می خواهم» أو «پیرهن بزرگه من». جرّب المثالين في كروم.</p>
+ <section id="mac-word">
+  <h2>وورد على ماك</h2>
+  <p>نزّل مستند <a href="dorost-ar.html#mac-word">الكتابة 4.002</a> أو <a href="spelling-ar.html#mac-word">الإملاء 1.300</a> بالنمط الذي تفضّله. الخط مضمّن في ملف <bdi>DOCX</bdi> نفسه.</p>
+  <ol>
+   <li>افتح المستند في وورد وأنشئ نسخة.</li>
+   <li>استبدل المثال بنصّك. عند اللصق، اختر <bdi>Keep Text Only</bdi> للحفاظ على خط المستند.</li>
+   <li>غيّر الخط قبل التصدير دون علامات.</li>
+  </ol>
+ </section>
+ <section id="windows">
+  <h2>وورد على ويندوز</h2>
+  <p>اختبرنا النسخة التجريبية 1.312 في وورد على ويندوز. قد يؤدي انقسام العبارة بين سطرين إلى ظهور التنبيه وحده. راجع الأسماء والكلمات العامية بعناية.</p>
+  <p>فكّ ضغط حزمة <a href="dorost-ar.html#windows">الكتابة</a> أو <a href="spelling-ar.html#windows">الإملاء</a> ثم أغلق وورد وأزل الإصدار القديم إن وُجد.</p>
+  <p>انقر بزر الفأرة الأيمن على ملف الإملاء <bdi>TTC</bdi> أو ملفّات الكتابة <bdi>TTF</bdi> واختر <bdi>Install</bdi> ثم أعد فتح وورد. للإملاء اختر <bdi>Dorost UGC Spelling</bdi> وللكتابة اختر <bdi>Dorost</bdi> متبوعًا باسم النمط <bdi>Underline</bdi> أو <bdi>Highlight</bdi>.</p>
+  <p>افتح المستند التجريبي. إذا لم تظهر العلامات، افتح إعدادات الخط المتقدمة وفعّل <bdi>Contextual Alternates</bdi>. زِد تباعد الأسطر إذا لم تظهر الاقتراحات كاملة. يبقى النص كما كتبته.</p>
+ </section>
+ <section id="spelling">
+  <h2 class="edition-heading"><img class="edition-icon" src="media/edition-spelling.svg" width="44" height="44" alt="">تثبيت خط الإملاء</h2>
+  <p><a href="spelling-ar.html">درست للإملاء</a> يراجع الإملاء فقط. استخدم خط الكتابة للمسافات وعلامات الترقيم وغيرها.</p>
+  <ol>
+   <li>فكّ ضغط الحزمة. ثبّت <bdi>Dorost Spelling Underline</bdi> للتسطير أو <bdi>Dorost Spelling Highlight</bdi> للتظليل. حجم كل ملف <bdi>TTF</bdi> نحو 162 ميغابايت.</li>
+   <li>أعد فتح المحرّر وافتح ملف <bdi>RTF</bdi> المرفق مع الخط. يجب أن ترى «تلویزیون» أسفل «تلیزون».</li>
+   <li>إذا لم تظهر العلامات، فعّل <bdi>Contextual Alternates (calt)</bdi>. اضبط تباعد الأسطر على 2.5 لتوفير مساحة للاقتراحات.</li>
+  </ol>
+  <p>لعرض التنبيهات فقط، فعّل <bdi>Stylistic Set 2 (ss02)</bdi> إن كان متاحًا. عدّل الكلمة بنفسك لتصحيحها.</p>
+ </section>
+ <h2 id="licenses">التصميم والتراخيص</h2>
+   <p>تستند الحروف الفارسية إلى خط <a href="https://github.com/aminabedi68/Estedad">استعداد</a> بالوزن العادي، الإصدار 8.5 من تصميم أمين عابدي وفريقه. في درست كبّرنا النقاط بنسبة 4.5% ووحّدنا عرض الأرقام الفارسية.</p>
+   <p>بعض قواعد اتصال الحروف وأشكالها البديلة مأخوذة من وزيرمتن. لست بحاجة إلى تثبيت الخطّين الأصليين. ترخيص الخطوط هو <bdi>SIL OFL 1.1</bdi>.</p>
+   <p>يستخدم المعجم بيانات معدّلة من <a href="https://huggingface.co/datasets/Phazel/persian-wikipedia-spelling-corrections">تصحيحات الإملاء في ويكيبيديا الفارسية</a> بموجب ترخيص <bdi>CC BY-SA 4.0</bdi>.</p>
+   <a href="NOTICES.txt">مصادر الكتابة</a> · <a href="spelling/NOTICES.txt">مصادر الإملاء</a> · <a href="Estedad-OFL.txt">ترخيص استعداد</a> · <a href="OFL.txt">ترخيص وزيرمتن</a>
+
+<!-- locale --><section class="source-info" id="source">
+ <h2>مشروع مفتوح المصدر</h2>
+ <div><p>شيفرة أداة البناء وجميع قواعد الإصدارين المستقرّين للكتابة 4.002 والإملاء 1.300 متاحة على غيت هب. يمكنك نسخ المشروع وتعديل القواعد وبناء الخطّين.</p>
+ <a href="https://github.com/artlesshand/dorost-font/tree/main/compiler">دليل البناء</a> · <a href="https://github.com/artlesshand/dorost-font/blob/main/CONTRIBUTING.md">المساهمة</a></div>
+</section><!-- /locale --></main>
+<footer class="site-footer">
+ <a href="index-ar.html#story">عن درست</a>
+ <a href="engineering.html">التفاصيل التقنية بالفارسية</a>
+ <a href="report.html">تقرير الاختبار بالفارسية</a>
+ <a href="guide-ar.html#licenses">التراخيص</a>
+ <a href="https://github.com/artlesshand/dorost-font">غيت هب</a>
+</footer>
+<script>
+const $=s=>document.querySelector(s)
+const cssCopy=$('#cssCopy')
+let timer
+cssCopy.onclick=async()=>{
+ const code=$('.snippet code')
+ cssCopy.querySelector('span').textContent='جارٍ النسخ…'
+ let ok=false
+ try{await navigator.clipboard.writeText(code.textContent);ok=true}
+ catch{
+  const selection=getSelection()
+  selection.selectAllChildren(code)
+  ok=document.execCommand('copy')
+  if(ok)selection.removeAllRanges()
+ }
+ clearTimeout(timer)
+ cssCopy.querySelector('span').textContent=ok?'تم النسخ':'انسخ الشيفرة'
+ cssCopy.classList.toggle('done',ok)
+ timer=setTimeout(()=>{
+  cssCopy.querySelector('span').textContent='نسخ CSS'
+  cssCopy.classList.remove('done')
+ },2200)
+}
+</script></html>

@@ -4,7 +4,7 @@
 
 [فارسی](README.fa.md) · **English** · [العربية](README.ar.md)
 
-[Website](https://artlesshand.github.io/dorost-font/) · [Installation](https://artlesshand.github.io/dorost-font/guide.html) · [Build](compiler/README.md) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/artlesshand/dorost-font/issues/new/choose)
+[Website](https://artlesshand.github.io/dorost-font/index-en.html) · [Installation](https://artlesshand.github.io/dorost-font/guide-en.html) · [Build](compiler/README.md) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/artlesshand/dorost-font/issues/new/choose)
 
 </div>
 
@@ -16,13 +16,13 @@ Dorost marks possible errors as you type in Persian. The OpenType font contains 
 
 Checks spaces, Persian half-spaces, punctuation, common mix-ups between final ه and kasra, and Arabic ي, ك and digits ٤٥٦ in Persian text. For example, it flags «مینویسم» so you can write «می‌نویسم».
 
-[Download Writing](https://artlesshand.github.io/dorost-font/dorost.html#download) · [Try in your browser](https://artlesshand.github.io/dorost-font/dorost.html#play) · [Test results](https://artlesshand.github.io/dorost-font/report.html)
+[Download Writing](https://artlesshand.github.io/dorost-font/dorost-en.html#download) · [Try in your browser](https://artlesshand.github.io/dorost-font/dorost-en.html#play) · [Test results](https://artlesshand.github.io/dorost-font/report.html)
 
 ### <img src="media/edition-spelling.svg" width="26" alt=""> Spelling · املا
 
 A larger desktop font that marks misspellings and shows suggestions below them. For example, it shows «تلویزیون» beneath «تلیزون». Some rules check nearby words. The font does not interpret the sentence’s meaning.
 
-[Download Spelling](https://artlesshand.github.io/dorost-font/spelling.html#download) · [Test results](https://artlesshand.github.io/dorost-font/spelling-report.html)
+[Download Spelling](https://artlesshand.github.io/dorost-font/spelling-en.html#download) · [Test results](https://artlesshand.github.io/dorost-font/spelling-report.html)
 
 Each edition offers **Underline** and **Highlight**. Choose the download for your app and operating system. In Word for Mac, start from a copy of the supplied document.
 

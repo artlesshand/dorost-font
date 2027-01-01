@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" dir="ltr"><meta charset="utf-8"><link rel="preload" href="media/type/Estedad.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/favicon.svg"><title>Dorost installation guide</title>
+<style>
+body{max-width:760px;padding:32px 20px 72px;margin:auto;font:17px/2 Estedad,Tahoma,sans-serif;font-feature-settings:"calt" 0;color:#0f172a;background:#f2f5f8}
+a,button{color:#1d4ed8;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:none}a:hover,button:hover{text-decoration:underline}
+h1{font-size:clamp(28px,5vw,42px)}h2{margin-top:40px;border-top:1px solid #dce1e9;padding-top:24px}h3{margin-bottom:0}p{margin:8px 0 16px}li{margin-bottom:10px}bdi{overflow-wrap:anywhere}
+pre{font:14px/1.7 monospace;overflow:auto;padding:16px;background:#edf1f6;border-radius:10px}
+</style>
+<link rel="stylesheet" href="media/type.css"><!-- locale --><link rel="alternate" hreflang="fa" href="https://artlesshand.github.io/dorost-font/guide.html">
+<link rel="alternate" hreflang="en" href="https://artlesshand.github.io/dorost-font/guide-en.html">
+<link rel="alternate" hreflang="ar" href="https://artlesshand.github.io/dorost-font/guide-ar.html">
+<link rel="canonical" href="https://artlesshand.github.io/dorost-font/guide-en.html">
+<link rel="stylesheet" href="media/locales.css"><!-- /locale -->
+<body class="document">
+<header class="site-header">
+ <a href="index-en.html" class="brand"><img src="media/icon.svg?v=800" width="88" height="36" alt="Dorost"></a>
+ <nav aria-label="Main navigation">
+  <a href="index-en.html">Compare</a>
+  <a href="dorost-en.html">Writing</a>
+  <a href="spelling-en.html">Spelling</a>
+  <a href="guide-en.html" aria-current="page">Setup</a>
+ </nav>
+<!-- locale --><div class="languages" dir="ltr"><a href="guide.html" lang="fa" hreflang="fa">فارسی</a> <a href="guide-en.html" lang="en" hreflang="en" aria-current="page">English</a> <a href="guide-ar.html" lang="ar" hreflang="ar">العربية</a></div><!-- /locale --></header>
+<main>
+<h1>Installation and setup</h1><!-- locale --><a class="source-link" href="https://github.com/artlesshand/dorost-font/tree/main/compiler">Open source on GitHub</a><!-- /locale -->
+<nav class="contents" aria-label="Guide contents">
+ <a href="#download">Writing</a><a href="#web">Web setup</a><a href="#spelling">Spelling</a><a href="#mac-word">Word for Mac</a><a href="#windows">Word for Windows</a>
+</nav>
+<section id="download">
+ <h2 class="edition-heading"><img class="edition-icon" src="media/edition-general.svg" width="44" height="44" alt="">Install Dorost Writing</h2>
+ <p class="bundle"><a href="dorost-en.html#download">Download Dorost Writing</a> and unzip it. Use <bdi>TTF</bdi> for desktop and <bdi>WOFF2</bdi> for the web.</p>
+ <div class="guides">
+  <article>
+   <h3>Mac and Windows</h3>
+   <ol>
+    <li>Open the font file on your Mac or PC and choose Install.</li>
+    <li>Reopen your editor and select <bdi>Dorost Underline</bdi> or <bdi>Dorost Highlight</bdi> for Persian text.</li>
+    <li>If no marks appear, open the <bdi>OpenType</bdi> settings and enable <bdi>Contextual Alternates</bdi> or <bdi>calt</bdi>.</li>
+   </ol>
+   <h3>Test on Mac and Windows</h3>
+    <p>On Mac, open <bdi>TextEdit</bdi> and use the <bdi>Format</bdi> menu to select <bdi>Make Rich Text</bdi>. Press <bdi>⌘T</bdi> to choose the font.</p>
+    <p>Open the <bdi>RTF</bdi> sample for your style from the Writing package. Only the right-hand example in each row should be marked. Some apps show marks in one color.</p>
+
+   <p>To export a <bdi>PDF</bdi> without marks, switch fonts before saving.</p>
+  </article>
+  <article>
+   <h2 id="web">Web setup</h2>
+   <p>Put the font file next to your <bdi>CSS</bdi> file. Add the code below to your stylesheet and apply the <bdi>dorost</bdi> class to the text area.</p>
+   <p>For Highlight, change both font names to <bdi>Dorost Highlight</bdi> and the filename to <bdi>DorostHighlight.woff2</bdi>.</p>
+   <div class="snippet"><pre dir="ltr"><code>@font-face {
+  font-family: "Dorost Underline";
+  src: url("./DorostUnderline.woff2")
+       format("woff2");
+}
+.dorost {
+  font-family: "Dorost Underline", sans-serif;
+  font-feature-settings: "calt" 1;
+}</code></pre>
+    <button class="row" id="cssCopy"><span aria-live="polite">Copy CSS</span></button>
+   </div>
+   <h3>HTML example</h3>
+    <pre dir="ltr">&lt;textarea class="dorost"
+  lang="fa" dir="rtl"
+  spellcheck="false"&gt;كتاب&lt;/textarea&gt;</pre>
+
+  </article>
+ </div>
+ <div class="test"><h3>Check the installation</h3>
+ <p>Type “<span>كتاب</span>”. A raspberry mark should appear. Change it to «کتاب» and the mark should disappear. <a href="dorost-en.html#play">Try in the browser</a></p></div>
+</section>
+<h3>Why are some marks missing?</h3>
+  <p>Some apps, including Safari, shape each word separately. They may miss errors in «می خواهم» or «پیرهن بزرگه من». Try the same examples in Chrome.</p>
+ <section id="mac-word">
+  <h2>Word for Mac</h2>
+  <p>Download the <a href="dorost-en.html#mac-word">Writing 4.002</a> or <a href="spelling-en.html#mac-word">Spelling 1.300</a> sample in either style. The font is embedded in the <bdi>DOCX</bdi> file.</p>
+  <ol>
+   <li>Open the document in Word and make a copy.</li>
+   <li>Replace the sample with your text. When pasting, choose <bdi>Keep Text Only</bdi> to keep the document font.</li>
+   <li>Change fonts before exporting without marks.</li>
+  </ol>
+ </section>
+ <section id="windows">
+  <h2>Word for Windows</h2>
+  <p>We tested Spelling 1.312 Preview in Word for Windows. A line break may leave a warning without a suggestion. Review names and informal words carefully.</p>
+  <p>Unzip the <a href="dorost-en.html#windows">Writing</a> or <a href="spelling-en.html#windows">Spelling</a> package. Quit Word and uninstall any older version of the font.</p>
+  <p>Right-click the Spelling <bdi>TTC</bdi> or the Writing <bdi>TTF</bdi> files and choose <bdi>Install</bdi>. Reopen Word. For Spelling select <bdi>Dorost UGC Spelling</bdi> and for Writing select <bdi>Dorost</bdi> followed by <bdi>Underline</bdi> or <bdi>Highlight</bdi>.</p>
+  <p>Open the sample document. If no marks appear, open advanced font settings and enable <bdi>Contextual Alternates</bdi>. Increase line spacing if suggestions are clipped. The font leaves your text unchanged.</p>
+ </section>
+ <section id="spelling">
+  <h2 class="edition-heading"><img class="edition-icon" src="media/edition-spelling.svg" width="44" height="44" alt="">Install Dorost Spelling</h2>
+  <p><a href="spelling-en.html">Dorost Spelling</a> checks spelling only. Use Writing for spacing, punctuation and other writing issues.</p>
+  <ol>
+   <li>Unzip the package. Install <bdi>Dorost Spelling Underline</bdi> for underlines or <bdi>Dorost Spelling Highlight</bdi> for highlights. Each <bdi>TTF</bdi> file is about 162 MB.</li>
+   <li>Reopen the editor and open the <bdi>RTF</bdi> sample for that font. You should see «تلویزیون» beneath «تلیزون».</li>
+   <li>If no marks appear, enable <bdi>Contextual Alternates (calt)</bdi>. Set line spacing to 2.5 to make room for suggestions.</li>
+  </ol>
+  <p>To show only warnings, enable <bdi>Stylistic Set 2 (ss02)</bdi> where available. Edit the word yourself to apply a correction.</p>
+ </section>
+ <h2 id="licenses">Design and licenses</h2>
+   <p>The Persian letters are based on <a href="https://github.com/aminabedi68/Estedad">Estedad</a> Regular 8.5 by Amin Abedi and contributors. Dorost enlarges the dots by 4.5% and gives Persian digits equal widths.</p>
+   <p>Some joining rules and alternate glyphs come from Vazirmatn. Neither base font needs to be installed. The fonts are licensed under <bdi>SIL OFL 1.1</bdi>.</p>
+   <p>The dictionary uses adapted data from <a href="https://huggingface.co/datasets/Phazel/persian-wikipedia-spelling-corrections">Persian Wikipedia spelling corrections</a> under <bdi>CC BY-SA 4.0</bdi>.</p>
+   <a href="NOTICES.txt">Writing credits</a> · <a href="spelling/NOTICES.txt">Spelling credits</a> · <a href="Estedad-OFL.txt">Estedad license</a> · <a href="OFL.txt">Vazirmatn license</a>
+
+<!-- locale --><section class="source-info" id="source">
+ <h2>Open source</h2>
+ <div><p>The compiler and complete rules for Writing 4.002 and Spelling 1.300 are on GitHub. Fork the project, edit the rules and build both fonts.</p>
+ <a href="https://github.com/artlesshand/dorost-font/tree/main/compiler">Build the fonts</a> · <a href="https://github.com/artlesshand/dorost-font/blob/main/CONTRIBUTING.md">Contribute</a></div>
+</section><!-- /locale --></main>
+<footer class="site-footer">
+ <a href="index-en.html#story">About Dorost</a>
+ <a href="engineering.html">Engineering (Persian)</a>
+ <a href="report.html">Test report (Persian)</a>
+ <a href="guide-en.html#licenses">Licenses</a>
+ <a href="https://github.com/artlesshand/dorost-font">GitHub</a>
+</footer>
+<script>
+const $=s=>document.querySelector(s)
+const cssCopy=$('#cssCopy')
+let timer
+cssCopy.onclick=async()=>{
+ const code=$('.snippet code')
+ cssCopy.querySelector('span').textContent='Copying…'
+ let ok=false
+ try{await navigator.clipboard.writeText(code.textContent);ok=true}
+ catch{
+  const selection=getSelection()
+  selection.selectAllChildren(code)
+  ok=document.execCommand('copy')
+  if(ok)selection.removeAllRanges()
+ }
+ clearTimeout(timer)
+ cssCopy.querySelector('span').textContent=ok?'Copied':'Copy the code'
+ cssCopy.classList.toggle('done',ok)
+ timer=setTimeout(()=>{
+  cssCopy.querySelector('span').textContent='Copy CSS'
+  cssCopy.classList.remove('done')
+ },2200)
+}
+</script></html>
