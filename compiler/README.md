@@ -1,6 +1,6 @@
 # Building Dorost
 
-[فارسی](../README.md) · [English](../README.en.md) · [العربية](../README.ar.md)
+[فارسی](../README.fa.md) · [English](../README.en.md) · [العربية](../README.ar.md)
 
 The stable builds use only the files in this directory. No installed fonts, training corpora, private repository or network calls are required after dependency installation. The reference files in `dist/` are used only for comparison.
 

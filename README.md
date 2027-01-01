@@ -1,49 +1,33 @@
-<div align="center">
+# Dorost · درست
 
-# درست · Dorost
-
-**فارسی** · [English](README.en.md) · [العربية](README.ar.md)
-
-[وب‌سایت](https://artlesshand.github.io/dorost-font/) · [راهنمای نصب](https://artlesshand.github.io/dorost-font/guide.html) · [ساخت قلم](compiler/README.md) · [مشارکت](CONTRIBUTING.md) · [گزارش خطا](https://github.com/artlesshand/dorost-font/issues/new/choose)
-
-</div>
+**[فارسی](README.fa.md)　·　[English](README.en.md)　·　[العربية](README.ar.md)**
 
 <div dir="rtl">
 
-«درست» هنگام تایپ، خطاهای فارسی را در خود متن نشان می‌دهد. با عوض کردن قلم، نشانه‌ها محو می‌شوند و متن همان می‌ماند. همهٔ قواعد داخل فایل قلم‌اند.
+## فارسی
 
-## کدام قلم را بگیرم؟
+«درست» دو قلم برای بازبینی متن فارسی است. **نگارش** خطاهای فاصله و نیم‌فاصله، نشانه‌گذاری، هکسره و کاربرد حروف و ارقام عربی را نشان می‌دهد. **املا** غلط‌های املایی را مشخص می‌کند و زیر واژه‌ها پیشنهاد می‌نویسد. هر دو قلم متن را دست‌نخورده نگه می‌دارند.
 
-### <img src="media/edition-general.svg" width="26" alt=""> درست نگارش
-
-برای بررسی فاصله و نیم‌فاصله، نشانه‌گذاری، هکسره و شکل عربی «ي»، «ك» و ارقام «٤٥٦». مثلاً «مینویسم» را علامت می‌زند تا آن را به «می‌نویسم» تغییر بدهید.
-
-[دریافت نگارش](https://artlesshand.github.io/dorost-font/dorost.html#download) · [امتحان در مرورگر](https://artlesshand.github.io/dorost-font/dorost.html#play) · [نتایج آزمون](https://artlesshand.github.io/dorost-font/report.html)
-
-### <img src="media/edition-spelling.svg" width="26" alt=""> درست املا
-
-برای پیدا کردن غلط‌های املایی روی کامپیوتر. مثلاً زیر «تلیزون» می‌نویسد «تلویزیون». برای بعضی پیشنهادها واژه‌های کناری را هم بررسی می‌کند. معنی جمله را تشخیص نمی‌دهد. قواعد و پیشنهادهای بیشتر، فایل املا را بزرگ‌تر کرده‌اند.
-
-[دریافت املا](https://artlesshand.github.io/dorost-font/spelling.html#download) · [نتایج آزمون](https://artlesshand.github.io/dorost-font/spelling-report.html)
-
-هر دو قلم دو شیوهٔ نمایش دارند. **Underline** زیر خطا خط می‌کشد و **Highlight** زمینهٔ آن را رنگی می‌کند. در صفحهٔ هر قلم، فایل مناسب برنامه و سیستم‌عاملتان را انتخاب کنید. برای Word در مک، از یک کپی سند نمونه شروع کنید.
-
-## داخل فایل قلم چه می‌گذرد؟
-
-موتور حروف‌چینی با قواعد جدول **GSUB** شکل جایگزین حروف را انتخاب می‌کند. جدول‌های **COLR** و **CPAL** لایه‌های رنگی و رنگ هر نشانه را مشخص می‌کنند.
-
-[ساختار نگارش](https://artlesshand.github.io/dorost-font/engineering.html) · [ساختار املا](https://artlesshand.github.io/dorost-font/spelling-engineering.html)
-
-## ساخت قلم و مشارکت
-
-[مخزن را فورک کنید](https://github.com/artlesshand/dorost-font/fork) و با [راهنمای ساخت](compiler/README.md) هر دو قلم را بسازید. کد کامپایلر و همهٔ قواعد نسخه‌های پایدار نگارش ۴٫۰۰۲ و املا ۱٫۳۰۰ در مخزن هستند. ساخت نسخهٔ آزمایشی و جداگانهٔ املا ۱٫۳۱۲ برای ویندوز به فایل‌های دیگری نیاز دارد که اینجا در دسترس نیستند.
-
-برای افزودن آزمون یا تغییر قواعد، [راهنمای مشارکت](CONTRIBUTING.md) را بخوانید. برای گزارش خطا، [یک نمونهٔ کوتاه و شکل درستش را بفرستید](https://github.com/artlesshand/dorost-font/issues/new/choose). اطلاعات شخصی را از نمونه حذف کنید.
-
-## مجوزها
-
-کد کامپایلر با مجوز [MIT](compiler/LICENSE) و داده‌های واژگانی اقتباس‌شده با مجوز [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) منتشر می‌شوند.
-
-«درست» بر پایهٔ [استعداد](https://github.com/aminabedi68/Estedad) و [وزیرمتن](https://github.com/rastikerdar/vazirmatn) ساخته شده است. فایل‌های قلم با مجوز [SIL OFL 1.1](OFL.txt) منتشر می‌شوند. هنگام بازنشر، [مجوز استعداد](Estedad-OFL.txt) و توضیحات [نگارش](NOTICES.txt) و [املا](spelling/NOTICES.txt) را هم حفظ کنید.
+[راهنمای فارسی](README.fa.md) · [دریافت نگارش](https://artlesshand.github.io/dorost-font/dorost.html#download) · [دریافت املا](https://artlesshand.github.io/dorost-font/spelling.html#download)
 
 </div>
+
+## English
+
+Dorost is a pair of OpenType fonts for proofreading Persian as you type. **Writing** flags spacing, punctuation, common mix-ups between final ه and kasra, and selected Arabic letters and digits. **Spelling** shows suggested corrections below misspelled words. Both leave your text unchanged.
+
+[English guide](README.en.md) · [Download Writing](https://artlesshand.github.io/dorost-font/dorost.html#download) · [Download Spelling](https://artlesshand.github.io/dorost-font/spelling.html#download)
+
+<div dir="rtl">
+
+## العربية
+
+«درست» خطّان لتدقيق النصوص الفارسية أثناء الكتابة. ينبّه خط **نگارش** إلى أخطاء المسافات والترقيم والخلط بين الهاء في آخر الكلمة والكسرة، وإلى استخدام بعض الحروف والأرقام بأشكالها العربية. يعرض خط **املا** التصحيح المقترح تحت الكلمة. يبقى النص كما كتبته في الحالتين.
+
+[الدليل بالعربية](README.ar.md) · [تنزيل خط الكتابة](https://artlesshand.github.io/dorost-font/dorost.html#download) · [تنزيل خط الإملاء](https://artlesshand.github.io/dorost-font/spelling.html#download)
+
+</div>
+
+---
+
+[Build from source](compiler/README.md) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/artlesshand/dorost-font/issues/new/choose) · [Licenses](compiler/README.md#licenses)

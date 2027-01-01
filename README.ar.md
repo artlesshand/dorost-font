@@ -2,7 +2,7 @@
 
 # درست · Dorost
 
-[فارسی](README.md) · [English](README.en.md) · **العربية**
+[فارسی](README.fa.md) · [English](README.en.md) · **العربية**
 
 [الموقع](https://artlesshand.github.io/dorost-font/) · [دليل التثبيت](https://artlesshand.github.io/dorost-font/guide.html) · [بناء الخطوط](compiler/README.md) · [المساهمة](CONTRIBUTING.md) · [الإبلاغ عن مشكلة](https://github.com/artlesshand/dorost-font/issues/new/choose)
 
